@@ -11,6 +11,7 @@ entities:
     description: Generic high-entropy secret token (32–64 hex/base64 chars)
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -29,6 +30,7 @@ entities:
     description: AWS Access Key ID (AKIA prefix + 16 uppercase alphanumeric chars)
     category: secret
     pii_type: credential
+    data_category: system.authentication.access_key
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -47,6 +49,7 @@ entities:
     description: AWS Secret Access Key (40 base64 chars)
     category: secret
     pii_type: credential
+    data_category: system.authentication.secret_key
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -65,6 +68,7 @@ entities:
     description: GitHub personal access token (ghp_/gho_/ghs_/ghr_ + 36 alphanumeric chars)
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -83,6 +87,7 @@ entities:
     description: Stripe API key (sk_live_/sk_test_/pk_live_/pk_test_ prefix)
     category: secret
     pii_type: credential
+    data_category: system.authentication.api_key
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -101,6 +106,7 @@ entities:
     description: JSON Web Token (eyJ base64-header.base64-payload.signature)
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: high
     regex:
       - source: regex/hash/tokens.yml
@@ -119,6 +125,7 @@ entities:
     description: Slack API token (xox[bpsa]-... prefix)
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -137,6 +144,7 @@ entities:
     description: Google API key (AIza prefix + 35 alphanumeric chars)
     category: secret
     pii_type: credential
+    data_category: system.authentication.api_key
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -155,6 +163,7 @@ entities:
     description: Generic API key pattern (api_key/apikey/api-key = value)
     category: secret
     pii_type: credential
+    data_category: system.authentication.api_key
     severity: high
     regex:
       - source: regex/hash/tokens.yml
@@ -173,6 +182,7 @@ entities:
     description: PEM private key block (-----BEGIN ... PRIVATE KEY-----)
     category: secret
     pii_type: credential
+    data_category: system.authentication.private_key
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
@@ -191,6 +201,7 @@ entities:
     description: Firebase Cloud Messaging registration token
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: medium
     regex:
       - source: regex/pii/common/tokens.yml
@@ -209,6 +220,7 @@ entities:
     description: JFrog Artifactory token (AKC / cm prefix)
     category: secret
     pii_type: credential
+    data_category: system.authentication.token
     severity: high
     regex:
       - source: regex/pii/common/tokens.yml
@@ -228,6 +240,7 @@ entities:
     description: Technical 48-bit MAC address identifier
     category: identifiers
     pii_type: network
+    data_category: user.device.mac_address
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
@@ -246,6 +259,7 @@ entities:
     description: Generic UUID / GUID identifier
     category: identifiers
     pii_type: network
+    data_category: user.unique_id.pseudonymous
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
@@ -264,6 +278,7 @@ entities:
     description: Common Vulnerabilities and Exposures (CVE) identifier
     category: identifiers
     pii_type: technical
+    data_category: system.technical.vulnerability_id
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
@@ -282,6 +297,7 @@ entities:
     description: United States Patent Number (US + 7–9 digits)
     category: patent
     pii_type: intellectual_property
+    data_category: organization.intellectual_property.patent
     severity: low
     regex:
       - source: regex/tech/patents.yml
@@ -300,6 +316,7 @@ entities:
     description: PCT (WO) international patent publication number
     category: patent
     pii_type: intellectual_property
+    data_category: organization.intellectual_property.patent
     severity: low
     regex:
       - source: regex/tech/patents.yml
@@ -318,6 +335,7 @@ entities:
     description: European Patent (EP) publication number
     category: patent
     pii_type: intellectual_property
+    data_category: organization.intellectual_property.patent
     severity: low
     regex:
       - source: regex/tech/patents.yml
@@ -336,6 +354,7 @@ entities:
     description: International Patent Classification (IPC) code
     category: patent
     pii_type: intellectual_property
+    data_category: organization.intellectual_property.patent
     severity: low
     regex:
       - source: regex/tech/patents.yml
@@ -354,6 +373,7 @@ entities:
     description: SOX General Ledger (GL) account number
     category: financial
     pii_type: organizational
+    data_category: organization.financial_reporting.gl_account
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
@@ -372,6 +392,7 @@ entities:
     description: SOX revenue transaction reference (REV-XXXXXX)
     category: financial
     pii_type: organizational
+    data_category: organization.financial_reporting.revenue_transaction
     severity: high
     regex:
       - source: regex/sox/financial_controls.yml
@@ -390,6 +411,7 @@ entities:
     description: SOX internal control identifier (IC-XXX-NNN)
     category: control
     pii_type: organizational
+    data_category: organization.governance.internal_control
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
@@ -408,6 +430,7 @@ entities:
     description: SOX financial reporting period (FY/Q1–Q4)
     category: financial
     pii_type: organizational
+    data_category: organization.financial_reporting.financial_period
     severity: low
     regex:
       - source: regex/sox/financial_controls.yml
@@ -426,6 +449,7 @@ entities:
     description: SOX audit log reference ID (AUD-YYYYMMDD-NNNN)
     category: audit
     pii_type: organizational
+    data_category: organization.governance.audit_log
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
@@ -444,6 +468,7 @@ entities:
     description: SEC Central Index Key (CIK, 10-digit identifier)
     category: financial
     pii_type: organizational
+    data_category: organization.financial_reporting.sec_filer_id
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
@@ -462,6 +487,7 @@ entities:
     description: SEC registration / file number (NNN-NNNNN)
     category: financial
     pii_type: organizational
+    data_category: organization.financial_reporting.sec_filer_id
     severity: low
     regex:
       - source: regex/sox/financial_controls.yml

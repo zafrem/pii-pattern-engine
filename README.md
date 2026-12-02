@@ -57,6 +57,7 @@ pii-pattern-engine/
 │
 ├── reference/                    # Stable numeric code registry
 │   ├── registry.yml             # Master flat code map (all 205 entities)
+│   ├── taxonomy.yml             # Hierarchical data-category tree (Fideslang-style keys)
 │   ├── kr.yml                   # Korea entity reference
 │   ├── jp.yml                   # Japan entity reference
 │   ├── cn.yml                   # China entity reference
@@ -304,6 +305,34 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 - **Network**: IPv4, IPv6, URLs, MAC addresses
 - **Tokens/Secrets**: API keys, JWT, AWS keys, GitHub tokens, private keys
 
+### Data Category Taxonomy
+
+Every entity carries a `data_category`, a dotted key in a hierarchy modelled on
+[Fideslang](https://ethyca.github.io/fideslang/taxonomy/data_categories/) and defined in
+`reference/taxonomy.yml`. A key's parent is the key minus its last segment, and nodes that have a
+Fideslang equivalent list it under `fideslang`.
+
+```
+user                                  data about an individual
+├── user.contact                      .email  .phone_number  .fax_number  .url  .address  .address.postal_code
+├── user.name
+├── user.demographic                  .date_of_birth
+├── user.government_id                .national_identification_number  .passport_number  .drivers_license_number
+│                                     .tax_identification_number  .voter_id  .immigration  .customs_code  .vehicle_registration
+├── user.financial                    .bank_account  .bank_identifier  .credit_card  .crypto_wallet
+├── user.health_and_medical           .record_id  .insurance_beneficiary_id  .provider_id  .diagnosis_code  .genetic
+├── user.location                     .precise
+├── user.device                       .ip_address  .mac_address  .device_id  .cookie  .cookie_id
+├── user.unique_id                    .pseudonymous
+├── user.account / user.authorization .username / .password
+organization                          .registration  .tax_id  .financial_reporting  .governance  .intellectual_property
+system                                .authentication (.api_key .access_key .secret_key .token .private_key)  .technical
+```
+
+`ReRankScorer.score()` and `ScoredFinding` return it as `data_category`, so results can be grouped or
+filtered at any level (`startswith("user.government_id")`). See `keyword/FIDESLANG.md` for how
+each Fideslang key is covered.
+
 ## Reference Registry
 
 All 205 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
@@ -460,7 +489,7 @@ pytest tests/test_patterns.py -k "credit_card"
 ### Adding a New Re-Rank Entity
 
 1. Add the entity block to the relevant `re-rank/<region>.yml` with `keyword_scores`, `context_bonus`, `regex_scores`, and a `sum_example`
-2. Add the numeric code to `reference/registry.yml` and the regional `reference/<region>.yml`
+2. Add the numeric code to `reference/registry.yml` and the regional `reference/<region>.yml`, setting `data_category` to a key from `reference/taxonomy.yml`
 3. Add sentence test cases to `tests/test_rerank.py`
 4. Run `pytest tests/test_rerank.py`
 

@@ -11,6 +11,8 @@ Source: <https://ethyca.github.io/fideslang/taxonomy/data_categories/> (roughly 
 - **Scope note** — a regex cannot detect the *meaning* of free text (a religion, a browsing
   history), so those categories are keyword-only by design, not by omission.
 
+The engine's own category tree (`reference/taxonomy.yml`) mirrors this structure; each node lists its Fideslang equivalent.
+
 Patterns added for Fideslang live in `regex/pii/common/fideslang.yml`
 (re-rank/reference codes 9024–9039); keywords in `keyword/fideslang.yml`. Every new pattern carries
 `metadata.fideslang` with its fides_key.

@@ -17,6 +17,7 @@ entities:
     description: Spanish DNI (Documento Nacional de Identidad, 8 digits + check letter)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/es/identification.yml
@@ -35,6 +36,7 @@ entities:
     description: Spanish NIE (Número de Identificación de Extranjero, X/Y/Z + 7 digits + letter)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/es/identification.yml
@@ -53,6 +55,7 @@ entities:
     description: Spanish passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/es/identification.yml
@@ -71,6 +74,7 @@ entities:
     description: Spanish CIF (Código de Identificación Fiscal, organizational tax ID)
     category: identification
     pii_type: organizational
+    data_category: organization.tax_id.company_tax_number
     severity: high
     regex:
       - source: regex/pii/es/identification.yml
@@ -89,6 +93,7 @@ entities:
     description: Spanish mobile phone number (6xx/7xx, 9 digits)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/es/phone.yml
@@ -109,6 +114,7 @@ entities:
     description: Spanish landline phone number (8xx/9xx, 9 digits)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/es/phone.yml
@@ -129,6 +135,7 @@ entities:
     description: French NIR (Numéro d'Inscription au Répertoire, 15-digit INSEE/SSN)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/fr/identification.yml
@@ -147,6 +154,7 @@ entities:
     description: French CNI (Carte Nationale d'Identité, national identity card number)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/fr/identification.yml
@@ -165,6 +173,7 @@ entities:
     description: French passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/fr/identification.yml
@@ -183,6 +192,7 @@ entities:
     description: French phone number (0X XX XX XX XX format)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml
@@ -201,6 +211,7 @@ entities:
     description: French phone number in international format (+33 X XX XX XX XX)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml
@@ -219,6 +230,7 @@ entities:
     description: French phone number in formatted local notation (XX.XX.XX.XX.XX)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml

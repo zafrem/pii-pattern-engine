@@ -11,6 +11,7 @@ entities:
     description: Simplified Chinese personal name (汉字 2–4 characters)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: high
     regex:
       - source: regex/pii/cn/other.yml
@@ -32,6 +33,7 @@ entities:
     description: Chinese Resident Identity Card number (居民身份证号, 18 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/cn/identification.yml
@@ -50,6 +52,7 @@ entities:
     description: Chinese passport number (护照号码)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/cn/identification.yml
@@ -68,6 +71,7 @@ entities:
     description: Chinese mobile phone number (1XX-XXXX-XXXX, 11 digits)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/cn/phone.yml
@@ -86,6 +90,7 @@ entities:
     description: Chinese landline phone number (area code + 7–8 digit number)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/cn/phone.yml
@@ -104,6 +109,7 @@ entities:
     description: Chinese physical address (province + city + district + street)
     category: address
     pii_type: location
+    data_category: user.contact.address
     severity: high
     regex:
       - source: regex/pii/cn/other.yml
@@ -125,6 +131,7 @@ entities:
     description: Chinese Unified Social Credit Code (统一社会信用代码, 18 alphanumeric chars)
     category: business
     pii_type: organizational
+    data_category: organization.registration.business_registration_number
     severity: medium
     regex:
       - source: regex/pii/cn/other.yml
@@ -145,6 +152,7 @@ entities:
     description: Industrial and Commercial Bank of China (ICBC / 工商银行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
@@ -162,6 +170,7 @@ entities:
     description: China Construction Bank (CCB / 建设银行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
@@ -179,6 +188,7 @@ entities:
     description: Agricultural Bank of China (ABC / 农业银行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
@@ -196,6 +206,7 @@ entities:
     description: Bank of China (BOC / 中国银行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
@@ -213,6 +224,7 @@ entities:
     description: China Merchants Bank (CMB / 招商银行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
@@ -230,6 +242,7 @@ entities:
     description: Chinese 6-digit postal code (邮政编码)
     category: address
     pii_type: location
+    data_category: user.contact.address.postal_code
     severity: low
     regex:
       - source: regex/pii/cn/other.yml

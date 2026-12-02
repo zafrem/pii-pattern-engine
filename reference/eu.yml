@@ -13,6 +13,7 @@ entities:
     description: German national ID (Personalausweis), 10 alphanumeric characters
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -31,6 +32,7 @@ entities:
     description: French INSEE / NIR social security number (15 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -49,6 +51,7 @@ entities:
     description: Italian Codice Fiscale (16-char tax code)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -67,6 +70,7 @@ entities:
     description: Spanish DNI (Documento Nacional de Identidad, 8 digits + letter)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -85,6 +89,7 @@ entities:
     description: Spanish NIE (Número de Identificación de Extranjero, X-NNNNNNN-L)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -103,6 +108,7 @@ entities:
     description: Dutch BSN (Burgerservicenummer, 9-digit citizen service number)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -121,6 +127,7 @@ entities:
     description: Belgian National Registration Number (RRN, 11 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -139,6 +146,7 @@ entities:
     description: Polish PESEL (11-digit universal electronic population register system)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -157,6 +165,7 @@ entities:
     description: Swedish Personnummer (10/12-digit personal identity number)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -175,6 +184,7 @@ entities:
     description: Danish CPR number (Central Person Register, DDMMYY-NNNN)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -193,6 +203,7 @@ entities:
     description: Portuguese NIF (Número de Identificação Fiscal, 9 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -211,6 +222,7 @@ entities:
     description: Austrian Sozialversicherungsnummer (social security number, 10 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -229,6 +241,7 @@ entities:
     description: Finnish HETU (Henkilötunnus / personal identity code, DDMMYY±NNNL)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -247,6 +260,7 @@ entities:
     description: UK National Insurance Number (NINO, AA NNNNNN A)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/eu/identification.yml
@@ -269,6 +283,7 @@ entities:
     description: German passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -287,6 +302,7 @@ entities:
     description: French passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -305,6 +321,7 @@ entities:
     description: Italian passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -323,6 +340,7 @@ entities:
     description: Spanish passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -341,6 +359,7 @@ entities:
     description: UK passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -359,6 +378,7 @@ entities:
     description: Dutch passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -376,6 +396,7 @@ entities:
     description: Belgian passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -393,6 +414,7 @@ entities:
     description: Swedish passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -410,6 +432,7 @@ entities:
     description: Polish passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -427,6 +450,7 @@ entities:
     description: Austrian passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -444,6 +468,7 @@ entities:
     description: Portuguese passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -461,6 +486,7 @@ entities:
     description: Irish passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/eu/passport.yml
@@ -480,6 +506,7 @@ entities:
     description: German VAT number (Umsatzsteuer-Identifikationsnummer, DE + 9 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -497,6 +524,7 @@ entities:
     description: French VAT number (FR + 2 chars + 9 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -514,6 +542,7 @@ entities:
     description: Italian VAT number (IT + 11 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -531,6 +560,7 @@ entities:
     description: Spanish VAT number (ES + letter/digit + 7 digits + letter/digit)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -548,6 +578,7 @@ entities:
     description: Dutch VAT number (NL + 9 digits + B + 2 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -565,6 +596,7 @@ entities:
     description: Belgian VAT number (BE + 10 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -582,6 +614,7 @@ entities:
     description: Austrian VAT number (ATU + 8 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -599,6 +632,7 @@ entities:
     description: Polish VAT number (NIP, PL + 10 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -616,6 +650,7 @@ entities:
     description: Swedish VAT number (SE + 12 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -633,6 +668,7 @@ entities:
     description: Irish VAT number (IE + 7–8 chars)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -650,6 +686,7 @@ entities:
     description: Portuguese VAT number (NIF/NIPC, PT + 9 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -667,6 +704,7 @@ entities:
     description: Greek VAT number (AFM, EL + 9 digits)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.vat_number
     severity: medium
     regex:
       - source: regex/pii/eu/vat.yml
@@ -686,6 +724,7 @@ entities:
     description: Generic IBAN (International Bank Account Number, CC + 2 check + up to 30 chars)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/iban.yml
@@ -704,6 +743,7 @@ entities:
     description: German IBAN (DE + 2 check + 18 digits)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/iban.yml
@@ -722,6 +762,7 @@ entities:
     description: French IBAN (FR + 2 check + 23 chars)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/iban.yml
@@ -740,6 +781,7 @@ entities:
     description: UK IBAN (GB + 2 check + 22 chars)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/iban.yml
@@ -758,6 +800,7 @@ entities:
     description: Italian IBAN (IT + 2 check + 23 chars)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/iban.yml

@@ -1,0 +1,228 @@
+version: "1.0"
+description: >
+  Hierarchical data-category taxonomy for the PII Pattern Engine, modelled on Fideslang
+  (https://ethyca.github.io/fideslang/taxonomy/data_categories/). Keys are dotted paths; a key's
+  parent is the key with its last segment removed. `fideslang` gives the equivalent Fideslang
+  fides_key where one exists (null for engine-specific nodes such as organization.* and some
+  regional identifiers). Every entity in reference/*.yml has a `data_category` that must be a key here.
+
+categories:
+  user:
+    description: "Data about an individual (data subject)"
+    fideslang: user
+  user.contact:
+    description: "Contact data about a person"
+    fideslang: user.contact
+  user.contact.email:
+    description: "Email address"
+    fideslang: user.contact.email
+  user.contact.phone_number:
+    description: "Mobile, landline and international phone numbers"
+    fideslang: user.contact.phone_number
+  user.contact.fax_number:
+    description: "Fax number"
+    fideslang: user.contact.fax_number
+  user.contact.url:
+    description: "Websites and links to social or personal profiles"
+    fideslang: user.contact.url
+  user.contact.address:
+    description: "Physical / postal address"
+    fideslang: user.contact.address
+  user.contact.address.postal_code:
+    description: "Postal, ZIP and PIN codes"
+    fideslang: user.contact.address.postal_code
+  user.name:
+    description: "Person name (full name in any script)"
+    fideslang: user.name
+  user.demographic:
+    description: "Demographic data"
+    fideslang: user.demographic
+  user.demographic.date_of_birth:
+    description: "Date of birth and other personal dates"
+    fideslang: user.demographic.date_of_birth
+  user.government_id:
+    description: "State-issued identification data"
+    fideslang: user.government_id
+  user.government_id.national_identification_number:
+    description: "National ID / citizen number (SSN, RRN, My Number, Aadhaar, ...)"
+    fideslang: user.government_id.national_identification_number
+  user.government_id.passport_number:
+    description: "Passport number"
+    fideslang: user.government_id.passport_number
+  user.government_id.drivers_license_number:
+    description: "Driver's license number"
+    fideslang: user.government_id.drivers_license_number
+  user.government_id.tax_identification_number:
+    description: "Personal taxpayer ID (ITIN, PAN)"
+    fideslang: null
+  user.government_id.voter_id:
+    description: "Voter registration ID"
+    fideslang: null
+  user.government_id.immigration:
+    description: "Immigration / alien registration number"
+    fideslang: user.government_id.immigration
+  user.government_id.customs_code:
+    description: "Personal customs clearance code"
+    fideslang: null
+  user.government_id.vehicle_registration:
+    description: "Vehicle registration, license plate and VIN"
+    fideslang: user.government_id.vehicle_registration
+  user.financial:
+    description: "Payment data and financial accounts"
+    fideslang: user.financial
+  user.financial.bank_account:
+    description: "Bank account numbers, IBAN"
+    fideslang: user.financial.bank_account
+  user.financial.bank_identifier:
+    description: "Bank routing / branch identifiers (SWIFT/BIC, IFSC)"
+    fideslang: null
+  user.financial.credit_card:
+    description: "Payment card numbers"
+    fideslang: user.financial.credit_card
+  user.financial.crypto_wallet:
+    description: "Cryptocurrency wallet addresses"
+    fideslang: null
+  user.health_and_medical:
+    description: "Health records and personal medical information"
+    fideslang: user.health_and_medical
+  user.health_and_medical.record_id:
+    description: "Medical record identifiers"
+    fideslang: user.health_and_medical.record_id
+  user.health_and_medical.insurance_beneficiary_id:
+    description: "Health insurance beneficiary numbers"
+    fideslang: user.health_and_medical.insurance_beneficiary_id
+  user.health_and_medical.provider_id:
+    description: "Healthcare provider identifiers (NPI)"
+    fideslang: null
+  user.health_and_medical.diagnosis_code:
+    description: "Diagnosis / procedure codes (ICD-10)"
+    fideslang: null
+  user.health_and_medical.genetic:
+    description: "Genetic makeup data (SNP ids, DNA sequences)"
+    fideslang: user.health_and_medical.genetic
+  user.location:
+    description: "Records of a user's location"
+    fideslang: user.location
+  user.location.precise:
+    description: "Precise coordinates (decimal and DMS)"
+    fideslang: user.location.precise
+  user.device:
+    description: "Data about a user's device and connection"
+    fideslang: user.device
+  user.device.ip_address:
+    description: "IPv4 / IPv6 address"
+    fideslang: user.device.ip_address
+  user.device.mac_address:
+    description: "Network hardware (MAC) address"
+    fideslang: null
+  user.device.device_id:
+    description: "Device identifiers (IMEI, Android ID)"
+    fideslang: user.device.device_id
+  user.device.cookie:
+    description: "Data stored within a cookie"
+    fideslang: user.device.cookie
+  user.device.cookie_id:
+    description: "Cookie unique identification number"
+    fideslang: user.device.cookie_id
+  user.unique_id:
+    description: "Unique identifiers assigned through system use"
+    fideslang: user.unique_id
+  user.unique_id.pseudonymous:
+    description: "UUIDs and advertising IDs (pseudonymous identifiers)"
+    fideslang: user.unique_id.pseudonymous
+  user.account:
+    description: "Account registration data"
+    fideslang: user.account
+  user.account.username:
+    description: "Username associated with an account"
+    fideslang: user.account.username
+  user.authorization:
+    description: "Credentials and permissions"
+    fideslang: user.authorization
+  user.authorization.password:
+    description: "Password for system authentication"
+    fideslang: user.authorization.password
+  organization:
+    description: "Data about a company or institution"
+    fideslang: null
+  organization.registration:
+    description: "Corporate and business registration identifiers"
+    fideslang: null
+  organization.registration.business_registration_number:
+    description: "Business registration / unified social credit / UBN numbers"
+    fideslang: null
+  organization.registration.corporate_registration_number:
+    description: "Corporate (legal entity) registration numbers"
+    fideslang: null
+  organization.tax_id:
+    description: "Company tax identifiers"
+    fideslang: null
+  organization.tax_id.vat_number:
+    description: "EU VAT numbers"
+    fideslang: null
+  organization.tax_id.gst_number:
+    description: "India GST numbers"
+    fideslang: null
+  organization.tax_id.employer_identification_number:
+    description: "US Employer Identification Number (EIN)"
+    fideslang: null
+  organization.tax_id.company_tax_number:
+    description: "Company tax code (Spain CIF)"
+    fideslang: null
+  organization.financial_reporting:
+    description: "Financial reporting and SOX records"
+    fideslang: null
+  organization.financial_reporting.gl_account:
+    description: "General-ledger account numbers"
+    fideslang: null
+  organization.financial_reporting.revenue_transaction:
+    description: "Revenue transaction identifiers"
+    fideslang: null
+  organization.financial_reporting.financial_period:
+    description: "Fiscal period identifiers"
+    fideslang: null
+  organization.financial_reporting.sec_filer_id:
+    description: "SEC CIK and file numbers"
+    fideslang: null
+  organization.governance:
+    description: "Internal control and audit records"
+    fideslang: null
+  organization.governance.internal_control:
+    description: "Internal control identifiers"
+    fideslang: null
+  organization.governance.audit_log:
+    description: "Audit log identifiers"
+    fideslang: null
+  organization.intellectual_property:
+    description: "Intellectual property identifiers"
+    fideslang: null
+  organization.intellectual_property.patent:
+    description: "Patent numbers and classification codes"
+    fideslang: null
+  system:
+    description: "Data unique to and controlled by the system"
+    fideslang: system
+  system.authentication:
+    description: "Data used to manage access to the system"
+    fideslang: system.authentication
+  system.authentication.api_key:
+    description: "API keys"
+    fideslang: null
+  system.authentication.access_key:
+    description: "Cloud access key IDs"
+    fideslang: null
+  system.authentication.secret_key:
+    description: "Cloud secret keys"
+    fideslang: null
+  system.authentication.token:
+    description: "Access / bearer / JWT / push tokens"
+    fideslang: null
+  system.authentication.private_key:
+    description: "Private cryptographic keys"
+    fideslang: null
+  system.technical:
+    description: "Technical identifiers"
+    fideslang: null
+  system.technical.vulnerability_id:
+    description: "CVE vulnerability identifiers"
+    fideslang: null

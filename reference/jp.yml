@@ -11,6 +11,7 @@ entities:
     description: Japanese personal name written in Kanji (漢字 2–4 characters)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: high
     regex:
       - source: regex/pii/jp/other.yml
@@ -32,6 +33,7 @@ entities:
     description: Japanese personal name written in Hiragana (ひらがな 2–8 characters)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: high
     regex:
       - source: regex/pii/jp/other.yml
@@ -52,6 +54,7 @@ entities:
     description: Japanese personal name written in Katakana (カタカナ 2–8 characters)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: high
     regex:
       - source: regex/pii/jp/other.yml
@@ -72,6 +75,7 @@ entities:
     description: Japanese Individual Number / My Number (マイナンバー, 12-digit national ID)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/jp/identification.yml
@@ -90,6 +94,7 @@ entities:
     description: Japanese passport number (旅券番号)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/jp/identification.yml
@@ -108,6 +113,7 @@ entities:
     description: Japanese driver's license number (運転免許証番号, 12 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.drivers_license_number
     severity: high
     regex:
       - source: regex/pii/jp/identification.yml
@@ -126,6 +132,7 @@ entities:
     description: Japanese mobile phone number (070/080/090-XXXX-XXXX)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/jp/phone.yml
@@ -144,6 +151,7 @@ entities:
     description: Japanese landline phone number
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/jp/phone.yml
@@ -162,6 +170,7 @@ entities:
     description: Japanese physical address (prefecture + city/ward + street + number)
     category: address
     pii_type: location
+    data_category: user.contact.address
     severity: high
     regex:
       - source: regex/pii/jp/other.yml
@@ -183,6 +192,7 @@ entities:
     description: Generic Japanese bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -201,6 +211,7 @@ entities:
     description: Mizuho Bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -218,6 +229,7 @@ entities:
     description: Sumitomo Mitsui Banking Corporation account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -235,6 +247,7 @@ entities:
     description: Mitsubishi UFJ Financial Group bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -252,6 +265,7 @@ entities:
     description: Resona Bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -269,6 +283,7 @@ entities:
     description: Seven Bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -286,6 +301,7 @@ entities:
     description: Rakuten Bank account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/jp/banks.yml
@@ -303,6 +319,7 @@ entities:
     description: Japanese 7-digit postal code (郵便番号, XXX-XXXX)
     category: address
     pii_type: location
+    data_category: user.contact.address.postal_code
     severity: low
     regex:
       - source: regex/pii/jp/other.yml
@@ -322,6 +339,7 @@ entities:
     description: Japanese Corporate Number (法人番号, 13 digits)
     category: business
     pii_type: organizational
+    data_category: organization.registration.corporate_registration_number
     severity: medium
     regex:
       - source: regex/pii/jp/business.yml

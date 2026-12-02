@@ -11,6 +11,7 @@ entities:
     description: English personal name (First Last pattern)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: low
     regex:
       - source: regex/pii/common/name.yml
@@ -29,6 +30,7 @@ entities:
     description: US Social Security Number (NNN-NN-NNNN)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/us/ssn.yml
@@ -50,6 +52,7 @@ entities:
     description: US Individual Taxpayer Identification Number (9XX-XX-XXXX)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.tax_identification_number
     severity: critical
     regex:
       - source: regex/pii/us/ssn.yml
@@ -70,6 +73,7 @@ entities:
     description: US passport number
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/us/identification.yml
@@ -88,6 +92,7 @@ entities:
     description: California driver's license number (1 letter + 7 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.drivers_license_number
     severity: high
     regex:
       - source: regex/pii/us/identification.yml
@@ -106,6 +111,7 @@ entities:
     description: US Medicare Beneficiary Identifier (MBI, 11 chars alphanumeric)
     category: identification
     pii_type: medical
+    data_category: user.health_and_medical.insurance_beneficiary_id
     severity: critical
     regex:
       - source: regex/pii/us/identification.yml
@@ -124,6 +130,7 @@ entities:
     description: US phone number (NXX-NXX-XXXX)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/us/phone.yml
@@ -142,6 +149,7 @@ entities:
     description: US physical address (street number + street name + city + state + ZIP)
     category: address
     pii_type: location
+    data_category: user.contact.address
     severity: medium
     regex:
       - source: regex/pii/us/other.yml
@@ -162,6 +170,7 @@ entities:
     description: US Employer Identification Number (EIN, NN-NNNNNNN)
     category: financial
     pii_type: organizational
+    data_category: organization.tax_id.employer_identification_number
     severity: high
     regex:
       - source: regex/pii/us/other.yml
@@ -180,6 +189,7 @@ entities:
     description: US ZIP code (5 digits or ZIP+4)
     category: address
     pii_type: location
+    data_category: user.contact.address.postal_code
     severity: low
     regex:
       - source: regex/pii/us/other.yml
@@ -199,6 +209,7 @@ entities:
     description: US National Provider Identifier (NPI, 10-digit healthcare provider ID)
     category: identification
     pii_type: medical
+    data_category: user.health_and_medical.provider_id
     severity: high
     regex:
       - source: regex/pii/us/medical.yml
@@ -218,6 +229,7 @@ entities:
     description: ICD-10-CM medical diagnosis code
     category: medical
     pii_type: medical
+    data_category: user.health_and_medical.diagnosis_code
     severity: medium
     regex:
       - source: regex/pii/us/medical.yml

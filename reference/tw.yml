@@ -11,6 +11,7 @@ entities:
     description: Traditional Chinese personal name (繁體中文 2–4 characters)
     category: name
     pii_type: personal
+    data_category: user.name
     severity: high
     regex:
       - source: regex/pii/tw/other.yml
@@ -32,6 +33,7 @@ entities:
     description: Taiwan National Identification Card number (身分證號碼, letter + 9 digits)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.national_identification_number
     severity: critical
     regex:
       - source: regex/pii/tw/identification.yml
@@ -50,6 +52,7 @@ entities:
     description: Taiwanese passport number (護照號碼)
     category: identification
     pii_type: government_id
+    data_category: user.government_id.passport_number
     severity: high
     regex:
       - source: regex/pii/tw/identification.yml
@@ -68,6 +71,7 @@ entities:
     description: Taiwanese mobile phone number (09XX-XXX-XXX)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/tw/phone.yml
@@ -88,6 +92,7 @@ entities:
     description: Taiwanese landline phone number (area code + 7–8 digits)
     category: phone
     pii_type: contact
+    data_category: user.contact.phone_number
     severity: medium
     regex:
       - source: regex/pii/tw/phone.yml
@@ -108,6 +113,7 @@ entities:
     description: Taiwanese physical address (city/county + district + road + number)
     category: address
     pii_type: location
+    data_category: user.contact.address
     severity: high
     regex:
       - source: regex/pii/tw/other.yml
@@ -128,6 +134,7 @@ entities:
     description: Taiwan Business Uniform Number (統一編號, 8 digits)
     category: business
     pii_type: organizational
+    data_category: organization.registration.business_registration_number
     severity: medium
     regex:
       - source: regex/pii/tw/other.yml
@@ -152,6 +159,7 @@ entities:
     description: Bank of Taiwan (臺灣銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -169,6 +177,7 @@ entities:
     description: First Bank (第一銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -186,6 +195,7 @@ entities:
     description: Hua Nan Bank (華南銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -203,6 +213,7 @@ entities:
     description: Chang Hwa Bank (彰化銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -220,6 +231,7 @@ entities:
     description: Shanghai Commercial and Savings Bank (上海銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -237,6 +249,7 @@ entities:
     description: Taipei Fubon Bank (台北富邦銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -254,6 +267,7 @@ entities:
     description: CTBC Bank (中國信託銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -271,6 +285,7 @@ entities:
     description: E.SUN Bank (玉山銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -288,6 +303,7 @@ entities:
     description: Taiwan Cooperative Bank (合作金庫銀行) account number
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
@@ -305,6 +321,7 @@ entities:
     description: Taiwan postal code (郵遞區號, 3 or 5 digits)
     category: address
     pii_type: location
+    data_category: user.contact.address.postal_code
     severity: low
     regex:
       - source: regex/pii/tw/other.yml
@@ -324,6 +341,7 @@ entities:
     description: Generic Taiwan bank account number (3-digit bank code + 9–13 digit account)
     category: financial
     pii_type: financial
+    data_category: user.financial.bank_account
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml

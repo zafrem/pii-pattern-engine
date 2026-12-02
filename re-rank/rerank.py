@@ -71,6 +71,7 @@ class ScoredFinding(NamedTuple):
     confidence: float
     label: str
     action: str
+    data_category: Optional[str] = None   # dotted key from reference/taxonomy.yml
 
 
 class _CompiledPattern(NamedTuple):
@@ -314,6 +315,7 @@ class ReRankScorer:
             "confidence": threshold_info["confidence"],
             "label": threshold_info["label"],
             "action": threshold_info["action"],
+            "data_category": self.reference_entities.get(entity_code, {}).get("data_category"),
         }
 
     def label_for(self, sentence: str, entity_code: int) -> str:
@@ -386,6 +388,7 @@ class ReRankScorer:
                     confidence=t_info["confidence"],
                     label=t_info["label"],
                     action=t_info["action"],
+                    data_category=self.reference_entities.get(code, {}).get("data_category"),
                 )
             )
         return results

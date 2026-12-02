@@ -94,7 +94,7 @@ entity_index:
   eu: re-rank/eu.yml        # 6001 – 6054
   in: re-rank/in.yml        # 7001 – 7010
   es_fr: re-rank/es_fr.yml  # 8001 – 8056
-  common: re-rank/common.yml # 9001 – 9023
+  common: re-rank/common.yml # 9001 – 9039
   tech: re-rank/tech.yml    # 9501 – 9526
 
 # ---------------------------------------------------------------------------

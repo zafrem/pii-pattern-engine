@@ -5,9 +5,9 @@ A comprehensive collection of regex patterns, verification functions, and a re-r
 ## Overview
 
 PII Pattern Engine provides:
-- **Regex Patterns**: 211 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
+- **Regex Patterns**: 227 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
 - **Re-Rank Scoring System**: Confidence scoring engine (`re-rank/rerank.py`) that combines keyword signals, field-label context, and verified regex evidence into a single 0–100 score
-- **Reference Registry**: Stable numeric codes (1001–9526) for all 189 PII entity types — safe for use in logs, configs, and APIs
+- **Reference Registry**: Stable numeric codes (1001–9526) for all 205 PII entity types — safe for use in logs, configs, and APIs
 - **Verification Functions**: 62 checksum/validation functions, implemented identically in Python, Go, Java, and JavaScript (behavioral parity is verified against the shared pattern examples)
 - **Keyword Mappings**: Context-aware keywords in multiple languages for improved accuracy
 - **Comprehensive Tests**: 3,800+ automated tests ensuring accuracy and reliability
@@ -52,11 +52,11 @@ pii-pattern-engine/
 │   ├── eu.yml                   # European Union entities (codes 6001–6054)
 │   ├── in.yml                   # India entities (codes 7001–7010)
 │   ├── es_fr.yml                # Spain & France entities (codes 8001–8056)
-│   ├── common.yml               # Common/international entities (codes 9001–9023)
+│   ├── common.yml               # Common/international entities (codes 9001–9039)
 │   └── tech.yml                 # Tech tokens & secrets (codes 9501–9526)
 │
 ├── reference/                    # Stable numeric code registry
-│   ├── registry.yml             # Master flat code map (all 189 entities)
+│   ├── registry.yml             # Master flat code map (all 205 entities)
 │   ├── kr.yml                   # Korea entity reference
 │   ├── jp.yml                   # Japan entity reference
 │   ├── cn.yml                   # China entity reference
@@ -268,9 +268,9 @@ final_score = min(keyword_avg + context_bonus + regex_score, 100)
 | European Union | `eu.yml` | 6001–6054 | 43 |
 | India | `in.yml` | 7001–7010 | 10 |
 | Spain & France | `es_fr.yml` | 8001–8056 | 12 |
-| Common / International | `common.yml` | 9001–9023 | 23 |
+| Common / International | `common.yml` | 9001–9039 | 39 |
 | Tech / Tokens | `tech.yml` | 9501–9526 | 26 |
-| **Total** | | | **189** |
+| **Total** | | | **205** |
 
 See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 
@@ -282,7 +282,7 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 |--------|----------|-----------|
 | **Korea** | 30 | RRN, alien reg., bank accounts, phone, vehicle, address, zipcode |
 | **EU** | 39 | National IDs, passports, VAT numbers (14 countries) |
-| **Common** | 32 | Email, IP, credit cards, URLs, dates, names, MAC, IMEI, BIC, coordinates |
+| **Common** | 48 | Email, IP, credit cards, URLs, dates, names, MAC, IMEI, BIC, coordinates, Fideslang categories (password, cookie, device/ad IDs, VIN, MRN, genetic, fax, postcodes) |
 | **Taiwan** | 20 | National IDs, bank accounts, phone, business, zipcode |
 | **Japan** | 17 | My Number, bank accounts, phone, address, corporate number, zipcode |
 | **Hash/Tokens** | 10 | AWS keys, GitHub tokens, Stripe, Slack, JWT, private keys |
@@ -294,7 +294,7 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 | **IBAN** | 5 | DE, FR, GB, IT + generic |
 | **SOX** | 7 | Financial control patterns |
 | **Tech** | 7 | Patents, UUIDs, identifiers |
-| **Total** | **211** | |
+| **Total** | **227** | |
 
 ### Data Types
 
@@ -306,7 +306,7 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 
 ## Reference Registry
 
-All 189 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
+All 205 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
 
 ```yaml
 # reference/registry.yml (excerpt)

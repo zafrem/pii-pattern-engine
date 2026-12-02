@@ -429,3 +429,291 @@ entities:
     rerank:
       source: re-rank/common.yml
       category: tokens
+
+  common_fax_number:
+    code: 9024
+    description: Labeled fax number (Fideslang)
+    category: contact
+    pii_type: contact
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: fax_number_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: fax
+        relevant_terms: [fax number, fax, facsimile, 팩스, ファックス, 传真]
+        relevant_contexts: ["Fax:"]
+    rerank:
+      source: re-rank/common.yml
+      category: contact
+
+  common_social_profile_url:
+    code: 9025
+    description: Social / personal profile URL (Fideslang)
+    category: network
+    pii_type: network
+    severity: low
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: social_profile_url_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: social_profile
+        relevant_terms: [social profile, linkedin, github, profile, 프로필]
+        relevant_contexts: ["LinkedIn:", "GitHub:"]
+    rerank:
+      source: re-rank/common.yml
+      category: network
+
+  common_uk_postcode:
+    code: 9026
+    description: UK postcode (Fideslang)
+    category: location
+    pii_type: location
+    severity: low
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: uk_postcode_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: postal_code
+        relevant_terms: [postcode, post code, postal code, zip code]
+        relevant_contexts: ["Postcode:", "Postal Code:"]
+    rerank:
+      source: re-rank/common.yml
+      category: location
+
+  common_ca_postal_code:
+    code: 9027
+    description: Canadian postal code (Fideslang)
+    category: location
+    pii_type: location
+    severity: low
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: ca_postal_code_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: postal_code
+        relevant_terms: [postal code, code postal, postcode, zip code]
+        relevant_contexts: ["Postal Code:", "Code postal:"]
+    rerank:
+      source: re-rank/common.yml
+      category: location
+
+  common_password:
+    code: 9028
+    description: Password assignment (Fideslang)
+    category: credential
+    pii_type: credential
+    severity: critical
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: password_assignment_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: password
+        relevant_terms: [password, passwd, pwd, passphrase, 비밀번호, パスワード, 密码]
+        relevant_contexts: ["Password:", "비밀번호:"]
+    rerank:
+      source: re-rank/common.yml
+      category: credential
+
+  common_username:
+    code: 9029
+    description: Username assignment (Fideslang)
+    category: credential
+    pii_type: credential
+    severity: low
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: username_assignment_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: username
+        relevant_terms: [username, user id, login, 아이디, ユーザー名, 用户名]
+        relevant_contexts: ["Username:", "User ID:"]
+    rerank:
+      source: re-rank/common.yml
+      category: credential
+
+  common_cookie_header:
+    code: 9030
+    description: HTTP Cookie / Set-Cookie header pair (Fideslang)
+    category: network
+    pii_type: network
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: cookie_header_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: cookie
+        relevant_terms: [set-cookie, cookie, session cookie, session id, 쿠키]
+        relevant_contexts: ["Cookie:", "Set-Cookie:"]
+    rerank:
+      source: re-rank/common.yml
+      category: network
+
+  common_ga_cookie_id:
+    code: 9031
+    description: Google Analytics client ID cookie value (Fideslang)
+    category: network
+    pii_type: network
+    severity: low
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: ga_cookie_id_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: cookie
+        relevant_terms: [_ga, client id, cookie, tracking cookie]
+        relevant_contexts: ["Cookie:"]
+    rerank:
+      source: re-rank/common.yml
+      category: network
+
+  common_android_id:
+    code: 9032
+    description: Labeled Android ID / device ID (Fideslang)
+    category: network
+    pii_type: network
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: android_id_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: device_id
+        relevant_terms: [android id, device id, ssaid, device identifier, 기기 id]
+        relevant_contexts: ["Device ID:", "Android ID:"]
+    rerank:
+      source: re-rank/common.yml
+      category: network
+
+  common_advertising_id:
+    code: 9033
+    description: Labeled mobile advertising identifier (Fideslang)
+    category: network
+    pii_type: network
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: advertising_id_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: advertising_id
+        relevant_terms: [idfa, gaid, idfv, advertising id, advertising identifier]
+        relevant_contexts: ["IDFA:", "GAID:", "Advertising ID:"]
+    rerank:
+      source: re-rank/common.yml
+      category: network
+
+  common_vin:
+    code: 9034
+    description: Labeled Vehicle Identification Number (Fideslang)
+    category: government_id
+    pii_type: government_id
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: vin_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: vehicle
+        relevant_terms: [vin, vehicle identification number, vehicle registration]
+        relevant_contexts: ["VIN:"]
+    rerank:
+      source: re-rank/common.yml
+      category: government_id
+
+  common_license_plate:
+    code: 9035
+    description: Labeled license / number plate (Fideslang)
+    category: government_id
+    pii_type: government_id
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: license_plate_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: vehicle
+        relevant_terms: [license plate, licence plate, number plate, plate number, 차량번호, 번호판, 车牌]
+        relevant_contexts: ["License Plate:", "차량번호:"]
+    rerank:
+      source: re-rank/common.yml
+      category: government_id
+
+  common_medical_record_number:
+    code: 9036
+    description: Labeled medical record number (Fideslang)
+    category: medical
+    pii_type: medical
+    severity: high
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: medical_record_number_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: medical_record
+        relevant_terms: [mrn, medical record number, medical record, patient id, 환자번호, カルテ番号]
+        relevant_contexts: ["MRN:", "Patient ID:"]
+    rerank:
+      source: re-rank/common.yml
+      category: medical
+
+  common_insurance_member_id:
+    code: 9037
+    description: Labeled health insurance member / beneficiary ID (Fideslang)
+    category: medical
+    pii_type: medical
+    severity: high
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: insurance_member_id_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: insurance_beneficiary
+        relevant_terms: [insurance id, member id, subscriber id, beneficiary id, policy number, 보험번호]
+        relevant_contexts: ["Member ID:", "Insurance ID:", "Subscriber ID:"]
+    rerank:
+      source: re-rank/common.yml
+      category: medical
+
+  common_genetic_rsid:
+    code: 9038
+    description: dbSNP reference SNP identifier (Fideslang)
+    category: medical
+    pii_type: medical
+    severity: medium
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: genetic_rsid_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: genetic
+        relevant_terms: [snp, rsid, genotype, genetic, genome, 유전자]
+        relevant_contexts: ["SNP:", "Genotype:"]
+    rerank:
+      source: re-rank/common.yml
+      category: medical
+
+  common_dna_sequence:
+    code: 9039
+    description: Raw DNA nucleotide sequence (Fideslang)
+    category: medical
+    pii_type: medical
+    severity: high
+    regex:
+      - source: regex/pii/common/fideslang.yml
+        pattern_id: dna_sequence_01
+    keyword:
+      - source: keyword/fideslang.yml
+        category: genetic
+        relevant_terms: [dna sequence, dna, genome, genomic, genetic]
+        relevant_contexts: ["DNA:"]
+    rerank:
+      source: re-rank/common.yml
+      category: medical

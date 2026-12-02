@@ -1,7 +1,7 @@
 version: "2.0"
 region: Common / International
 region_code: COMM
-code_series: 9001-9023
+code_series: 9001-9039
 engine: re-rank/scoring.yml
 reference: reference/common.yml
 
@@ -523,6 +523,344 @@ entities:
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9024:
+    entity: common_fax_number
+    keyword_scores:
+      "fax number": 75
+      "fax": 65
+      "facsimile": 65
+      "팩스": 65
+      "ファックス": 65
+      "传真": 65
+    context_bonus:
+      "Fax:": 30
+    regex_scores:
+      fax_number_01: 45
+    sum_example:
+      keyword_hits: [65, 75]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9025:
+    entity: common_social_profile_url
+    keyword_scores:
+      "social profile": 60
+      "linkedin": 55
+      "github": 50
+      "profile": 35
+      "프로필": 40
+    context_bonus:
+      "LinkedIn:": 25
+      "GitHub:": 25
+    regex_scores:
+      social_profile_url_01: 45
+    sum_example:
+      keyword_hits: [55, 60]
+      keyword_avg: 57.5
+      context_bonus: 25
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9026:
+    entity: common_uk_postcode
+    keyword_scores:
+      "postcode": 75
+      "post code": 70
+      "postal code": 60
+      "zip code": 50
+    context_bonus:
+      "Postcode:": 30
+      "Postal Code:": 25
+    regex_scores:
+      uk_postcode_01: 35
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9027:
+    entity: common_ca_postal_code
+    keyword_scores:
+      "postal code": 70
+      "code postal": 70
+      "postcode": 50
+      "zip code": 40
+    context_bonus:
+      "Postal Code:": 30
+      "Code postal:": 30
+    regex_scores:
+      ca_postal_code_01: 35
+    sum_example:
+      keyword_hits: [70, 70]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9028:
+    entity: common_password
+    keyword_scores:
+      "password": 75
+      "passwd": 75
+      "pwd": 65
+      "passphrase": 60
+      "비밀번호": 70
+      "パスワード": 70
+      "密码": 70
+    context_bonus:
+      "Password:": 30
+      "비밀번호:": 30
+    regex_scores:
+      password_assignment_01: 50
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9029:
+    entity: common_username
+    keyword_scores:
+      "username": 70
+      "user id": 55
+      "login": 45
+      "아이디": 55
+      "ユーザー名": 60
+      "用户名": 60
+    context_bonus:
+      "Username:": 30
+      "User ID:": 25
+    regex_scores:
+      username_assignment_01: 40
+    sum_example:
+      keyword_hits: [60, 70]
+      keyword_avg: 65
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9030:
+    entity: common_cookie_header
+    keyword_scores:
+      "set-cookie": 75
+      "cookie": 60
+      "session cookie": 65
+      "session id": 55
+      "쿠키": 55
+    context_bonus:
+      "Cookie:": 25
+      "Set-Cookie:": 30
+    regex_scores:
+      cookie_header_01: 45
+    sum_example:
+      keyword_hits: [65, 75]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9031:
+    entity: common_ga_cookie_id
+    keyword_scores:
+      "_ga": 65
+      "client id": 55
+      "cookie": 45
+      "tracking cookie": 60
+    context_bonus:
+      "Cookie:": 20
+    regex_scores:
+      ga_cookie_id_01: 45
+    sum_example:
+      keyword_hits: [60, 65]
+      keyword_avg: 62.5
+      context_bonus: 20
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9032:
+    entity: common_android_id
+    keyword_scores:
+      "android id": 75
+      "device id": 70
+      "ssaid": 70
+      "device identifier": 65
+      "기기 id": 60
+    context_bonus:
+      "Device ID:": 30
+      "Android ID:": 30
+    regex_scores:
+      android_id_01: 45
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9033:
+    entity: common_advertising_id
+    keyword_scores:
+      "idfa": 75
+      "gaid": 75
+      "idfv": 70
+      "advertising id": 70
+      "advertising identifier": 70
+    context_bonus:
+      "IDFA:": 30
+      "GAID:": 30
+      "Advertising ID:": 30
+    regex_scores:
+      advertising_id_01: 45
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9034:
+    entity: common_vin
+    keyword_scores:
+      "vin": 70
+      "vehicle identification number": 80
+      "vehicle registration": 60
+    context_bonus:
+      "VIN:": 30
+    regex_scores:
+      vin_01: 50
+    sum_example:
+      keyword_hits: [70, 80]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9035:
+    entity: common_license_plate
+    keyword_scores:
+      "license plate": 75
+      "licence plate": 75
+      "number plate": 75
+      "plate number": 70
+      "차량번호": 70
+      "번호판": 65
+      "车牌": 65
+    context_bonus:
+      "License Plate:": 30
+      "차량번호:": 30
+    regex_scores:
+      license_plate_01: 40
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9036:
+    entity: common_medical_record_number
+    keyword_scores:
+      "mrn": 75
+      "medical record number": 80
+      "medical record": 65
+      "patient id": 70
+      "환자번호": 70
+      "カルテ番号": 70
+    context_bonus:
+      "MRN:": 30
+      "Patient ID:": 30
+    regex_scores:
+      medical_record_number_01: 50
+    sum_example:
+      keyword_hits: [75, 80]
+      keyword_avg: 77.5
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9037:
+    entity: common_insurance_member_id
+    keyword_scores:
+      "insurance id": 70
+      "member id": 65
+      "subscriber id": 70
+      "beneficiary id": 75
+      "policy number": 55
+      "보험번호": 65
+    context_bonus:
+      "Member ID:": 30
+      "Insurance ID:": 30
+      "Subscriber ID:": 30
+    regex_scores:
+      insurance_member_id_01: 45
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9038:
+    entity: common_genetic_rsid
+    keyword_scores:
+      "snp": 70
+      "rsid": 75
+      "genotype": 65
+      "genetic": 50
+      "genome": 55
+      "유전자": 55
+    context_bonus:
+      "SNP:": 30
+      "Genotype:": 30
+    regex_scores:
+      genetic_rsid_01: 40
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9039:
+    entity: common_dna_sequence
+    keyword_scores:
+      "dna sequence": 80
+      "dna": 60
+      "genome": 55
+      "genomic": 55
+      "genetic": 50
+    context_bonus:
+      "DNA:": 30
+    regex_scores:
+      dna_sequence_01: 45
+    sum_example:
+      keyword_hits: [60, 80]
+      keyword_avg: 70
       context_bonus: 30
       regex_score: 45
       final_score: 100

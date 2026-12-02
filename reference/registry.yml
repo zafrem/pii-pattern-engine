@@ -201,6 +201,22 @@ common_longitude:             9020
 common_coordinates_dms:       9021
 common_passport_generic:      9022
 common_uuid:                  9023
+common_fax_number:            9024
+common_social_profile_url:    9025
+common_uk_postcode:           9026
+common_ca_postal_code:        9027
+common_password:              9028
+common_username:              9029
+common_cookie_header:         9030
+common_ga_cookie_id:          9031
+common_android_id:            9032
+common_advertising_id:        9033
+common_vin:                   9034
+common_license_plate:         9035
+common_medical_record_number: 9036
+common_insurance_member_id:   9037
+common_genetic_rsid:          9038
+common_dna_sequence:          9039
 
 # ── Tech / Tokens / SOX (TECH) ──────────────────────────────────────────────
 tech_generic_token:           9501

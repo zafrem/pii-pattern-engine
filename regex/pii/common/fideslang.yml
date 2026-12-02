@@ -1,0 +1,384 @@
+namespace: comm
+description: >
+  Patterns for Fideslang data categories (https://ethyca.github.io/fideslang/taxonomy/data_categories/)
+  that were not already covered by other pattern files. Each pattern's `fideslang`
+  metadata key holds the Fideslang fides_key it detects. Labeled patterns
+  (password=, VIN:, MRN: ...) are used where the bare value has no recognisable format.
+
+patterns:
+  # ── user.contact ─────────────────────────────────────────────────────────
+  - id: fax_number_01
+    location: comm
+    category: contact
+    description: "Labeled fax number (Fax:, Fax No., Facsimile)"
+    pattern: '(?:fax|facsimile)(?:\s*(?:no\.?|number|num\.?|#))?\s*[:=]?\s*\+?[0-9][0-9 ().\-]{6,18}[0-9]'
+    hit_keywords: ['fax']
+    flags: [IGNORECASE]
+    mask: "Fax: ***-***-****"
+    examples:
+      match:
+        - "Fax: +1 (555) 123-4567"
+        - "fax no. 02-1234-5678"
+      nomatch:
+        - "Fax: 12"
+        - "Phone: 555-123-4567"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.contact.fax_number
+    match_type: exactly_matches
+
+  - id: social_profile_url_01
+    location: comm
+    category: contact
+    description: "Social / personal profile URL (LinkedIn, Facebook, X/Twitter, Instagram, GitHub, Telegram)"
+    pattern: 'https?://(?:www\.)?(?:linkedin\.com/in|facebook\.com|twitter\.com|x\.com|instagram\.com|github\.com|t\.me)/[A-Za-z0-9._\-]{2,64}/?'
+    hit_keywords: ['http']
+    mask: "https://*****/*****"
+    examples:
+      match:
+        - "https://www.linkedin.com/in/jane-doe"
+        - "https://github.com/octocat"
+        - "https://x.com/someuser"
+      nomatch:
+        - "https://example.com/jane"
+        - "https://github.com/"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: low
+    metadata:
+      fideslang: user.contact.url
+    match_type: exactly_matches
+
+  # ── user.contact.address.postal_code ─────────────────────────────────────
+  - id: uk_postcode_01
+    location: comm
+    category: address
+    description: "United Kingdom postcode (e.g. SW1A 1AA)"
+    pattern: '[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}'
+    flags: [IGNORECASE]
+    mask: "*** ***"
+    examples:
+      match:
+        - "SW1A 1AA"
+        - "M1 1AE"
+        - "EC1A1BB"
+      nomatch:
+        - "12345"
+        - "SW1A 1A"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: low
+    metadata:
+      fideslang: user.contact.address.postal_code
+    match_type: exactly_matches
+
+  - id: ca_postal_code_01
+    location: comm
+    category: address
+    description: "Canadian postal code (A1A 1A1)"
+    pattern: '[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z] ?[0-9][ABCEGHJ-NPRSTV-Z][0-9]'
+    flags: [IGNORECASE]
+    mask: "*** ***"
+    examples:
+      match:
+        - "K1A 0B1"
+        - "M5V3L9"
+      nomatch:
+        - "D1A 0B1"
+        - "K1A 0B"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: low
+    metadata:
+      fideslang: user.contact.address.postal_code
+    match_type: exactly_matches
+
+  # ── user.authorization / user.account ────────────────────────────────────
+  - id: password_assignment_01
+    location: comm
+    category: credential
+    description: "Password assignment (password=..., passwd: ..., pwd=...)"
+    pattern: '(?:password|passwd|pwd)\s*[:=]\s*[^\s,;]{4,64}'
+    hit_keywords: ['password', 'passwd', 'pwd']
+    flags: [IGNORECASE]
+    mask: "password=********"
+    examples:
+      match:
+        - "password=Hunter2!x"
+        - "passwd: s3cr3t-pass"
+        - "PWD=abcd1234"
+      nomatch:
+        - "password"
+        - "password=abc"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: critical
+    metadata:
+      fideslang: user.authorization.password
+    match_type: exactly_matches
+
+  - id: username_assignment_01
+    location: comm
+    category: credential
+    description: "Username assignment (username=..., login: ..., user_id=...)"
+    pattern: '(?:user(?:name|_?id)?|login(?:_?name)?)\s*[:=]\s*[A-Za-z0-9._@\-]{3,64}'
+    hit_keywords: ['user', 'login']
+    flags: [IGNORECASE]
+    mask: "username=*****"
+    examples:
+      match:
+        - "username=jdoe42"
+        - "login: jane.doe@example.com"
+        - "user_id=abc123"
+      nomatch:
+        - "username"
+        - "user=ab"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: low
+    metadata:
+      fideslang: user.account.username
+    match_type: exactly_matches
+
+  # ── user.device ──────────────────────────────────────────────────────────
+  - id: cookie_header_01
+    location: comm
+    category: device
+    description: "HTTP Cookie / Set-Cookie header name=value pair"
+    pattern: '(?:set-)?cookie:\s*[A-Za-z0-9_.\-]+=[^;\s]+'
+    hit_keywords: ['cookie:']
+    flags: [IGNORECASE]
+    mask: "Cookie: ****=****"
+    examples:
+      match:
+        - "Set-Cookie: sessionid=abc123def456"
+        - "Cookie: _ga=GA1.2.123456789.1700000000"
+      nomatch:
+        - "Cookie: "
+        - "cookie policy"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: medium
+    metadata:
+      fideslang: user.device.cookie
+    match_type: exactly_matches
+
+  - id: ga_cookie_id_01
+    location: comm
+    category: device
+    description: "Google Analytics client ID cookie value (GA1.x.<random>.<timestamp>)"
+    pattern: 'GA1\.[1-3]\.[0-9]{6,10}\.[0-9]{10}'
+    hit_keywords: ['ga1.']
+    min_digit_run: 6
+    mask: "GA1.*.*********.**********"
+    examples:
+      match:
+        - "GA1.2.123456789.1700000000"
+        - "GA1.1.987654321.1650000000"
+      nomatch:
+        - "GA1.2.123.1700000000"
+        - "GA4.2.123456789.1700000000"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: low
+    metadata:
+      fideslang: user.device.cookie_id
+    match_type: exactly_matches
+
+  - id: android_id_01
+    location: comm
+    category: device
+    description: "Labeled Android ID / device ID (16 hex digits)"
+    pattern: '(?:android[_ \-]?id|device[_ \-]?id|ssaid)\s*[:=]\s*[0-9a-f]{16}'
+    hit_keywords: ['android', 'device', 'ssaid']
+    flags: [IGNORECASE]
+    mask: "device_id=****************"
+    examples:
+      match:
+        - "android_id=9774d56d682e549c"
+        - "Device ID: 0123456789abcdef"
+      nomatch:
+        - "android_id=9774d56d"
+        - "device_id=zzzzzzzzzzzzzzzz"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.device.device_id
+    match_type: exactly_matches
+
+  # ── user.unique_id.pseudonymous ──────────────────────────────────────────
+  - id: advertising_id_01
+    location: comm
+    category: device
+    description: "Labeled mobile advertising identifier (IDFA / IDFV / GAID / AAID, UUID format)"
+    pattern: '(?:idfa|idfv|gaid|aaid|advertising[_ \-]?id)\s*[:=]\s*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+    hit_keywords: ['idfa', 'idfv', 'gaid', 'aaid', 'advertising']
+    flags: [IGNORECASE]
+    mask: "idfa=********-****-****-****-************"
+    examples:
+      match:
+        - "idfa=6D92078A-8246-4BA4-AE5B-76104861E7DC"
+        - "advertising_id: 38400000-8cf0-11bd-b23e-10b96e40000d"
+      nomatch:
+        - "idfa=6D92078A-8246"
+        - "6D92078A-8246-4BA4-AE5B-76104861E7DC"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.unique_id.pseudonymous
+    match_type: exactly_matches
+
+  # ── user.government_id.vehicle_registration ──────────────────────────────
+  - id: vin_01
+    location: comm
+    category: vehicle
+    description: "Labeled Vehicle Identification Number (17 chars, no I/O/Q)"
+    pattern: '(?:vin|vehicle identification number)\s*[:#=]?\s*[A-HJ-NPR-Z0-9]{17}'
+    hit_keywords: ['vin', 'vehicle identification number']
+    flags: [IGNORECASE]
+    mask: "VIN: *****************"
+    examples:
+      match:
+        - "VIN: 1HGCM82633A004352"
+        - "Vehicle Identification Number 1M8GDM9AXKP042788"
+      nomatch:
+        - "VIN: 1HGCM82633A00435"
+        - "VIN: 1HGCM82633A00435I"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.government_id.vehicle_registration
+    match_type: exactly_matches
+
+  - id: license_plate_01
+    location: comm
+    category: vehicle
+    description: "Labeled license / number plate (2-10 alphanumeric characters)"
+    pattern: '(?:licen[sc]e plate|number plate|plate (?:no\.?|number)|registration (?:no\.?|number))\s*[:#=]?\s*[A-Z0-9][A-Z0-9 \-]{0,8}[A-Z0-9]'
+    hit_keywords: ['plate', 'registration']
+    flags: [IGNORECASE]
+    mask: "Plate: ******"
+    examples:
+      match:
+        - "License plate: 7ABC123"
+        - "number plate AB12 CDE"
+        - "registration no. 12-GA-3456"
+      nomatch:
+        - "License plate:"
+        - "license plates are required"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.government_id.vehicle_registration
+    match_type: exactly_matches
+
+  # ── user.health_and_medical ──────────────────────────────────────────────
+  - id: medical_record_number_01
+    location: comm
+    category: medical
+    description: "Labeled medical record number (MRN, medical record no., patient ID)"
+    pattern: '(?:mrn|medical record(?: number| no\.?| #)|patient id)\s*[:#=]?\s*[A-Z]{0,3}[0-9]{5,12}'
+    hit_keywords: ['mrn', 'medical record', 'patient id']
+    flags: [IGNORECASE]
+    mask: "MRN: ********"
+    examples:
+      match:
+        - "MRN: 00123456"
+        - "Medical record number A1234567"
+        - "patient id=987654321"
+      nomatch:
+        - "MRN: 1234"
+        - "MRN: abcdefgh"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: high
+    metadata:
+      fideslang: user.health_and_medical.record_id
+    match_type: exactly_matches
+
+  - id: insurance_member_id_01
+    location: comm
+    category: medical
+    description: "Labeled health insurance member / beneficiary / subscriber ID"
+    pattern: '(?:insurance|policy|member|beneficiary|subscriber)\s*(?:id|no\.?|number|#)\s*[:#=]?\s*[A-Z]{0,3}[0-9]{6,12}[A-Z0-9]{0,3}'
+    hit_keywords: ['insurance', 'policy', 'member', 'beneficiary', 'subscriber']
+    flags: [IGNORECASE]
+    mask: "Member ID: *********"
+    examples:
+      match:
+        - "Insurance ID: XYZ123456789"
+        - "member number 1234567890"
+        - "Subscriber ID: 998877665"
+      nomatch:
+        - "Member ID: 12345"
+        - "Insurance ID: none"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: high
+    metadata:
+      fideslang: user.health_and_medical.insurance_beneficiary_id
+    match_type: exactly_matches
+
+  - id: genetic_rsid_01
+    location: comm
+    category: medical
+    description: "dbSNP reference SNP identifier (rs followed by 4-10 digits), used in genetic data"
+    pattern: 'rs[0-9]{4,10}'
+    hit_keywords: ['rs']
+    min_digit_run: 4
+    mask: "rs********"
+    examples:
+      match:
+        - "rs1234567"
+        - "rs429358"
+      nomatch:
+        - "rs123"
+        - "rx1234567"
+    policy:
+      store_raw: false
+      action_on_match: report
+      severity: medium
+    metadata:
+      fideslang: user.health_and_medical.genetic
+    match_type: exactly_matches
+
+  - id: dna_sequence_01
+    location: comm
+    category: medical
+    description: "Raw DNA nucleotide sequence (30+ consecutive A/C/G/T bases, upper-case)"
+    pattern: '[ACGT]{30,}'
+    mask: "[DNA_SEQUENCE]"
+    examples:
+      match:
+        - "ATGCGTACGTTAGCTAGCTAGGATCCGATCGATCG"
+        - "GATTACAGATTACAGATTACAGATTACAGATTACA"
+      nomatch:
+        - "ATGCGTACGTTAGC"
+        - "ATGCGTACGTTAGCTAGCTAGGATCCGAXCGATCG"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: high
+    metadata:
+      fideslang: user.health_and_medical.genetic
+    match_type: exactly_matches

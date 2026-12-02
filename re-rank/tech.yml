@@ -162,6 +162,7 @@ entities:
     entity: tech_google_api_key
     keyword_scores:
       google api: 80
+      google_api_key: 90
       api key: 75
       google key: 80
       gcp key: 80

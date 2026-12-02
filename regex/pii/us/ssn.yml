@@ -5,7 +5,7 @@ patterns:
   location: us
   category: ssn
   description: US Social Security Number (SSN)
-  pattern: '(?:[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{3}[0-9]{2}[0-9]{4})'
+  pattern: '\b(?:[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{3}[0-9]{2}[0-9]{4})\b'
   min_digit_run: 4
   verification: us_ssn_valid
   mask: '***-**-****'
@@ -34,7 +34,7 @@ patterns:
   location: us
   category: ssn
   description: Individual Taxpayer Identification Number (9XX-XX-XXXX)
-  pattern: '9[0-9]{2}(?:-[0-9]{2}-[0-9]{4}|[0-9]{6})'
+  pattern: '\b9[0-9]{2}(?:-[0-9]{2}-[0-9]{4}|[0-9]{6})\b'
   min_digit_run: 4
   mask: '***-**-****'
   examples:

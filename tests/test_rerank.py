@@ -1002,3 +1002,12 @@ class TestReRankEdgeCases:
         assert ssn_finding.final_score == 100.0
         assert ssn_finding.label == "definite_pii"
         assert ssn_finding.action == "redact"
+
+    def test_ascii_keyword_word_boundary(self, scorer):
+        """Short ASCII keywords like 'pass' must not match inside 'password'."""
+        in_password = scorer.score("password=None sha256=60718293", 6022)
+        assert not any(kw == "pass" for kw, _ in in_password["keyword_hits"])
+
+        as_word = scorer.score("Pass: 60718293", 6022)
+        assert any(kw == "pass" for kw, _ in as_word["keyword_hits"])
+        assert as_word["final_score"] == 100.0

@@ -33,6 +33,7 @@ EQUIVALENCE_TEXTS = [
     "CVE-2021-44228 affects the server; token sk_live_abcdefghijklmnopqrstuvwx.",
     "mix 0x52908400098527886E0F7030069857D2E4169EE7 and 192.0.2.1 and 7000000000",
     "page 3, section 2, revision 14 — no identifiers at all",
+    "Facsimile: +1 (555) 123-4567 is our old office line.",
 ]
 
 
@@ -95,6 +96,38 @@ class TestRerankedDetection:
         for s in scored:
             assert s.final_score >= 60
             assert s.label in ("definite_pii", "high_confidence_pii", "probable_pii")
+
+    def test_facsimile_not_dropped_by_prefilter(self, det):
+        text = "Facsimile: +1 (555) 123-4567 is our old office line."
+        scored = det.detect_reranked(text, min_score=50)
+        assert any(s.entity_code == 9024 for s in scored)  # common_fax_number
+
+    def test_ssn_does_not_steal_credit_card_prefix(self, det):
+        text = "Employee SSN 123-45-6789, card on file 4111111111111111."
+        scored = det.detect_reranked(text, min_score=50)
+        by_text = {s.text: s.entity_code for s in scored}
+        assert by_text.get("123-45-6789") == 5002
+        assert by_text.get("4111111111111111") == 9008
+
+    def test_kr_018_mobile_detected(self, det):
+        scored = det.detect_reranked("휴대폰 번호: 018-1234-5678", min_score=50)
+        assert any(s.entity_code == 1006 and s.text == "018-1234-5678" for s in scored)
+
+    def test_prose_false_positive_regressions(self, det):
+        prose = (
+            "A valid license plate is required for all vehicles entering the garage. "
+            "Please complete your registration number before arrival and confirm attendance. "
+            "Check orders12345 and users987654; separator AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA."
+        )
+        scored = det.detect_reranked(prose, min_score=40)
+        bad_patterns = {
+            "pii/common/fideslang.yml::license_plate_01",
+            "pii/common/fideslang.yml::genetic_rsid_01",
+            "pii/common/fideslang.yml::dna_sequence_01",
+            "pii/common/financial.yml::swift_bic",
+            "pii/in/other.yml::ifsc_01",
+        }
+        assert not any(s.pattern in bad_patterns for s in scored), scored
 
 
 

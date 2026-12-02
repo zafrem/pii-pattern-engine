@@ -4,8 +4,9 @@ patterns:
 - id: ifsc_01
   location: in
   category: bank
-  description: IFSC code (4 letters + 7 alphanumeric)
-  pattern: '[A-Z]{4}[0-9A-Z]{7}'
+  description: IFSC code (4 letters + 0 + 6 alphanumeric)
+  pattern: '\b[A-Z]{4}0[0-9A-Z]{6}\b'
+  min_digit_run: 1
   flags:
   - IGNORECASE
   mask: AAAA*******
@@ -18,6 +19,8 @@ patterns:
     - SBI0001234
     - SBIN000123
     - SBIN00012345
+    - SBIN1001234
+    - registration
   policy:
     store_raw: false
     action_on_match: report

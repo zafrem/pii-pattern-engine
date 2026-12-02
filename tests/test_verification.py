@@ -47,6 +47,7 @@ from verification import (
     spain_dni_valid,
     spain_nie_valid,
     sweden_personnummer_valid,
+    swift_bic_valid,
     tw_national_id_valid,
     unregister_verification_function,
     us_address_valid,
@@ -1048,3 +1049,23 @@ class TestUsccValid:
 
     def test_registered_by_name(self):
         assert get_verification_function("uscc_valid") is uscc_valid
+
+
+class TestSwiftBicValid:
+    """Tests for ISO 9362 SWIFT/BIC verification."""
+
+    def test_valid_bic_codes(self):
+        for code in ["ABCDUS33", "WREKJPJTXXX", "DEUTDEFF", "COBADEFFXXX", "BNPAFRPP"]:
+            assert swift_bic_valid(code), code
+
+    def test_invalid_country_code_rejected(self):
+        for code in ["ABCDZZ33", "ABCDXX33XXX", "PASSWORD", "COMPLETE", "ENTERING"]:
+            assert not swift_bic_valid(code), code
+
+    def test_repeating_chars_rejected(self):
+        assert not swift_bic_valid("AAAAAAAA")
+        assert not swift_bic_valid("CCCCCCCCCCC")
+
+    def test_invalid_length_rejected(self):
+        assert not swift_bic_valid("ABCDUS3")
+        assert not swift_bic_valid("ABCDEUS33")

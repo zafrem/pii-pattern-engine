@@ -11,14 +11,15 @@ patterns:
     location: comm
     category: contact
     description: "Labeled fax number (Fax:, Fax No., Facsimile)"
-    pattern: '(?:fax|facsimile)(?:\s*(?:no\.?|number|num\.?|#))?\s*[:=]?\s*\+?[0-9][0-9 ().\-]{6,18}[0-9]'
-    hit_keywords: ['fax']
+    pattern: '\b(?:fax|facsimile)(?:\s*(?:no\.?|number|num\.?|#))?\s*[:=]?\s*\+?[0-9][0-9 ().\-]{6,18}[0-9]\b'
+    hit_keywords: ['fax', 'facsimile']
     flags: [IGNORECASE]
     mask: "Fax: ***-***-****"
     examples:
       match:
         - "Fax: +1 (555) 123-4567"
         - "fax no. 02-1234-5678"
+        - "Facsimile: +1 (555) 123-4567"
       nomatch:
         - "Fax: 12"
         - "Phone: 555-123-4567"
@@ -58,7 +59,7 @@ patterns:
     location: comm
     category: address
     description: "United Kingdom postcode (e.g. SW1A 1AA)"
-    pattern: '[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}'
+    pattern: '\b[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}\b'
     flags: [IGNORECASE]
     mask: "*** ***"
     examples:
@@ -81,7 +82,7 @@ patterns:
     location: comm
     category: address
     description: "Canadian postal code (A1A 1A1)"
-    pattern: '[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z] ?[0-9][ABCEGHJ-NPRSTV-Z][0-9]'
+    pattern: '\b[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z] ?[0-9][ABCEGHJ-NPRSTV-Z][0-9]\b'
     flags: [IGNORECASE]
     mask: "*** ***"
     examples:
@@ -104,7 +105,7 @@ patterns:
     location: comm
     category: credential
     description: "Password assignment (password=..., passwd: ..., pwd=...)"
-    pattern: '(?:password|passwd|pwd)\s*[:=]\s*[^\s,;]{4,64}'
+    pattern: '\b(?:password|passwd|pwd)\s*[:=]\s*[^\s,;)\]"''\}]{4,64}'
     hit_keywords: ['password', 'passwd', 'pwd']
     flags: [IGNORECASE]
     mask: "password=********"
@@ -116,6 +117,7 @@ patterns:
       nomatch:
         - "password"
         - "password=abc"
+        - "password=None):"
     policy:
       store_raw: false
       action_on_match: redact
@@ -128,7 +130,7 @@ patterns:
     location: comm
     category: credential
     description: "Username assignment (username=..., login: ..., user_id=...)"
-    pattern: '(?:user(?:name|_?id)?|login(?:_?name)?)\s*[:=]\s*[A-Za-z0-9._@\-]{3,64}'
+    pattern: '\b(?:user(?:name|_?id)?|login(?:_?name)?)\s*[:=]\s*[A-Za-z0-9._@\-]{3,64}'
     hit_keywords: ['user', 'login']
     flags: [IGNORECASE]
     mask: "username=*****"
@@ -269,8 +271,8 @@ patterns:
   - id: license_plate_01
     location: comm
     category: vehicle
-    description: "Labeled license / number plate (2-10 alphanumeric characters)"
-    pattern: '(?:licen[sc]e plate|number plate|plate (?:no\.?|number)|registration (?:no\.?|number))\s*[:#=]?\s*[A-Z0-9][A-Z0-9 \-]{0,8}[A-Z0-9]'
+    description: "Labeled license / number plate (2-10 alphanumeric characters, containing at least one digit)"
+    pattern: '\b(?:licen[sc]e plate|number plate|plate (?:no\.?|number)|registration (?:no\.?|number))\s*[:#=]?\s*(?:[A-Z]{1,4}[ \-]?[0-9][A-Z0-9]{0,6}(?:(?:-[A-Z0-9]{1,4}){0,2}| [A-Z0-9]{3,4})|[0-9]{1,4}[ \-]?[A-Z][A-Z0-9]{0,6}(?:-[A-Z0-9]{1,4}){0,2}|[0-9]{2,4}-[0-9]{2,4})\b'
     hit_keywords: ['plate', 'registration']
     flags: [IGNORECASE]
     mask: "Plate: ******"
@@ -279,9 +281,12 @@ patterns:
         - "License plate: 7ABC123"
         - "number plate AB12 CDE"
         - "registration no. 12-GA-3456"
+        - "License plate: ABC-1234"
       nomatch:
         - "License plate:"
         - "license plates are required"
+        - "license plate is required"
+        - "registration number before arrival"
     policy:
       store_raw: false
       action_on_match: report
@@ -343,7 +348,7 @@ patterns:
     location: comm
     category: medical
     description: "dbSNP reference SNP identifier (rs followed by 4-10 digits), used in genetic data"
-    pattern: 'rs[0-9]{4,10}'
+    pattern: '\brs[0-9]{4,10}\b'
     hit_keywords: ['rs']
     min_digit_run: 4
     mask: "rs********"
@@ -354,6 +359,7 @@ patterns:
       nomatch:
         - "rs123"
         - "rx1234567"
+        - "orders12345"
     policy:
       store_raw: false
       action_on_match: report
@@ -366,7 +372,8 @@ patterns:
     location: comm
     category: medical
     description: "Raw DNA nucleotide sequence (30+ consecutive A/C/G/T bases, upper-case)"
-    pattern: '[ACGT]{30,}'
+    pattern: '\b[ACGT]{30,}\b'
+    verification: not_repeating_pattern
     mask: "[DNA_SEQUENCE]"
     examples:
       match:
@@ -375,6 +382,8 @@ patterns:
       nomatch:
         - "ATGCGTACGTTAGC"
         - "ATGCGTACGTTAGCTAGCTAGGATCCGAXCGATCG"
+        - "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        - "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
     policy:
       store_raw: false
       action_on_match: redact

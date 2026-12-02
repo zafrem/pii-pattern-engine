@@ -6,7 +6,7 @@ patterns:
   category: phone
   description: Korean mobile phone number (010/011/016/017/018/019, optional +82/0082
     code; the trunk 0 is dropped when the international code is present)
-  pattern: '(?:(?:\+|00)82[\t\n\f\r -]?|0)1[01679][ -]?[0-9]{3,4}[ -]?[0-9]{4}'
+  pattern: '(?:(?:\+|00)82[\t\n\f\r -]?|0)1[016789][ -]?[0-9]{3,4}[ -]?[0-9]{4}'
   min_digit_run: 4
   verification: not_repeating_pattern
   mask: '***-****-****'
@@ -17,6 +17,7 @@ patterns:
     - 010 1234 5678
     - 011-1234-5678
     - 016-9999-8888
+    - 018-1234-5678
     - '+82 10-1234-5678'
     - '+821012345678'
     - 0082 10-1234-5678
@@ -35,13 +36,14 @@ patterns:
   category: phone
   description: Korean mobile phone number with closing parenthesis after prefix (e.g.,
     010)XXXX-XXXX)
-  pattern: '01[01679]\)[0-9]{3,4}-[0-9]{4}'
+  pattern: '01[016789]\)[0-9]{3,4}-[0-9]{4}'
   min_digit_run: 4
   mask: 010)****-****
   examples:
     match:
     - 010)1234-5678
     - 010)123-4567
+    - 018)1234-5678
     nomatch:
     - 010-1234-5678
     - 012)1234-5678
@@ -134,7 +136,7 @@ patterns:
   description: Korean phone number dictated as Hangul digit-words (e.g. 공일공 일이삼사
     오육칠팔 = 010-1234-5678). A run of 9-11 spoken digits, separated by an optional single
     space or hyphen; the length bound keeps common digit-word homographs (이/사/오/구) from firing.
-  pattern: '(?<![공영일이삼사오육륙칠팔구])[공영일이삼사오육륙칠팔구](?:[ \-]?[공영일이삼사오육륙칠팔구]){8,10}(?![공영일이삼사오육륙칠팔구])'
+  pattern: '[공영일이삼사오육륙칠팔구](?:[ \-]?[공영일이삼사오육륙칠팔구]){8,10}'
   mask: '***-****-****'
   examples:
     match:

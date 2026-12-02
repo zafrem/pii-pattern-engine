@@ -39,8 +39,12 @@ class ReDoSChecker:
     def __init__(self, base_path: str = "regex"):
         self.base_path = Path(base_path)
 
-    def _iter_patterns(self) -> List[Tuple[str, str, Path]]:
-        """Yield (pattern_id, pattern_string, file_path) for every pattern."""
+    def _iter_patterns(self) -> List[Tuple[str, str, List[str], Path]]:
+        """Yield (pattern_id, pattern_string, flags, file_path) for every pattern.
+
+        Uses the ``langs.go`` RE2 variant when declared, matching
+        ``tests/test_patterns.py::TestPatternRE2``.
+        """
         patterns = []
         for yaml_file in sorted(self.base_path.rglob("*.yml")):
             try:
@@ -51,8 +55,12 @@ class ReDoSChecker:
             if not data or "patterns" not in data:
                 continue
             for p in data["patterns"]:
+                pat = p.get("pattern", "")
+                if isinstance(p.get("langs"), dict) and "go" in p["langs"]:
+                    pat = p["langs"]["go"]
+                flags = p.get("flags") or []
                 patterns.append(
-                    (p.get("id", "unknown"), p.get("pattern", ""), yaml_file)
+                    (p.get("id", "unknown"), pat, flags, yaml_file)
                 )
         return patterns
 
@@ -60,9 +68,17 @@ class ReDoSChecker:
         """Return (unsafe_patterns, total_patterns)."""
         unsafe = []
         patterns = self._iter_patterns()
-        for pattern_id, pattern, yaml_file in patterns:
+        for pattern_id, pattern, flags, yaml_file in patterns:
+            options = re2.Options()
+            for flag_name in flags:
+                if flag_name in ("IGNORECASE", "I"):
+                    options.case_sensitive = False
+                elif flag_name in ("MULTILINE", "M"):
+                    options.one_line = False
+                elif flag_name in ("DOTALL", "S"):
+                    options.dot_nl = True
             try:
-                re2.compile(pattern)
+                re2.compile(pattern, options)
             except re2.error as e:  # pattern is not linear-time safe under RE2
                 unsafe.append(
                     {

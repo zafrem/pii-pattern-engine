@@ -444,11 +444,49 @@ class ReRankScorer:
 
     # ── internals ───────────────────────────────────────────────────────────
 
+    @staticmethod
+    def _term_in_text(term_lower: str, s_lower: str) -> bool:
+        """Check whether ``term_lower`` occurs in ``s_lower``.
+
+        For terms starting or ending with an ASCII alphanumeric character,
+        require an ASCII alphanumeric boundary on that side so short tokens
+        like ``"pass"`` do not falsely match inside ``"password"`` (while
+        preserving CJK substring matching and punctuation-delimited labels
+        like ``"SSN:"`` or ``"user_id"``).
+        """
+        if not term_lower or term_lower not in s_lower:
+            return False
+        need_left = term_lower[0].isascii() and term_lower[0].isalnum()
+        need_right = term_lower[-1].isascii() and term_lower[-1].isalnum()
+        if not need_left and not need_right:
+            return True
+        n = len(term_lower)
+        text_len = len(s_lower)
+        start = 0
+        while True:
+            idx = s_lower.find(term_lower, start)
+            if idx == -1:
+                return False
+            left_ok = (
+                not need_left
+                or idx == 0
+                or not (s_lower[idx - 1].isascii() and s_lower[idx - 1].isalnum())
+            )
+            end = idx + n
+            right_ok = (
+                not need_right
+                or end == text_len
+                or not (s_lower[end].isascii() and s_lower[end].isalnum())
+            )
+            if left_ok and right_ok:
+                return True
+            start = idx + 1
+
     def _keyword_score(self, entity: dict, s_lower: str) -> Tuple[float, List[Tuple[str, float]]]:
         hits = [
             (str(kw), sc)
             for kw, sc in (entity.get("keyword_scores") or {}).items()
-            if str(kw).lower() in s_lower
+            if self._term_in_text(str(kw).lower(), s_lower)
         ]
         avg = sum(sc for _, sc in hits) / len(hits) if hits else 0.0
         return avg, hits
@@ -458,7 +496,7 @@ class ReRankScorer:
             (
                 int(bonus)
                 for ctx, bonus in (entity.get("context_bonus") or {}).items()
-                if str(ctx).lower() in s_lower
+                if self._term_in_text(str(ctx).lower(), s_lower)
             ),
             default=0,
         )

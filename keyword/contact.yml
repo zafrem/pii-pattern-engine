@@ -6,6 +6,7 @@ description: Keywords related to contact information (email, phone, address)
 
 categories:
   email:
+    data_category: user.contact.email
     description: Email addresses
     patterns:
       - email
@@ -34,6 +35,7 @@ categories:
       - "Courriel:"
 
   phone:
+    data_category: user.contact.phone_number
     description: Phone numbers
     patterns:
       - phone
@@ -74,6 +76,7 @@ categories:
       - "Téléphone:"
 
   address:
+    data_category: user.contact.address
     description: Physical addresses
     patterns:
       - address

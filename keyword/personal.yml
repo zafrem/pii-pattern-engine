@@ -6,6 +6,7 @@ description: Keywords related to personal information (names, dates of birth, et
 
 categories:
   name:
+    data_category: user.name
     description: Personal names
     patterns:
       - name
@@ -40,6 +41,7 @@ categories:
       - "Prénom:"
 
   date_of_birth:
+    data_category: user.demographic.date_of_birth
     description: Date of birth
     patterns:
       - dob
@@ -68,6 +70,7 @@ categories:
       - "Date de naissance:"
 
   age:
+    data_category: user.demographic.age_range
     description: Age information
     patterns:
       - age
@@ -89,6 +92,7 @@ categories:
       - "Âge:"
 
   gender:
+    data_category: user.demographic.gender
     description: Gender information
     patterns:
       - gender
@@ -112,6 +116,7 @@ categories:
       - "Sexe:"
 
   nationality:
+    data_category: user.demographic.nationality
     description: Nationality/citizenship
     patterns:
       - nationality

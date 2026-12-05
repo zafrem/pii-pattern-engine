@@ -134,7 +134,7 @@ In your pattern definition files (e.g., `pii-pattern-engine/regex/hash/tokens.ym
 
 ```yaml
 patterns:
-  - id: github_token_01
+  - id: system.authentication.github_token_01
     location: comm
     pattern: 'ghp_[A-Za-z0-9]{36,}'
     verification: high_entropy_token  # References the function name

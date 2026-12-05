@@ -23,20 +23,20 @@ description: >
 #     entity        : kr_rrn  (code 1002)
 #     keyword_hits  : [주민등록번호=90, 주민번호=90] → avg = 90
 #     context_bonus : "주민등록번호:" → +40  (labeled field found)
-#     regex_score   : rrn_01 → 50
+#     regex_score   : user.government_id.rrn_01 → 50
 #     final_score   : min(90 + 40 + 50, 100) = 100 → definite_pii
 #
 #   Example B — generic keyword hits + regex:
 #     entity        : common_email  (code 9001)
 #     keyword_hits  : [mail=30, e-mail=60, email=60, email address=70] → avg = 55
 #     context_bonus : none → 0
-#     regex_score   : email_01 → 50
+#     regex_score   : user.contact.email_01 → 50
 #     final_score   : min(55 + 0 + 50, 100) = 100 → definite_pii
 #
 #   Example C — regex only, no keyword:
 #     entity        : us_ssn  (code 5002)
 #     keyword_avg   : 0  (no context keywords found)
-#     regex_score   : ssn_01 → 50
+#     regex_score   : user.government_id.ssn_01 → 50
 #     final_score   : 50 → possible_pii
 #
 # ---------------------------------------------------------------------------

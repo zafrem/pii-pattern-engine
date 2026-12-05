@@ -136,7 +136,7 @@ Text: `"DOB: 25/12/1990"`
 ```
 keyword "dob"=75 → avg = 75
 context "DOB:" → +30
-regex date_slash_01 no match (pattern expects YYYY/MM/DD) → +0
+regex user.demographic.date_slash_01 no match (pattern expects YYYY/MM/DD) → +0
 ─────────────────────────────
 raw  = 75 + 30 + 0 = 105 → capped to 100
 label: definite_pii
@@ -149,7 +149,7 @@ Text: `"rk_demo_AbcdefghijklmnopQRSTUVWXYZ12345678"`
 ```
 no keywords match → avg = 0
 no context label  → +0
-regex stripe_key_01 matches → +60
+regex system.authentication.stripe_key_01 matches → +60
 ─────────────────────────────
 raw  = 0 + 0 + 60 = 60
 label: probable_pii
@@ -162,7 +162,7 @@ Text: `"Server IP is 10.0.0.1"`
 ```
 keyword "ip"=50, "server"=30 → avg = 40
 no context label              → +0
-regex ipv4_01 matches         → +40
+regex user.device.ipv4_01 matches         → +40
 ─────────────────────────────
 raw  = 40 + 0 + 40 = 80
 label: high_confidence_pii

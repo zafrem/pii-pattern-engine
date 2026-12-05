@@ -194,7 +194,7 @@ Use `google-re2` instead of `re` if you want the linear-time guarantee enforced.
 - Pre-filter: port as above (`aho-corasick` npm or a small trie).
 
 ### The one language-divergent pattern
-`regex/pii/kr/phone.yml :: mobile_hangul_spoken_01` uses look-behind/look-ahead
+`regex/pii/kr/phone.yml :: user.contact.mobile_hangul_spoken_01` uses look-behind/look-ahead
 that RE2 cannot express, so it carries a `langs:` block: the `go` variant drops
 the guards (relying on the length bound), while `python`/`java`/`javascript` keep
 them. **Rule: if a pattern has `langs.<yourlang>`, use it; otherwise use

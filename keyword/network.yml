@@ -6,6 +6,7 @@ description: Keywords related to network identifiers (IP addresses, URLs, domain
 
 categories:
   ip_address:
+    data_category: user.device.ip_address
     description: IP addresses (IPv4/IPv6)
     patterns:
       - ip
@@ -41,6 +42,7 @@ categories:
       - "IP:"
 
   url:
+    data_category: user.contact.url
     description: URLs and web addresses
     patterns:
       - url
@@ -75,6 +77,7 @@ categories:
       - "Lien:"
 
   mac_address:
+    data_category: user.device.mac_address
     description: MAC addresses
     patterns:
       - mac

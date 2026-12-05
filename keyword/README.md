@@ -14,13 +14,16 @@ Keywords provide contextual clues that commonly appear near sensitive data patte
 ## Structure
 
 ```
-keywords/
+keyword/
 ├── README.md              # This file
+├── CATEGORIES.md          # Hierarchical data-category coverage matrix
+├── address.yml            # Regional physical address indicators (US, KR, JP, CN, TW, ES, FR)
+├── categories.yml         # Extended & semantic data categories
+├── contact.yml            # Email, phone, addresses
 ├── financial.yml          # Bank accounts, credit cards, IBAN
 ├── identification.yml     # SSN, passport, national IDs
-├── contact.yml           # Email, phone, addresses
-├── network.yml           # IP addresses, URLs
-└── personal.yml          # Names, DOB, gender, etc.
+├── network.yml            # IP addresses, URLs, MAC addresses
+└── personal.yml           # Names, DOB, age, gender, nationality
 ```
 
 ## File Format
@@ -33,6 +36,7 @@ description: <category_description>
 
 categories:
   <subcategory>:
+    data_category: <domain>.<category>.<subcategory>
     description: <subcategory_description>
     patterns:
       - keyword1
@@ -171,6 +175,7 @@ Example:
 ```yaml
 categories:
   new_subcategory:
+    data_category: <domain>.<category>.<subcategory>
     description: Description of new subcategory
     patterns:
       - english_keyword

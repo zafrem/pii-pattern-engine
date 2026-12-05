@@ -1,133 +1,46 @@
 # Pattern to Keyword Mapping
 
-This document maps pattern files to their corresponding keyword categories for easy reference.
+This document maps regex pattern files to their corresponding keyword files and
+hierarchical `data_category` paths (defined in `reference/taxonomy.yml`, depth 1–3).
 
 ## Mapping Table
 
-| Pattern File | Keyword Category | Keyword Subcategory | Severity |
-|--------------|-----------------|---------------------|----------|
-| **Financial Patterns** |
-| */banks.yml | financial.yml | bank | critical |
-| common/credit-cards.yml | financial.yml | credit_card | critical |
-| iban.yml | financial.yml | iban | critical |
-| **Identification Patterns** |
-| us/ssn.yml | identification.yml | ssn | critical |
-| kr/rrn.yml | identification.yml | rrn | critical |
-| */identification.yml | identification.yml | passport, national_id, drivers_license | critical |
-| **Contact Patterns** |
-| common/email.yml | contact.yml | email | medium |
-| */phone.yml | contact.yml | phone | medium |
-| */other.yml (addresses) | contact.yml | address | medium |
-| **Network Patterns** |
-| common/ip.yml | network.yml | ip_address | low |
-| common/urls.yml | network.yml | url | low |
-| **Personal Patterns** |
-| */other.yml (names, DOB) | personal.yml | name, date_of_birth, age, gender, nationality | medium |
+| Pattern File | Keyword File | Keyword Subcategory | `data_category` | Severity |
+|---|---|---|---|---|
+| **Financial** | | | | |
+| `*/banks.yml` | `keyword/financial.yml` | `bank` | `user.financial.bank_account` | critical |
+| `common/credit-cards.yml` | `keyword/financial.yml` | `credit_card` | `user.financial.credit_card` | critical |
+| `iban.yml` | `keyword/financial.yml` | `iban` | `user.financial.bank_account` | critical |
+| **Identification** | | | | |
+| `us/ssn.yml` | `keyword/identification.yml` | `ssn` | `user.government_id.national_identification_number` | critical |
+| `kr/rrn.yml` | `keyword/identification.yml` | `rrn` | `user.government_id.national_identification_number` | critical |
+| `*/identification.yml` | `keyword/identification.yml` | `passport`, `national_id`, `drivers_license` | `user.government_id.*` | critical |
+| **Contact & Address** | | | | |
+| `common/email.yml` | `keyword/contact.yml` | `email` | `user.contact.email` | medium |
+| `*/phone.yml` | `keyword/contact.yml` | `phone` | `user.contact.phone_number` | medium |
+| `*/other.yml` (addresses) | `keyword/contact.yml`, `keyword/address.yml` | `address`, `address_*` | `user.contact.address` | medium |
+| **Network & Device** | | | | |
+| `common/ip.yml` | `keyword/network.yml` | `ip_address` | `user.device.ip_address` | low |
+| `common/urls.yml` | `keyword/network.yml` | `url` | `user.contact.url` | low |
+| `common/device.yml` | `keyword/network.yml`, `keyword/categories.yml` | `mac_address`, `device_id` | `user.device.*` | low |
+| **Personal & Demographic** | | | | |
+| `*/other.yml`, `common/name.yml`, `common/date.yml` | `keyword/personal.yml` | `name`, `date_of_birth`, `age`, `gender`, `nationality` | `user.name`, `user.demographic.*` | medium |
+| **Extended & Semantic Categories** | | | | |
+| `common/categories.yml` | `keyword/categories.yml` | `fax`, `postal_code`, `password`, `username`, `cookie`, `device_id`, `advertising_id`, `vehicle`, `medical_record`, `insurance_beneficiary`, `genetic`, plus semantic-only categories | `user.*` (see `keyword/CATEGORIES.md`) | medium |
 
-## By Country/Region
+## By Region
 
-### United States (us/)
-- `us/ssn.yml` → identification.yml (ssn, itin)
-- `us/phone.yml` → contact.yml (phone)
-- `us/identification.yml` → identification.yml (drivers_license)
-- `us/other.yml` → contact.yml (address)
-
-### Korea (kr/)
-- `kr/banks.yml` → financial.yml (bank)
-- `kr/rrn.yml` → identification.yml (rrn)
-- `kr/phone.yml` → contact.yml (phone)
-- `kr/identification.yml` → identification.yml (passport)
-- `kr/other.yml` → contact.yml (address) + personal.yml
-
-### China (cn/)
-- `cn/banks.yml` → financial.yml (bank)
-- `cn/identification.yml` → identification.yml (national_id)
-- `cn/phone.yml` → contact.yml (phone)
-- `cn/other.yml` → contact.yml (address) + personal.yml
-
-### Japan (jp/)
-- `jp/identification.yml` → identification.yml (national_id)
-- `jp/phone.yml` → contact.yml (phone)
-- `jp/other.yml` → contact.yml (address) + personal.yml
-
-### Taiwan (tw/)
-- `tw/banks.yml` → financial.yml (bank)
-- `tw/identification.yml` → identification.yml (national_id)
-- `tw/phone.yml` → contact.yml (phone)
-- `tw/other.yml` → contact.yml (address) + personal.yml
-
-### India (in/)
-- `in/identification.yml` → identification.yml (national_id - Aadhaar, PAN)
-- `in/phone.yml` → contact.yml (phone)
-- `in/other.yml` → contact.yml (address) + personal.yml
-
-### Europe (eu/)
-- `iban.yml` → financial.yml (iban)
-
-### Common/International (common/)
-- `common/email.yml` → contact.yml (email)
-- `common/ip.yml` → network.yml (ip_address)
-- `common/urls.yml` → network.yml (url)
-- `common/credit-cards.yml` → financial.yml (credit_card)
-
-## Usage Example
-
-```python
-# Map pattern files to keyword categories
-PATTERN_KEYWORD_MAP = {
-    "banks.yml": "financial.yml",
-    "credit-cards.yml": "financial.yml",
-    "iban.yml": "financial.yml",
-    "ssn.yml": "identification.yml",
-    "rrn.yml": "identification.yml",
-    "identification.yml": "identification.yml",
-    "email.yml": "contact.yml",
-    "phone.yml": "contact.yml",
-    "ip.yml": "network.yml",
-    "urls.yml": "network.yml",
-    "other.yml": "personal.yml",
-}
-
-def get_keywords_for_pattern(pattern_file):
-    """Get keyword file for a pattern file."""
-    for key, value in PATTERN_KEYWORD_MAP.items():
-        if key in pattern_file:
-            return f"pii-pattern-engine/keywords/{value}"
-    return None
-```
-
-## Category Priority
-
-1. **identification** - Critical PII (SSN, passport, national ID)
-2. **financial** - Financial data (bank accounts, credit cards)
-3. **contact** - Contact information (email, phone, address)
-4. **personal** - Personal attributes (name, DOB, gender)
-5. **network** - Network identifiers (IP, URLs)
-
-## Loading Patterns with Keywords
-
-```python
-from datadetector import load_registry
-
-# Load patterns with corresponding keywords
-def load_patterns_with_keywords(pattern_path):
-    # Load patterns
-    registry = load_registry(paths=[pattern_path])
-
-    # Determine keyword file
-    if "bank" in pattern_path or "credit" in pattern_path:
-        keyword_file = "pii-pattern-engine/keywords/financial.yml"
-    elif "ssn" in pattern_path or "rrn" in pattern_path or "identification" in pattern_path:
-        keyword_file = "pii-pattern-engine/keywords/identification.yml"
-    elif "email" in pattern_path or "phone" in pattern_path:
-        keyword_file = "pii-pattern-engine/keywords/contact.yml"
-    # ... and so on
-
-    return registry, keyword_file
-```
+- **United States (`us/`)**: `ssn.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `identification.yml` → `identification.yml`, `other.yml` → `address.yml` (`address_us`) + `contact.yml`
+- **Korea (`kr/`)**: `banks.yml` → `financial.yml`, `rrn.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `identification.yml` → `identification.yml`, `other.yml` → `address.yml` (`address_kr`) + `personal.yml`
+- **China (`cn/`)**: `banks.yml` → `financial.yml`, `identification.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `other.yml` → `address.yml` (`address_cn`) + `personal.yml`
+- **Japan (`jp/`)**: `banks.yml` → `financial.yml`, `identification.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `other.yml` → `address.yml` (`address_jp`) + `personal.yml`
+- **Taiwan (`tw/`)**: `banks.yml` → `financial.yml`, `identification.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `other.yml` → `address.yml` (`address_tw`) + `personal.yml`
+- **India (`in/`)**: `identification.yml` → `identification.yml`, `phone.yml` → `contact.yml`, `other.yml` → `contact.yml` + `financial.yml`
+- **EU / ES / FR (`eu/`, `es/`, `fr/`, `iban.yml`)**: `iban.yml` → `financial.yml`, `identification.yml` / `passport.yml` → `identification.yml`, `phone.yml` → `contact.yml`, addresses → `address.yml` (`address_es`, `address_fr`)
+- **Common (`common/`)**: `email.yml` → `contact.yml`, `ip.yml` / `urls.yml` → `network.yml`, `credit-cards.yml` → `financial.yml`, `categories.yml` → `categories.yml`
 
 ## See Also
 
-- [Keywords README](README.md) - Detailed keyword system documentation
-- [Pattern Files](../regex/pii/) - Regex pattern definitions
-- [Verification Functions](../verification/) - Pattern validation
+- [Keyword README](README.md) — Keyword file format and `data_category` schema
+- [Data Category Coverage](CATEGORIES.md) — Full category coverage across regex and keyword layers
+- [Taxonomy](../reference/taxonomy.yml) — Canonical ≤ 3-depth category hierarchy

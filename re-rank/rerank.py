@@ -10,12 +10,12 @@ Combines three additive signals into a calibrated 0–100 confidence score:
 * ``regex_score``   — score of the best-matching regex pattern for this entity.
 
 Source-scoped pattern resolution:
-    Several regional pattern files share bare pattern IDs (e.g. ``passport_01``
+    Several regional pattern files share pattern IDs (e.g. ``user.government_id.passport_01``
     exists in ``cn``, ``es``, ``fr``, ``in``, ``jp``, ``kr``, ``tw``, ``us``).
     This module links each entity code to its exact ``(source_file, pattern_id)``
     pairs declared in ``reference/*.yml``, so evaluating ``us_passport`` (5004)
-    only runs ``regex/pii/us/identification.yml::passport_01`` rather than every
-    region's ``passport_01``.
+    only runs ``regex/pii/us/identification.yml::user.government_id.passport_01``
+    rather than every region's ``user.government_id.passport_01``.
 """
 
 from __future__ import annotations
@@ -125,9 +125,9 @@ def _compile_all_patterns(root: Path = ROOT) -> Tuple[
     """Compile all regex patterns from regex/**/*.yml.
 
     Returns:
-        by_key:       {"pii/us/ssn.yml::ssn_01": _CompiledPattern}
-        by_src_id:    {("regex/pii/us/ssn.yml", "ssn_01"): _CompiledPattern}
-        by_bare_id:   {"ssn_01": [_CompiledPattern, ...]}
+        by_key:       {"pii/us/ssn.yml::user.government_id.ssn_01": _CompiledPattern}
+        by_src_id:    {("regex/pii/us/ssn.yml", "user.government_id.ssn_01"): _CompiledPattern}
+        by_bare_id:   {"user.government_id.ssn_01": [_CompiledPattern, ...]}
     """
     regex_dir = root / "regex"
     by_key: Dict[str, _CompiledPattern] = {}

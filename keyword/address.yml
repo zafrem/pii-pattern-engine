@@ -3,6 +3,7 @@ description: Keywords related to physical addresses (US, KR, JP, CN, ES, FR)
 
 categories:
   address_us:
+    data_category: user.contact.address
     description: US Address indicators
     patterns:
       - st
@@ -94,6 +95,7 @@ categories:
       - "Address:"
 
   address_kr:
+    data_category: user.contact.address
     description: Korean Address indicators
     patterns:
       - 도
@@ -137,6 +139,7 @@ categories:
       - "배송지:"
 
   address_jp:
+    data_category: user.contact.address
     description: Japanese Address indicators
     patterns:
       - 住所
@@ -177,6 +180,7 @@ categories:
       - "配送先:"
 
   address_cn:
+    data_category: user.contact.address
     description: Chinese Address indicators (Mainland)
     patterns:
       - 省
@@ -231,6 +235,7 @@ categories:
       - "區:"
 
   address_tw:
+    data_category: user.contact.address
     description: Taiwan Address indicators
     patterns:
       - 縣
@@ -279,6 +284,7 @@ categories:
       - "區:"
 
   address_es:
+    data_category: user.contact.address
     description: Spanish Address indicators
     patterns:
       - calle
@@ -311,6 +317,7 @@ categories:
       - "Ciudad:"
 
   address_fr:
+    data_category: user.contact.address
     description: French Address indicators
     patterns:
       - rue
@@ -346,6 +353,14 @@ categories:
       - "Ville:"
 
 metadata:
+  related_categories:
+    - address_us
+    - address_kr
+    - address_jp
+    - address_cn
+    - address_tw
+    - address_es
+    - address_fr
   severity: medium
   common_contexts:
     - shipping labels

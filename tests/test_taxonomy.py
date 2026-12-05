@@ -49,11 +49,18 @@ class TestTaxonomyStructure:
 
     def test_every_node_is_used(self):
         used = {e["data_category"] for e in ENTITIES.values()}
+        for kf in (ROOT / "keyword").glob("*.yml"):
+            kw_data = yaml.safe_load(kf.read_text(encoding="utf-8")) or {}
+            cats = kw_data.get("categories")
+            if isinstance(cats, dict):
+                for cfg in cats.values():
+                    if cfg.get("data_category"):
+                        used.add(cfg["data_category"])
         unused = [
             k for k in TAXONOMY
             if k not in used and not any(u.startswith(k + ".") for u in used)
         ]
-        assert not unused, f"taxonomy nodes with no entity: {unused}"
+        assert not unused, f"taxonomy nodes with no entity or keyword category: {unused}"
 
 
 class TestEntityCategories:
@@ -73,13 +80,28 @@ class TestEntityCategories:
                 meta = p.get("metadata") or {}
                 assert "fideslang" not in p, f"{f}::{p.get('id')} has 'fideslang' field"
                 assert "fideslang" not in meta, f"{f}::{p.get('id')} has 'metadata.fideslang' field"
-        kw_data = yaml.safe_load((ROOT / "keyword" / "categories.yml").read_text(encoding="utf-8")) or {}
-        for name, cfg in (kw_data.get("categories") or {}).items():
-            assert "fideslang" not in cfg, f"keyword/categories.yml::{name} has 'fideslang' field"
-            cat = cfg.get("data_category", "")
-            assert cat and 1 <= len(cat.split(".")) <= 3, (
-                f"keyword/categories.yml::{name} has invalid data_category '{cat}'"
-            )
+
+        keyword_files_checked = 0
+        for kf in sorted((ROOT / "keyword").glob("*.yml")):
+            kw_data = yaml.safe_load(kf.read_text(encoding="utf-8")) or {}
+            cats = kw_data.get("categories")
+            if not isinstance(cats, dict):
+                continue
+            keyword_files_checked += 1
+            for name, cfg in cats.items():
+                assert "fideslang" not in cfg, f"{kf.name}::{name} has 'fideslang' field"
+                cat = cfg.get("data_category", "")
+                parts = cat.split(".") if cat else []
+                assert cat and 1 <= len(parts) <= 3, (
+                    f"{kf.name}::{name} has missing or invalid data_category '{cat}'"
+                )
+                assert cat in TAXONOMY, (
+                    f"{kf.name}::{name} data_category '{cat}' not defined in reference/taxonomy.yml"
+                )
+                assert cfg.get("description"), f"{kf.name}::{name} missing description"
+                assert cfg.get("patterns"), f"{kf.name}::{name} missing patterns"
+                assert cfg.get("contexts"), f"{kf.name}::{name} missing contexts"
+        assert keyword_files_checked == 7
 
     def test_regex_pattern_ids_align_with_taxonomy(self):
         """Every regex pattern ID has 3 depths (<domain>.<category>.<name>) matching its entity."""

@@ -25,7 +25,7 @@ keywords in `keyword/categories.yml`.
 | `user.contact.url` | `user.contact.url_01`, **`user.contact.social_profile_url_01`** | network.yml, categories.yml `social_profile` |
 | `user.contact.organization` | — (semantic) | categories.yml `workplace` |
 | `user.contact.address` | `*/other.yml` address patterns (KR, JP, CN, TW, US) | address.yml, contact.yml |
-| `user.contact.postal_code` | `*/zipcode_01`, **`user.contact.uk_postcode_01`**, **`user.contact.ca_postal_code_01`** | categories.yml `postal_code` |
+| `user.contact.postal_code` | `user.contact.zipcode_01` (regional), **`user.contact.uk_postcode_01`**, **`user.contact.ca_postal_code_01`** | categories.yml `postal_code` |
 
 ## `user.name`, `user.demographic`
 

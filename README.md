@@ -58,6 +58,7 @@ pii-pattern-engine/
 ├── reference/                    # Stable numeric code registry
 │   ├── registry.yml             # Master flat code map (all 205 entities)
 │   ├── taxonomy.yml             # Hierarchical data-category tree (up to 3 depths)
+│   ├── standard_fields.yml      # Canonical field names, aliases & disambiguation rules
 │   ├── kr.yml                   # Korea entity reference
 │   ├── jp.yml                   # Japan entity reference
 │   ├── cn.yml                   # China entity reference
@@ -86,11 +87,14 @@ pii-pattern-engine/
 │   └── USAGE.md
 │
 ├── keyword/                      # Context-aware keywords (multi-language)
+│   ├── address.yml
+│   ├── categories.yml
+│   ├── contact.yml
 │   ├── financial.yml
 │   ├── identification.yml
-│   ├── contact.yml
 │   ├── network.yml
 │   ├── personal.yml
+│   ├── CATEGORIES.md
 │   └── README.md
 │
 ├── prefilter/                    # Scan-optimization layer (pre-filter)

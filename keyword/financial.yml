@@ -6,6 +6,7 @@ description: Keywords related to financial information detection (bank accounts,
 
 categories:
   bank:
+    data_category: user.financial.bank_account
     description: Bank account numbers and related terms
     patterns:
       - bank
@@ -69,6 +70,7 @@ categories:
       - "Numéro de compte:"
 
   credit_card:
+    data_category: user.financial.credit_card
     description: Credit card numbers and related terms
     patterns:
       - credit card
@@ -112,6 +114,7 @@ categories:
       - "Carte:"
 
   iban:
+    data_category: user.financial.bank_account
     description: International Bank Account Number
     patterns:
       - iban

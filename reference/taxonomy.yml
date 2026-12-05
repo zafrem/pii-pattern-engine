@@ -29,6 +29,24 @@ categories:
     description: "Demographic data"
   user.demographic.date_of_birth:
     description: "Date of birth and other personal dates"
+  user.demographic.age_range:
+    description: "Age and age range"
+  user.demographic.gender:
+    description: "Gender and sex"
+  user.demographic.nationality:
+    description: "Nationality and citizenship"
+  user.demographic.race_ethnicity:
+    description: "Race or ethnicity"
+  user.demographic.religious_belief:
+    description: "Religion or religious beliefs"
+  user.demographic.political_opinion:
+    description: "Political opinion or affiliation"
+  user.demographic.sexual_orientation:
+    description: "Sexual orientation"
+  user.demographic.marital_status:
+    description: "Marital or civil status"
+  user.demographic.language:
+    description: "Spoken or written language"
   user.government_id:
     description: "State-issued identification data"
   user.government_id.national_identification_number:
@@ -43,6 +61,8 @@ categories:
     description: "Voter registration ID"
   user.government_id.immigration:
     description: "Immigration / alien registration number"
+  user.government_id.birth_certificate:
+    description: "State-issued birth certificate"
   user.government_id.customs_code:
     description: "Personal customs clearance code"
   user.government_id.vehicle_registration:
@@ -73,6 +93,8 @@ categories:
     description: "Records of a user's location"
   user.location.precise:
     description: "Precise coordinates (decimal and DMS)"
+  user.location.imprecise:
+    description: "Coarse / city-level or IP-derived location"
   user.device:
     description: "Data about a user's device and connection"
   user.device.ip_address:
@@ -93,10 +115,40 @@ categories:
     description: "Account registration data"
   user.account.username:
     description: "Username associated with an account"
+  user.account.settings:
+    description: "Account preferences and settings"
   user.authorization:
     description: "Credentials and permissions"
   user.authorization.password:
     description: "Password for system authentication"
+  user.biometric:
+    description: "Biometric identifiers (fingerprint, retinal, voice, facial templates)"
+  user.behavior:
+    description: "Behavioral and usage history data"
+  user.behavior.browsing_history:
+    description: "Web browsing and page-view history"
+  user.behavior.search_history:
+    description: "Search query history"
+  user.behavior.purchase_history:
+    description: "Purchase, order, and transaction history"
+  user.behavior.media_consumption:
+    description: "Media viewing and listening history"
+  user.content:
+    description: "User-generated or private content (messages, photos)"
+  user.workplace:
+    description: "Employer or workplace organization"
+  user.job_title:
+    description: "Job title, occupation, or professional role"
+  user.criminal_history:
+    description: "Criminal records or background-check history"
+  user.privacy_preferences:
+    description: "Consent and privacy preference settings"
+  user.childrens:
+    description: "Data relating to children or minors"
+  user.social:
+    description: "Social graph, followers, and interaction data"
+  user.sensor:
+    description: "Sensor, wearable, and telemetry measurements"
   organization:
     description: "Data about a company or institution"
   organization.registration:

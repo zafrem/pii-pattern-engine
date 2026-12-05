@@ -6,6 +6,7 @@ description: Keywords related to government-issued identification numbers (SSN, 
 
 categories:
   ssn:
+    data_category: user.government_id.national_identification_number
     description: Social Security Number (US)
     patterns:
       - ssn
@@ -24,6 +25,7 @@ categories:
       - "Tax ID:"
 
   rrn:
+    data_category: user.government_id.national_identification_number
     description: Resident Registration Number (Korea)
     patterns:
       - rrn
@@ -38,6 +40,7 @@ categories:
       - "Resident Registration Number:"
 
   passport:
+    data_category: user.government_id.passport_number
     description: Passport numbers
     patterns:
       - passport
@@ -62,6 +65,7 @@ categories:
       - "Passeport:"
 
   national_id:
+    data_category: user.government_id.national_identification_number
     description: National identification numbers
     patterns:
       - national id
@@ -104,6 +108,7 @@ categories:
       - "NIR:"
 
   drivers_license:
+    data_category: user.government_id.drivers_license_number
     description: Driver's license numbers
     patterns:
       - driver license

@@ -1,0 +1,678 @@
+version: "1.0"
+description: >
+  Canonical Standard Field dictionary for code generation, API design, and database/schema
+  modeling. Guarantees one canonical term per concept (aligned with reference/taxonomy.yml)
+  with deterministic per-language casing projections and explicit disambiguation rules for
+  ambiguous prompt nouns (e.g. "User" -> user_id vs username vs full_name).
+
+casing_rules:
+  sql: snake_case
+  python: snake_case
+  yaml: snake_case
+  json: snake_case
+  javascript: camelCase
+  typescript: camelCase
+  java: camelCase
+  go: PascalCase
+
+disambiguation_groups:
+  user:
+    prompt_triggers: ["user", "member", "account", "사용자", "회원", "유저", "ユーザー", "用户", "用戶"]
+    rule: >
+      When a prompt refers generically to a "User" / "사용자", never invent ad-hoc names like
+      userID, user_ID, ident, or uname, and never conflate identity, login handle, and display name.
+      Select the exact canonical field(s) matching the object's role:
+    choices:
+      - field: user_id
+        meaning: "Immutable system identifier / primary or foreign key (not a human login handle)"
+      - field: username
+        meaning: "Human-chosen login handle / account handle used to sign in"
+      - field: full_name
+        meaning: "Person's legal or display name (not a system ID or login handle)"
+
+  id:
+    prompt_triggers: ["id", "identifier", "ident", "아이디", "식별자", "識別子", "标识符"]
+    rule: >
+      Never emit a bare ambiguous field named `ident` or mix `userID`/`user_ID`. Pick the
+      specific entity identifier based on what object is being identified:
+    choices:
+      - field: user_id
+        meaning: "Internal user account identifier"
+      - field: username
+        meaning: "User login handle (Korean '아이디' often means login handle, not DB PK)"
+      - field: national_id
+        meaning: "Government-issued national ID (SSN, RRN, My Number, Aadhaar)"
+      - field: device_id
+        meaning: "Hardware or OS device identifier (IMEI, Android ID)"
+      - field: advertising_id
+        meaning: "Resettable mobile advertising identifier (IDFA, GAID)"
+
+  address:
+    prompt_triggers: ["address", "addr", "주소", "住所", "地址"]
+    rule: >
+      Distinguish physical postal addresses from digital/network addresses:
+    choices:
+      - field: street_address
+        meaning: "Physical / postal street address"
+      - field: postal_code
+        meaning: "ZIP, PIN, or postal code"
+      - field: email
+        meaning: "Email address"
+      - field: ip_address
+        meaning: "IPv4 / IPv6 network address"
+      - field: mac_address
+        meaning: "Hardware Ethernet / Wi-Fi MAC address"
+
+  phone:
+    prompt_triggers: ["phone", "tel", "contact", "전화", "전화번호", "연락처", "電話", "电话"]
+    rule: >
+      Distinguish voice/mobile phone numbers from fax numbers:
+    choices:
+      - field: phone_number
+        meaning: "Mobile or landline telephone number"
+      - field: fax_number
+        meaning: "Facsimile (fax) number"
+
+  secret:
+    prompt_triggers: ["password", "secret", "key", "token", "비밀번호", "암호", "키", "토큰", "パスワード", "密码"]
+    rule: >
+      Distinguish user passwords from password digests and system/API credentials:
+    choices:
+      - field: password_hash
+        meaning: "Stored cryptographic hash of a user password (preferred for persistence)"
+      - field: password
+        meaning: "Transient plaintext password input (request DTO only; never persist)"
+      - field: api_key
+        meaning: "Service or third-party API key"
+      - field: auth_token
+        meaning: "Bearer, OAuth, JWT, or session access token"
+      - field: access_key_id
+        meaning: "Cloud access key identifier (e.g. AWS AKIA...)"
+      - field: secret_access_key
+        meaning: "Cloud secret access key paired with access_key_id"
+
+  vehicle:
+    prompt_triggers: ["vehicle", "car", "plate", "차량", "차량번호", "번호판", "車両", "车牌"]
+    rule: >
+      Distinguish manufacturer VIN from government-issued registration plate:
+    choices:
+      - field: vin
+        meaning: "17-character Vehicle Identification Number"
+      - field: license_plate
+        meaning: "Government-issued vehicle registration / number plate"
+
+fields:
+  # ── User Identity & Account ──────────────────────────────────────────────
+  user_id:
+    data_category: user.unique_id.pseudonymous
+    type: string
+    description: "Immutable unique identifier for a user record (primary/foreign key)"
+    distinct_from: [username, full_name, national_id]
+    aliases: [userid, userID, user_ID, usr_id, u_id, uid, ident, user_ident, userIdent, usrId]
+    projections:
+      snake_case: user_id
+      camelCase: userId
+      PascalCase: UserID
+
+  username:
+    data_category: user.account.username
+    type: string
+    description: "Human-chosen login handle or account name"
+    distinct_from: [user_id, full_name, email]
+    aliases: [user_name, userName, uname, login_id, loginId, login_name, loginName, account_name, accountName, user_handle, userHandle]
+    projections:
+      snake_case: username
+      camelCase: username
+      PascalCase: Username
+
+  password_hash:
+    data_category: user.authorization.password
+    type: string
+    description: "Salted cryptographic hash of a user's password (for database storage)"
+    distinct_from: [password, auth_token]
+    aliases: [passwd_hash, pwd_hash, hashed_password, hashedPassword, password_digest, passwordDigest, pw_hash]
+    projections:
+      snake_case: password_hash
+      camelCase: passwordHash
+      PascalCase: PasswordHash
+
+  password:
+    data_category: user.authorization.password
+    type: string
+    description: "Transient plaintext password (input payload only; never store or log)"
+    distinct_from: [password_hash, api_key, auth_token]
+    aliases: [passwd, pwd, pass_word, user_pass, user_pwd, userPwd, userPass]
+    projections:
+      snake_case: password
+      camelCase: password
+      PascalCase: Password
+
+  full_name:
+    data_category: user.name
+    type: string
+    description: "Person's full legal or display name"
+    distinct_from: [username, user_id, first_name, last_name]
+    aliases: [fullname, full_nm, person_name, personName, real_name, realName, legal_name, legalName, display_name, displayName]
+    projections:
+      snake_case: full_name
+      camelCase: fullName
+      PascalCase: FullName
+
+  first_name:
+    data_category: user.name
+    type: string
+    description: "Person's given / first name"
+    distinct_from: [last_name, full_name]
+    aliases: [firstname, given_name, givenName, fname, f_name, first_nm]
+    projections:
+      snake_case: first_name
+      camelCase: firstName
+      PascalCase: FirstName
+
+  last_name:
+    data_category: user.name
+    type: string
+    description: "Person's family / surname"
+    distinct_from: [first_name, full_name]
+    aliases: [lastname, family_name, familyName, surname, lname, l_name, last_nm]
+    projections:
+      snake_case: last_name
+      camelCase: lastName
+      PascalCase: LastName
+
+  # ── User Contact ─────────────────────────────────────────────────────────
+  email:
+    data_category: user.contact.email
+    type: string
+    description: "Email address"
+    distinct_from: [username, street_address, profile_url]
+    aliases: [e_mail, email_addr, emailAddr, email_address, emailAddress, mail_addr, mailAddr, user_email, userEmail]
+    projections:
+      snake_case: email
+      camelCase: email
+      PascalCase: Email
+
+  phone_number:
+    data_category: user.contact.phone_number
+    type: string
+    description: "Mobile or landline telephone number"
+    distinct_from: [fax_number]
+    aliases: [phone_no, phoneNo, phone_num, phoneNum, tel, tel_no, telNo, tel_num, telephone, mobile_no, mobileNo, cell_phone, cellPhone, hp_no]
+    projections:
+      snake_case: phone_number
+      camelCase: phoneNumber
+      PascalCase: PhoneNumber
+
+  fax_number:
+    data_category: user.contact.fax_number
+    type: string
+    description: "Facsimile (fax) number"
+    distinct_from: [phone_number]
+    aliases: [fax_no, faxNo, fax_num, faxNum, facsimile, facsimile_no]
+    projections:
+      snake_case: fax_number
+      camelCase: faxNumber
+      PascalCase: FaxNumber
+
+  profile_url:
+    data_category: user.contact.url
+    type: string
+    description: "Personal website or social profile URL"
+    distinct_from: [email]
+    aliases: [social_url, socialUrl, profile_link, profileLink, homepage_url, homepageUrl, website_url, websiteUrl]
+    projections:
+      snake_case: profile_url
+      camelCase: profileUrl
+      PascalCase: ProfileURL
+
+  street_address:
+    data_category: user.contact.address
+    type: string
+    description: "Physical / postal street address"
+    distinct_from: [postal_code, email, ip_address]
+    aliases: [addr, street_addr, streetAddr, home_address, homeAddress, mailing_address, mailingAddress, physical_address, physicalAddress]
+    projections:
+      snake_case: street_address
+      camelCase: streetAddress
+      PascalCase: StreetAddress
+
+  postal_code:
+    data_category: user.contact.postal_code
+    type: string
+    description: "Postal, ZIP, or PIN code"
+    distinct_from: [street_address]
+    aliases: [zipcode, zip_code, zipCode, post_code, postCode, postcode, pincode, pin_code, pinCode]
+    projections:
+      snake_case: postal_code
+      camelCase: postalCode
+      PascalCase: PostalCode
+
+  # ── User Demographic ─────────────────────────────────────────────────────
+  date_of_birth:
+    data_category: user.demographic.date_of_birth
+    type: date
+    description: "Person's birth date (ISO 8601 YYYY-MM-DD)"
+    distinct_from: [age_range]
+    aliases: [dob, birth_date, birthDate, birthday, bday, birth_day, birthDay, date_birth]
+    projections:
+      snake_case: date_of_birth
+      camelCase: dateOfBirth
+      PascalCase: DateOfBirth
+
+  age_range:
+    data_category: user.demographic.age_range
+    type: string
+    description: "Age bracket or demographic age band"
+    distinct_from: [date_of_birth]
+    aliases: [age_group, ageGroup, age_band, ageBand, age_bracket, ageBracket]
+    projections:
+      snake_case: age_range
+      camelCase: ageRange
+      PascalCase: AgeRange
+
+  gender:
+    data_category: user.demographic.gender
+    type: string
+    description: "Gender identity or demographic gender field"
+    aliases: [sex_code, sexCode, gender_code, genderCode, gender_cd]
+    projections:
+      snake_case: gender
+      camelCase: gender
+      PascalCase: Gender
+
+  nationality:
+    data_category: user.demographic.nationality
+    type: string
+    description: "Country of citizenship or nationality (ISO 3166-1 alpha-2 preferred)"
+    aliases: [citizenship, nation_code, nationCode, country_of_citizenship]
+    projections:
+      snake_case: nationality
+      camelCase: nationality
+      PascalCase: Nationality
+
+  # ── User Government IDs ──────────────────────────────────────────────────
+  national_id:
+    data_category: user.government_id.national_identification_number
+    type: string
+    description: "Government-issued national ID number (SSN, RRN, My Number, Aadhaar, etc.)"
+    distinct_from: [user_id, passport_number, tax_id]
+    aliases: [national_id_no, nationalIdNo, citizen_id, citizenId, ssn_no, ssnNo, rrn_no, rrnNo, resident_id, residentId, resident_reg_no]
+    projections:
+      snake_case: national_id
+      camelCase: nationalId
+      PascalCase: NationalID
+
+  passport_number:
+    data_category: user.government_id.passport_number
+    type: string
+    description: "Government-issued passport number"
+    distinct_from: [national_id, drivers_license_number]
+    aliases: [passport_no, passportNo, passport_num, passportNum, passport_id, passportId]
+    projections:
+      snake_case: passport_number
+      camelCase: passportNumber
+      PascalCase: PassportNumber
+
+  drivers_license_number:
+    data_category: user.government_id.drivers_license_number
+    type: string
+    description: "Driver's license identifier"
+    distinct_from: [license_plate, passport_number]
+    aliases: [dl_no, dlNo, dl_number, dlNumber, driver_license_no, driverLicenseNo, driving_license_no, drivingLicenseNo]
+    projections:
+      snake_case: drivers_license_number
+      camelCase: driversLicenseNumber
+      PascalCase: DriversLicenseNumber
+
+  tax_id:
+    data_category: user.government_id.tax_identification_number
+    type: string
+    description: "Personal taxpayer identification number (ITIN, PAN, personal TIN)"
+    distinct_from: [national_id, employer_id, vat_number]
+    aliases: [tax_no, taxNo, taxpayer_id, taxpayerId, tin_no, tinNo, pan_no, panNo]
+    projections:
+      snake_case: tax_id
+      camelCase: taxId
+      PascalCase: TaxID
+
+  voter_id:
+    data_category: user.government_id.voter_id
+    type: string
+    description: "Voter registration identifier"
+    distinct_from: [national_id]
+    aliases: [voter_no, voterNo, voter_card_no, epic_no]
+    projections:
+      snake_case: voter_id
+      camelCase: voterId
+      PascalCase: VoterID
+
+  immigration_id:
+    data_category: user.government_id.immigration
+    type: string
+    description: "Alien registration, visa, or residence permit identifier"
+    distinct_from: [passport_number, national_id]
+    aliases: [alien_reg_no, alienRegNo, alien_id, alienId, visa_no, visaNo, residence_permit_no]
+    projections:
+      snake_case: immigration_id
+      camelCase: immigrationId
+      PascalCase: ImmigrationID
+
+  customs_code:
+    data_category: user.government_id.customs_code
+    type: string
+    description: "Personal customs clearance code (e.g. KR PCCC)"
+    aliases: [pccc, pccc_code, customs_id, customsId, personal_customs_code]
+    projections:
+      snake_case: customs_code
+      camelCase: customsCode
+      PascalCase: CustomsCode
+
+  vin:
+    data_category: user.government_id.vehicle_registration
+    type: string
+    description: "17-character Vehicle Identification Number"
+    distinct_from: [license_plate]
+    aliases: [vin_no, vinNo, vin_number, vinNumber, vehicle_id_number, chassis_no]
+    projections:
+      snake_case: vin
+      camelCase: vin
+      PascalCase: VIN
+
+  license_plate:
+    data_category: user.government_id.vehicle_registration
+    type: string
+    description: "Vehicle registration / number plate"
+    distinct_from: [vin, drivers_license_number]
+    aliases: [plate_no, plateNo, plate_number, plateNumber, number_plate, numberPlate, vehicle_reg_no, car_plate]
+    projections:
+      snake_case: license_plate
+      camelCase: licensePlate
+      PascalCase: LicensePlate
+
+  # ── User Financial ───────────────────────────────────────────────────────
+  bank_account_number:
+    data_category: user.financial.bank_account
+    type: string
+    description: "Bank account number or IBAN"
+    distinct_from: [bank_identifier, credit_card_number]
+    aliases: [bank_acct, bankAcct, bank_acct_no, acct_no, acctNo, account_no, accountNo, iban_no, ibanNo]
+    projections:
+      snake_case: bank_account_number
+      camelCase: bankAccountNumber
+      PascalCase: BankAccountNumber
+
+  bank_identifier:
+    data_category: user.financial.bank_identifier
+    type: string
+    description: "Bank routing or branch identifier (SWIFT/BIC, IFSC, routing number)"
+    distinct_from: [bank_account_number]
+    aliases: [swift_code, swiftCode, bic_code, bicCode, ifsc_code, ifscCode, routing_no, routingNo]
+    projections:
+      snake_case: bank_identifier
+      camelCase: bankIdentifier
+      PascalCase: BankIdentifier
+
+  credit_card_number:
+    data_category: user.financial.credit_card
+    type: string
+    description: "Payment card primary account number (PAN)"
+    distinct_from: [bank_account_number]
+    aliases: [cc_no, ccNo, cc_num, ccNum, card_no, cardNo, card_num, cardNum, credit_card_no, creditCardNo]
+    projections:
+      snake_case: credit_card_number
+      camelCase: creditCardNumber
+      PascalCase: CreditCardNumber
+
+  crypto_wallet_address:
+    data_category: user.financial.crypto_wallet
+    type: string
+    description: "Cryptocurrency wallet address (BTC, ETH, etc.)"
+    aliases: [wallet_addr, walletAddr, btc_addr, eth_addr, crypto_addr, cryptoAddr]
+    projections:
+      snake_case: crypto_wallet_address
+      camelCase: cryptoWalletAddress
+      PascalCase: CryptoWalletAddress
+
+  # ── User Health & Medical ────────────────────────────────────────────────
+  medical_record_number:
+    data_category: user.health_and_medical.record_id
+    type: string
+    description: "Patient medical record identifier (MRN)"
+    distinct_from: [insurance_member_id, healthcare_provider_id]
+    aliases: [mrn, mrn_no, mrnNo, patient_no, patientNo, chart_no, chartNo]
+    projections:
+      snake_case: medical_record_number
+      camelCase: medicalRecordNumber
+      PascalCase: MedicalRecordNumber
+
+  insurance_member_id:
+    data_category: user.health_and_medical.insurance_beneficiary_id
+    type: string
+    description: "Health insurance beneficiary / subscriber member identifier"
+    distinct_from: [medical_record_number, user_id]
+    aliases: [insurance_no, insuranceNo, subscriber_id, subscriberId, beneficiary_id, beneficiaryId, policy_no, policyNo]
+    projections:
+      snake_case: insurance_member_id
+      camelCase: insuranceMemberId
+      PascalCase: InsuranceMemberID
+
+  healthcare_provider_id:
+    data_category: user.health_and_medical.provider_id
+    type: string
+    description: "Healthcare provider identifier (e.g. US NPI)"
+    distinct_from: [medical_record_number]
+    aliases: [npi_no, npiNo, provider_no, providerNo, doctor_id, doctorId]
+    projections:
+      snake_case: healthcare_provider_id
+      camelCase: healthcareProviderId
+      PascalCase: HealthcareProviderID
+
+  diagnosis_code:
+    data_category: user.health_and_medical.diagnosis_code
+    type: string
+    description: "Medical diagnosis or procedure code (e.g. ICD-10)"
+    aliases: [icd_code, icdCode, icd10, icd10_cd, diag_code, diagCode]
+    projections:
+      snake_case: diagnosis_code
+      camelCase: diagnosisCode
+      PascalCase: DiagnosisCode
+
+  genetic_id:
+    data_category: user.health_and_medical.genetic
+    type: string
+    description: "Genetic marker or SNP identifier (e.g. dbSNP rsID)"
+    aliases: [rsid, snp_id, snpId, dna_seq, dnaSeq]
+    projections:
+      snake_case: genetic_id
+      camelCase: geneticId
+      PascalCase: GeneticID
+
+  # ── User Location ────────────────────────────────────────────────────────
+  latitude:
+    data_category: user.location.precise
+    type: number
+    description: "Geographic latitude in decimal degrees"
+    distinct_from: [longitude]
+    aliases: [lat, geo_lat, geoLat, coord_lat]
+    projections:
+      snake_case: latitude
+      camelCase: latitude
+      PascalCase: Latitude
+
+  longitude:
+    data_category: user.location.precise
+    type: number
+    description: "Geographic longitude in decimal degrees"
+    distinct_from: [latitude]
+    aliases: [lng, lon, long_coord, geo_lng, geoLon, coord_lon]
+    projections:
+      snake_case: longitude
+      camelCase: longitude
+      PascalCase: Longitude
+
+  # ── User Device & Network ────────────────────────────────────────────────
+  ip_address:
+    data_category: user.device.ip_address
+    type: string
+    description: "IPv4 or IPv6 network address"
+    distinct_from: [mac_address, street_address]
+    aliases: [ip_addr, ipAddr, client_ip, clientIp, remote_ip, remoteIp, ipv4_addr, ipv6_addr]
+    projections:
+      snake_case: ip_address
+      camelCase: ipAddress
+      PascalCase: IPAddress
+
+  mac_address:
+    data_category: user.device.mac_address
+    type: string
+    description: "Network interface hardware (MAC) address"
+    distinct_from: [ip_address, device_id]
+    aliases: [mac_addr, macAddr, hw_addr, hwAddr, phys_addr]
+    projections:
+      snake_case: mac_address
+      camelCase: macAddress
+      PascalCase: MACAddress
+
+  device_id:
+    data_category: user.device.device_id
+    type: string
+    description: "Device hardware or OS identifier (IMEI, Android ID / SSAID)"
+    distinct_from: [advertising_id, user_id, mac_address]
+    aliases: [deviceID, device_ID, dev_id, devId, android_id, androidId, ssaid, imei_no, imeiNo]
+    projections:
+      snake_case: device_id
+      camelCase: deviceId
+      PascalCase: DeviceID
+
+  advertising_id:
+    data_category: user.unique_id.pseudonymous
+    type: string
+    description: "Resettable mobile advertising identifier (IDFA, IDFV, GAID, AAID)"
+    distinct_from: [device_id, user_id]
+    aliases: [ad_id, adId, adv_id, advId, idfa, idfv, gaid, aaid]
+    projections:
+      snake_case: advertising_id
+      camelCase: advertisingId
+      PascalCase: AdvertisingID
+
+  cookie_id:
+    data_category: user.device.cookie_id
+    type: string
+    description: "Unique client/tracking identifier stored inside a cookie (e.g. GA client ID)"
+    distinct_from: [user_id, device_id]
+    aliases: [cookieID, cookie_ID, ga_cid, ga_client_id, tracking_cookie_id]
+    projections:
+      snake_case: cookie_id
+      camelCase: cookieId
+      PascalCase: CookieID
+
+  # ── Organization ─────────────────────────────────────────────────────────
+  business_registration_number:
+    data_category: organization.registration.business_registration_number
+    type: string
+    description: "Business registration / USCC / UBN identifier"
+    distinct_from: [corporate_registration_number, vat_number, employer_id]
+    aliases: [biz_reg_no, bizRegNo, brn, uscc_no, ubn_no, business_no, businessNo]
+    projections:
+      snake_case: business_registration_number
+      camelCase: businessRegistrationNumber
+      PascalCase: BusinessRegistrationNumber
+
+  corporate_registration_number:
+    data_category: organization.registration.corporate_registration_number
+    type: string
+    description: "Legal-entity corporate registration number"
+    distinct_from: [business_registration_number]
+    aliases: [corp_reg_no, corpRegNo, crn, corporate_no, corporateNo]
+    projections:
+      snake_case: corporate_registration_number
+      camelCase: corporateRegistrationNumber
+      PascalCase: CorporateRegistrationNumber
+
+  vat_number:
+    data_category: organization.tax_id.vat_number
+    type: string
+    description: "Value-Added Tax (VAT) or GST company tax identifier"
+    distinct_from: [employer_id, tax_id]
+    aliases: [vat_id, vatId, vat_no, vatNo, gst_no, gstNo, gstin]
+    projections:
+      snake_case: vat_number
+      camelCase: vatNumber
+      PascalCase: VATNumber
+
+  employer_id:
+    data_category: organization.tax_id.employer_identification_number
+    type: string
+    description: "Employer Identification Number (e.g. US EIN)"
+    distinct_from: [tax_id, vat_number]
+    aliases: [ein_no, einNo, fein, employer_no, employerNo]
+    projections:
+      snake_case: employer_id
+      camelCase: employerId
+      PascalCase: EmployerID
+
+  # ── System ───────────────────────────────────────────────────────────────
+  api_key:
+    data_category: system.authentication.api_key
+    type: string
+    description: "API authentication key"
+    distinct_from: [access_key_id, secret_access_key, auth_token]
+    aliases: [apikey, apiKey_raw, api_Key, x_api_key, app_key, appKey]
+    projections:
+      snake_case: api_key
+      camelCase: apiKey
+      PascalCase: APIKey
+
+  access_key_id:
+    data_category: system.authentication.access_key
+    type: string
+    description: "Cloud provider access key ID (e.g. AWS Access Key ID)"
+    distinct_from: [secret_access_key, api_key]
+    aliases: [access_key, aws_key_id, awsKeyId, cloud_access_key]
+    projections:
+      snake_case: access_key_id
+      camelCase: accessKeyId
+      PascalCase: AccessKeyID
+
+  secret_access_key:
+    data_category: system.authentication.secret_key
+    type: string
+    description: "Cloud provider secret access key"
+    distinct_from: [access_key_id, api_key, private_key]
+    aliases: [aws_secret, awsSecret, secret_key, cloud_secret_key]
+    projections:
+      snake_case: secret_access_key
+      camelCase: secretAccessKey
+      PascalCase: SecretAccessKey
+
+  auth_token:
+    data_category: system.authentication.token
+    type: string
+    description: "Bearer, OAuth, JWT, or session access token"
+    distinct_from: [api_key, password]
+    aliases: [bearer_token, bearerToken, jwt_token, jwtToken, session_tok, access_tok]
+    projections:
+      snake_case: auth_token
+      camelCase: authToken
+      PascalCase: AuthToken
+
+  private_key:
+    data_category: system.authentication.private_key
+    type: string
+    description: "Cryptographic private key material (PEM/SSH/PKCS)"
+    distinct_from: [secret_access_key, api_key]
+    aliases: [priv_key, privKey, pem_key, pemKey, ssh_priv_key]
+    projections:
+      snake_case: private_key
+      camelCase: privateKey
+      PascalCase: PrivateKey
+
+  vulnerability_id:
+    data_category: system.technical.vulnerability_id
+    type: string
+    description: "Security vulnerability identifier (e.g. CVE ID)"
+    aliases: [cve_no, cveNo, cve_code, vuln_id, vulnId]
+    projections:
+      snake_case: vulnerability_id
+      camelCase: vulnerabilityId
+      PascalCase: VulnerabilityID

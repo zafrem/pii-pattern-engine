@@ -1,7 +1,7 @@
 namespace: cn
 description: China other patterns (social credit, names, addresses)
 patterns:
-- id: social_credit_01
+- id: organization.registration.social_credit_01
   location: cn
   category: other
   description: Chinese Unified Social Credit Code (18 characters, GB 32100-2015 check digit)
@@ -31,7 +31,7 @@ patterns:
     action_on_match: report
     severity: medium
   match_type: exactly_matches
-- id: chinese_name_01
+- id: user.name.chinese_name_01
   location: cn
   category: name
   description: Simplified Chinese name (2-4 characters)
@@ -64,7 +64,7 @@ patterns:
       verification to reduce false positives.
   match_type: exactly_matches
 
-- id: address_01
+- id: user.contact.address_01
   location: cn
   category: address
   description: Chinese Address (Province + City + District/Street)
@@ -89,7 +89,7 @@ patterns:
   match_type: exactly_matches
 
 
-- id: zipcode_01
+- id: user.contact.zipcode_01
   location: cn
   category: address
   description: Chinese postal code (6 digits)

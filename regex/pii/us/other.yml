@@ -1,7 +1,7 @@
 namespace: us
 description: United States other patterns (ZIP code, EIN)
 patterns:
-- id: ein_01
+- id: organization.tax_id.ein_01
   location: us
   category: other
   description: Employer Identification Number (XX-XXXXXXX)
@@ -30,7 +30,7 @@ patterns:
   priority: 150
   match_type: exactly_matches
 
-- id: address_01
+- id: user.contact.address_01
   location: us
   category: address
   description: US Address (City, State)
@@ -52,7 +52,7 @@ patterns:
   metadata:
     note: Uses address database verification to ensure valid city and state combinations.
   match_type: exactly_matches
-- id: zipcode_01
+- id: user.contact.zipcode_01
   location: us
   category: address
   description: US ZIP code (5 digits or ZIP+4)

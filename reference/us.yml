@@ -15,7 +15,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/name.yml
-        pattern_id: name_en_01
+        pattern_id: user.name.name_en_01
     keyword:
       - source: keyword/personal.yml
         category: name
@@ -34,7 +34,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/us/ssn.yml
-        pattern_id: ssn_01
+        pattern_id: user.government_id.ssn_01
         pattern: '[0-9]{3}-?[0-9]{2}-?[0-9]{4}'
         verification: us_ssn_valid
         mask: '***-**-****'
@@ -56,7 +56,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/us/ssn.yml
-        pattern_id: itin_01
+        pattern_id: user.government_id.itin_01
         pattern: '9[0-9]{2}(?:-[0-9]{2}-[0-9]{4}|[0-9]{6})'
         mask: '***-**-****'
     keyword:
@@ -77,7 +77,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/us/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -96,7 +96,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/us/identification.yml
-        pattern_id: driver_license_ca_01
+        pattern_id: user.government_id.driver_license_ca_01
     keyword:
       - source: keyword/identification.yml
         category: drivers_license
@@ -115,7 +115,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/us/identification.yml
-        pattern_id: medicare_01
+        pattern_id: user.health_and_medical.medicare_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -134,7 +134,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/us/phone.yml
-        pattern_id: phone_01
+        pattern_id: user.contact.phone_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -153,7 +153,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/us/other.yml
-        pattern_id: address_01
+        pattern_id: user.contact.address_01
     keyword:
       - source: keyword/contact.yml
         category: address
@@ -174,7 +174,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/us/other.yml
-        pattern_id: ein_01
+        pattern_id: organization.tax_id.ein_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -189,11 +189,11 @@ entities:
     description: US ZIP code (5 digits or ZIP+4)
     category: address
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
       - source: regex/pii/us/other.yml
-        pattern_id: zipcode_01
+        pattern_id: user.contact.zipcode_01
         verification: us_zipcode_valid
     keyword:
       - source: keyword/contact.yml
@@ -213,7 +213,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/us/medical.yml
-        pattern_id: npi_id
+        pattern_id: user.health_and_medical.npi_id
         verification: us_npi_valid
     keyword:
       - source: keyword/identification.yml
@@ -233,7 +233,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/us/medical.yml
-        pattern_id: icd10_code
+        pattern_id: user.health_and_medical.icd10_code
     keyword:
       - source: keyword/identification.yml
         category: national_id

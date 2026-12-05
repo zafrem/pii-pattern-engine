@@ -1,7 +1,7 @@
 namespace: eu
 description: EU national identification numbers for GDPR compliance
 patterns:
-- id: germany_personalausweis_01
+- id: user.government_id.germany_personalausweis_01
   location: eu
   category: other
   description: German identity card number (Personalausweisnummer - 9 alphanumeric
@@ -31,7 +31,7 @@ patterns:
       at least one letter.
   priority: 200
   match_type: exactly_matches
-- id: france_insee_01
+- id: user.government_id.france_insee_01
   location: eu
   category: other
   description: French INSEE number / NIR (15 digits - 1 + 2-digit year + 2-digit month
@@ -58,7 +58,7 @@ patterns:
       checksum.
   priority: 200
   match_type: exactly_matches
-- id: italy_codice_fiscale_01
+- id: user.government_id.italy_codice_fiscale_01
   location: eu
   category: other
   description: Italian fiscal code (16 alphanumeric - 6 letters + 2 digits + letter
@@ -88,7 +88,7 @@ patterns:
       month(1) + day&gender(2) + municipality(4) + check(1).
   priority: 200
   match_type: exactly_matches
-- id: spain_dni_01
+- id: user.government_id.spain_dni_01
   location: eu
   category: other
   description: Spanish DNI (8 digits + letter)
@@ -115,7 +115,7 @@ patterns:
       the letter.
   priority: 200
   match_type: exactly_matches
-- id: spain_nie_01
+- id: user.government_id.spain_nie_01
   location: eu
   category: other
   description: Spanish NIE (foreigner ID - letter + 7 digits + letter)
@@ -142,7 +142,7 @@ patterns:
       Uses mod-23 checksum.
   priority: 200
   match_type: exactly_matches
-- id: netherlands_bsn_01
+- id: user.government_id.netherlands_bsn_01
   location: eu
   category: other
   description: Dutch BSN (Burgerservicenummer - 8 or 9 digits)
@@ -168,7 +168,7 @@ patterns:
     note: Dutch BSN (Citizen Service Number). Uses 11-proof validation algorithm.
   priority: 200
   match_type: exactly_matches
-- id: belgium_rrn_01
+- id: user.government_id.belgium_rrn_01
   location: eu
   category: other
   description: Belgian National Register Number (11 digits - YYMMDD-XXX-CC)
@@ -194,7 +194,7 @@ patterns:
     note: Belgian Rijksregisternummer. Uses mod-97 checksum.
   priority: 200
   match_type: exactly_matches
-- id: poland_pesel_01
+- id: user.government_id.poland_pesel_01
   location: eu
   category: other
   description: Polish PESEL (11 digits - YYMMDDXXXXX)
@@ -224,7 +224,7 @@ patterns:
     note: Polish PESEL. Validates birth date and weighted checksum.
   priority: 200
   match_type: exactly_matches
-- id: sweden_personnummer_01
+- id: user.government_id.sweden_personnummer_01
   location: eu
   category: other
   description: Swedish personal identity number (YYYYMMDD-XXXX or YYMMDD-XXXX)
@@ -250,7 +250,7 @@ patterns:
     note: Swedish Personnummer. Uses Luhn algorithm for checksum.
   priority: 200
   match_type: exactly_matches
-- id: denmark_cpr_01
+- id: user.government_id.denmark_cpr_01
   location: eu
   category: other
   description: Danish CPR number (DDMMYY-XXXX)
@@ -278,7 +278,7 @@ patterns:
     note: 'Danish CPR (Central Person Register) number. Format: birth date(6) + serial(4).'
   priority: 200
   match_type: exactly_matches
-- id: portugal_nif_01
+- id: user.government_id.portugal_nif_01
   location: eu
   category: other
   description: Portuguese NIF (9 digits)
@@ -303,7 +303,7 @@ patterns:
       type: 1=person, 2=company, 3=other.'
   priority: 200
   match_type: exactly_matches
-- id: austria_sozialversicherungsnummer_01
+- id: user.government_id.austria_sozialversicherungsnummer_01
   location: eu
   category: other
   description: Austrian social security number (10 digits - XXXX DDMMYY)
@@ -327,7 +327,7 @@ patterns:
     note: 'Austrian Sozialversicherungsnummer (SVNR). Format: serial(4) + birth date(6).'
   priority: 200
   match_type: exactly_matches
-- id: finland_hetu_01
+- id: user.government_id.finland_hetu_01
   location: eu
   category: other
   description: Finnish personal identity code (DDMMYYCZZZQ)
@@ -353,7 +353,7 @@ patterns:
     note: Finnish HETU (Henkilötunnus). Validates birth date and check character.
   priority: 200
   match_type: exactly_matches
-- id: uk_nino_01
+- id: user.government_id.uk_nino_01
   location: eu
   category: other
   description: UK National Insurance Number (2 letters + 6 digits + letter)

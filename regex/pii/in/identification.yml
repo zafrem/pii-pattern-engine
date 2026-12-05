@@ -1,7 +1,7 @@
 namespace: in
 description: India identification documents
 patterns:
-- id: aadhaar_01
+- id: user.government_id.aadhaar_01
   location: in
   category: other
   description: Aadhaar number (12 digits)
@@ -32,7 +32,7 @@ patterns:
       cannot be 0 or 1.
   priority: 150
   match_type: exactly_matches
-- id: pan_01
+- id: user.government_id.pan_01
   location: in
   category: other
   description: PAN (Permanent Account Number) - 5 letters + 4 digits + 1 letter
@@ -66,7 +66,7 @@ patterns:
     note: Income Tax Department identification number. 4th character indicates entity
       type (P=Person, C=Company, etc).
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: in
   category: passport
   description: Indian passport number (1 letter + 7 digits)
@@ -93,7 +93,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: voter_id_01
+- id: user.government_id.voter_id_01
   location: in
   category: other
   description: Voter ID (EPIC) - 3 letters + 7 digits
@@ -120,7 +120,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: driving_license_01
+- id: user.government_id.driving_license_01
   location: in
   category: other
   description: Indian driving license (varies by state, 13-16 alphanumeric)

@@ -21,7 +21,7 @@ entities:
       "名前:": 20
       "Full Name:": 15
     regex_scores:
-      japanese_name_kanji_01: 30   # broad Kanji char-class
+      user.name.japanese_name_kanji_01: 30   # broad Kanji char-class
     sum_example:
       keyword_hits: [50, 60]
       keyword_avg: 55
@@ -42,7 +42,7 @@ entities:
       "ふりがな:": 25
       "よみがな:": 25
     regex_scores:
-      japanese_name_hiragana_01: 30
+      user.name.japanese_name_hiragana_01: 30
     sum_example:
       keyword_hits: [50, 65]
       keyword_avg: 57
@@ -62,7 +62,7 @@ entities:
     context_bonus:
       "フリガナ:": 25
     regex_scores:
-      japanese_name_katakana_01: 30
+      user.name.japanese_name_katakana_01: 30
     sum_example:
       keyword_hits: [60, 65]
       keyword_avg: 62
@@ -83,7 +83,7 @@ entities:
       "マイナンバー:": 40
       "個人番号:": 40
     regex_scores:
-      my_number_01: 50         # fixed 12-digit format
+      user.government_id.my_number_01: 50         # fixed 12-digit format
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -106,7 +106,7 @@ entities:
       "旅券番号:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [80, 90]
       keyword_avg: 85
@@ -126,7 +126,7 @@ entities:
     context_bonus:
       "運転免許証番号:": 35
     regex_scores:
-      driver_license_01: 45
+      user.government_id.driver_license_01: 45
     sum_example:
       keyword_hits: [80, 90]
       keyword_avg: 85
@@ -149,7 +149,7 @@ entities:
       "携帯番号:": 25
       "電話番号:": 25
     regex_scores:
-      mobile_01: 40
+      user.contact.mobile_01: 40
     sum_example:
       keyword_hits: [70, 70, 65]
       keyword_avg: 68
@@ -170,7 +170,7 @@ entities:
       "電話:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
+      user.contact.landline_01: 40
     sum_example:
       keyword_hits: [55, 70]
       keyword_avg: 62
@@ -191,7 +191,7 @@ entities:
       "住所:": 25
       "Address:": 20
     regex_scores:
-      address_simple_01: 40
+      user.contact.address_simple_01: 40
     sum_example:
       keyword_hits: [55, 60]
       keyword_avg: 57
@@ -215,7 +215,7 @@ entities:
       "口座番号:": 30
       "Account:": 25
     regex_scores:
-      generic_japanese_bank_account_01: 45
+      user.financial.generic_japanese_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 70, 70]
       keyword_avg: 73
@@ -235,7 +235,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      mizuho_bank_account_01: 45
+      user.financial.mizuho_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -254,7 +254,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      smbc_bank_account_01: 45
+      user.financial.smbc_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -273,7 +273,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      mufg_bank_account_01: 45
+      user.financial.mufg_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -292,7 +292,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      resona_bank_account_01: 45
+      user.financial.resona_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -311,7 +311,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      seven_bank_account_01: 45
+      user.financial.seven_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -330,7 +330,7 @@ entities:
     context_bonus:
       "口座番号:": 30
     regex_scores:
-      rakuten_bank_account_01: 45
+      user.financial.rakuten_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -351,7 +351,7 @@ entities:
       "郵便番号:": 30
       "〒:": 25
     regex_scores:
-      zipcode_01: 35
+      user.contact.zipcode_01: 35
     sum_example:
       keyword_hits: [80, 55]
       keyword_avg: 67
@@ -369,7 +369,7 @@ entities:
     context_bonus:
       "法人番号:": 40
     regex_scores:
-      jp_corporate_number: 50
+      organization.registration.jp_corporate_number: 50
     sum_example:
       keyword_hits: [90, 60]
       keyword_avg: 75

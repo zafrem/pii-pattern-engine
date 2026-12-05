@@ -15,7 +15,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/in/identification.yml
-        pattern_id: aadhaar_01
+        pattern_id: user.government_id.aadhaar_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -34,7 +34,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/in/identification.yml
-        pattern_id: pan_01
+        pattern_id: user.government_id.pan_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -53,7 +53,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/in/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -72,7 +72,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/in/identification.yml
-        pattern_id: voter_id_01
+        pattern_id: user.government_id.voter_id_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -91,7 +91,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/in/identification.yml
-        pattern_id: driving_license_01
+        pattern_id: user.government_id.driving_license_01
     keyword:
       - source: keyword/identification.yml
         category: drivers_license
@@ -110,7 +110,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/in/phone.yml
-        pattern_id: mobile_01
+        pattern_id: user.contact.mobile_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -129,7 +129,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/in/phone.yml
-        pattern_id: landline_01
+        pattern_id: user.contact.landline_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -148,7 +148,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/in/other.yml
-        pattern_id: ifsc_01
+        pattern_id: user.financial.ifsc_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -167,7 +167,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/in/other.yml
-        pattern_id: gst_01
+        pattern_id: organization.tax_id.gst_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -182,11 +182,11 @@ entities:
     description: Indian 6-digit Postal Index Number (PIN code)
     category: address
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
       - source: regex/pii/in/other.yml
-        pattern_id: pincode_01
+        pattern_id: user.contact.pincode_01
         verification: in_pincode_valid
     keyword:
       - source: keyword/contact.yml

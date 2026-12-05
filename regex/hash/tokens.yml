@@ -1,7 +1,7 @@
 namespace: comm
 description: High-entropy token and secret patterns (API keys, tokens, secrets)
 patterns:
-- id: generic_token_01
+- id: system.authentication.generic_token_01
   location: comm
   category: token
   description: Generic high-entropy token (20+ chars, base64url/hex, high entropy)
@@ -27,7 +27,7 @@ patterns:
   metadata:
     note: Detects generic high-entropy tokens (20+ chars) using Shannon entropy calculation
   match_type: exactly_matches
-- id: aws_access_key_01
+- id: system.authentication.aws_access_key_01
   location: comm
   category: token
   description: AWS Access Key ID (starts with AKIA, 20 chars)
@@ -50,7 +50,7 @@ patterns:
     provider: AWS
     type: Access Key ID
   match_type: exactly_matches
-- id: aws_secret_key_01
+- id: system.authentication.aws_secret_key_01
   location: comm
   category: token
   description: AWS Secret Access Key (40 chars, base64)
@@ -73,7 +73,7 @@ patterns:
     provider: AWS
     type: Secret Access Key
   match_type: exactly_matches
-- id: github_token_01
+- id: system.authentication.github_token_01
   location: comm
   category: token
   description: GitHub Personal Access Token (starts with ghp_, gho_, ghu_, ghs_, or
@@ -99,7 +99,7 @@ patterns:
     provider: GitHub
     type: Personal Access Token
   match_type: exactly_matches
-- id: stripe_key_01
+- id: system.authentication.stripe_key_01
   location: comm
   category: token
   description: Stripe API Key — secret (sk_), publishable (pk_), and restricted (rk_) prefixes
@@ -125,7 +125,7 @@ patterns:
     provider: Stripe
     type: API Key
   match_type: exactly_matches
-- id: jwt_token_01
+- id: system.authentication.jwt_token_01
   location: comm
   category: token
   description: JSON Web Token (JWT) - three base64url parts separated by dots
@@ -147,7 +147,7 @@ patterns:
   metadata:
     type: JSON Web Token (JWT)
   match_type: exactly_matches
-- id: slack_token_01
+- id: system.authentication.slack_token_01
   location: comm
   category: token
   description: Slack Token (starts with xoxb-, xoxp-, xoxa-, or xoxr-)
@@ -172,7 +172,7 @@ patterns:
     type: API Token
     note: FAKE examples for testing only - not real tokens
   match_type: exactly_matches
-- id: google_api_key_01
+- id: system.authentication.google_api_key_01
   location: comm
   category: token
   description: Google API Key (starts with AIza)
@@ -195,7 +195,7 @@ patterns:
     provider: Google
     type: API Key
   match_type: exactly_matches
-- id: generic_api_key_01
+- id: system.authentication.generic_api_key_01
   location: comm
   category: token
   description: Generic API key pattern (32+ random chars without common prefixes)
@@ -218,7 +218,7 @@ patterns:
     type: Generic API Key
     note: Catches 32+ char tokens without specific vendor prefixes
   match_type: exactly_matches
-- id: private_key_01
+- id: system.authentication.private_key_01
   location: comm
   category: token
   description: Private key header (RSA, EC, SSH, PGP)

@@ -1,7 +1,7 @@
 namespace: us
 description: United States identification documents (passport, driver license, Medicare)
 patterns:
-- id: passport_01
+- id: user.government_id.passport_01
   location: us
   category: passport
   description: US passport number (9 digits or letter followed by 8 digits)
@@ -22,7 +22,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: driver_license_ca_01
+- id: user.government_id.driver_license_ca_01
   location: us
   category: other
   description: California driver's license (1 letter + 7 digits)
@@ -45,7 +45,7 @@ patterns:
   metadata:
     state: CA
   match_type: exactly_matches
-- id: medicare_01
+- id: user.health_and_medical.medicare_01
   location: us
   category: other
   description: Medicare Beneficiary Identifier (MBI format, excludes S/L/O/I/B/Z)

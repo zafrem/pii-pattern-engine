@@ -1,7 +1,7 @@
 namespace: comm
 description: Common patterns for English names
 patterns:
-- id: name_en_01
+- id: user.name.name_en_01
   location: comm
   category: other
   description: English Name (First Last or First Middle Last)

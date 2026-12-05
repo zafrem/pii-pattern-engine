@@ -1,7 +1,7 @@
 namespace: kr
 description: Korean (South Korea) phone number patterns
 patterns:
-- id: mobile_01
+- id: user.contact.mobile_01
   location: kr
   category: phone
   description: Korean mobile phone number (010/011/016/017/018/019, optional +82/0082
@@ -31,7 +31,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: mobile_02
+- id: user.contact.mobile_02
   location: kr
   category: phone
   description: Korean mobile phone number with closing parenthesis after prefix (e.g.,
@@ -52,7 +52,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: landline_01
+- id: user.contact.landline_01
   location: kr
   category: phone
   description: Korean landline numbers (02, 031-033, 041-044, 051-055, 061-064, optional
@@ -82,7 +82,7 @@ patterns:
     action_on_match: report
     severity: low
   match_type: exactly_matches
-- id: landline_02
+- id: user.contact.landline_02
   location: kr
   category: phone
   description: Korean landline numbers (02, 031-033, 041-044, 051-055, 061-064)
@@ -105,7 +105,7 @@ patterns:
     action_on_match: report
     severity: low
   match_type: exactly_matches
-- id: landline_03
+- id: user.contact.landline_03
   location: kr
   category: phone
   description: Korean landline numbers without separators (02, 031-033, 041-044, 051-055,
@@ -130,7 +130,7 @@ patterns:
     action_on_match: report
     severity: low
   match_type: exactly_matches
-- id: mobile_hangul_spoken_01
+- id: user.contact.mobile_hangul_spoken_01
   location: kr
   category: phone
   description: Korean phone number dictated as Hangul digit-words (e.g. 공일공 일이삼사

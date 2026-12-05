@@ -104,13 +104,13 @@ Calibrated by how structurally distinctive the pattern is:
 
 | Score | Pattern Type | Examples |
 |-------|-------------|---------|
-| 65 | Unmistakable block structure | `private_key_01` (-----BEGIN…KEY-----) |
-| 60 | Highly distinctive prefix + length | `aws_access_key_01` (AKIA+16), `github_token_01` (gh[pousr]_+36), `stripe_key_01`, `slack_token_01`, `google_api_key_01` |
-| 55 | Fairly distinctive structure | `jwt_token_01` (eyJ…3-part) |
-| 50 | Checksum-validated | `credit_card_visa_01` (Luhn), `iban_de_01` (mod-97), `rrn_01` (RRN checksum) |
-| 45 | Fixed-length structured format | `pan_01` (AAAAA9999A), `passport_01` |
-| 40 | Phone / address patterns | `mobile_01`, `landline_01`, `ipv4_01`, `date_iso_01` |
-| 30 | Broad character-class patterns | `name_01` ([가-힣]{2,5}), `generic_token_01` |
+| 65 | Unmistakable block structure | `system.authentication.private_key_01` (-----BEGIN…KEY-----) |
+| 60 | Highly distinctive prefix + length | `system.authentication.aws_access_key_01` (AKIA+16), `system.authentication.github_token_01` (gh[pousr]_+36), `system.authentication.stripe_key_01`, `system.authentication.slack_token_01`, `system.authentication.google_api_key_01` |
+| 55 | Fairly distinctive structure | `system.authentication.jwt_token_01` (eyJ…3-part) |
+| 50 | Checksum-validated | `user.financial.credit_card_visa_01` (Luhn), `user.financial.iban_de_01` (mod-97), `user.government_id.rrn_01` (RRN checksum) |
+| 45 | Fixed-length structured format | `user.government_id.pan_01` (AAAAA9999A), `user.government_id.passport_01` |
+| 40 | Phone / address patterns | `user.contact.mobile_01`, `user.contact.landline_01`, `user.device.ipv4_01`, `user.demographic.date_iso_01` |
+| 30 | Broad character-class patterns | `user.name.name_01` ([가-힣]{2,5}), `system.authentication.generic_token_01` |
 
 A regex score of 60+ alone reaches `probable_pii` — appropriate for tech tokens whose structural prefix (e.g. `ghp_`, `AKIA`, `xoxb-`) is provider-specific.
 
@@ -123,7 +123,7 @@ Text: `"주민등록번호: 900101-1234568"`
 ```
 keyword "주민등록번호"=90, "주민번호"=90 → avg = 90
 context "주민등록번호:" → +40
-regex rrn_01 matches → +50
+regex user.government_id.rrn_01 matches → +50
 ─────────────────────────────
 raw  = 90 + 40 + 50 = 180 → capped to 100
 label: definite_pii
@@ -175,7 +175,7 @@ Text: `"Please contact user@example.com for details"`
 ```
 no keywords match → avg = 0
 no context label  → +0
-regex email_01 matches → +50
+regex user.contact.email_01 matches → +50
 ─────────────────────────────
 raw  = 0 + 0 + 50 = 50
 label: possible_pii
@@ -187,20 +187,20 @@ label: possible_pii
 
 | Code | Entity | Key Keywords | Regex Pattern |
 |------|--------|-------------|---------------|
-| 1001 | `kr_name` | 이름, 성명, 성함 | `name_01` |
-| 1002 | `kr_rrn` | 주민등록번호, 주민번호 | `rrn_01` (checksum) |
-| 1003 | `kr_alien_registration` | 외국인등록번호 | `alien_registration_01` |
-| 1004 | `kr_passport` | 여권번호, 여권 | `passport_01` |
-| 1005 | `kr_driver_license` | 운전면허번호 | `driver_license_01` |
-| 1006 | `kr_phone_mobile` | 핸드폰, 휴대폰, 전화번호 | `mobile_01`, `mobile_hangul_spoken_01` |
-| 1007 | `kr_phone_landline` | 전화번호, 유선전화 | `landline_01` |
-| 1008 | `kr_address` | 주소, 도로명주소 | `address_01` |
-| 1009 | `kr_bank_account` | 계좌번호, 은행 | `bank_account_01`..`17` |
-| 1010 | `kr_business_registration` | 사업자등록번호 | `business_registration_01` |
-| 1011 | `kr_corporate_registration` | 법인등록번호 | `corporate_registration_01` |
-| 1012 | `kr_personal_customs_code` | 개인통관고유부호 | `personal_customs_code_01` |
-| 1013 | `kr_vehicle_registration` | 차량번호 | `vehicle_registration_01` |
-| 1014 | `kr_zipcode` | 우편번호 | `zipcode_01` |
+| 1001 | `kr_name` | 이름, 성명, 성함 | `user.name.name_01` |
+| 1002 | `kr_rrn` | 주민등록번호, 주민번호 | `user.government_id.rrn_01` (checksum) |
+| 1003 | `kr_alien_registration` | 외국인등록번호 | `user.government_id.alien_registration_01` |
+| 1004 | `kr_passport` | 여권번호, 여권 | `user.government_id.passport_01` |
+| 1005 | `kr_driver_license` | 운전면허번호 | `user.government_id.driver_license_01` |
+| 1006 | `kr_phone_mobile` | 핸드폰, 휴대폰, 전화번호 | `user.contact.mobile_01`, `user.contact.mobile_hangul_spoken_01` |
+| 1007 | `kr_phone_landline` | 전화번호, 유선전화 | `user.contact.landline_01` |
+| 1008 | `kr_address` | 주소, 도로명주소 | `user.contact.address_01` |
+| 1009 | `kr_bank_account` | 계좌번호, 은행 | `user.financial.bank_account_01`..`17` |
+| 1010 | `kr_business_registration` | 사업자등록번호 | `organization.registration.business_registration_01` |
+| 1011 | `kr_corporate_registration` | 법인등록번호 | `organization.registration.corporate_registration_01` |
+| 1012 | `kr_personal_customs_code` | 개인통관고유부호 | `user.government_id.personal_customs_code_01` |
+| 1013 | `kr_vehicle_registration` | 차량번호 | `user.government_id.vehicle_registration_01` |
+| 1014 | `kr_zipcode` | 우편번호 | `user.contact.zipcode_01` |
 
 ### Japan (2001–2018)
 
@@ -291,7 +291,7 @@ Regional detail files (e.g. `reference/kr.yml`) include per-entity metadata:
   severity: critical
   regex:
     source: regex/pii/kr/rrn.yml
-    pattern_id: rrn_01
+    pattern_id: user.government_id.rrn_01
   keyword:
     source: keyword/identification.yml
     category: national_id

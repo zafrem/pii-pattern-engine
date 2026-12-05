@@ -960,10 +960,10 @@ class TestReRankEdgeCases:
         assert scorer.score(fr_text, 1004)["regex_score"] == 0   # kr_passport does NOT match
 
     def test_kr_vehicle_registration_regex_scores(self, scorer):
-        """Entity 1013 (kr_vehicle_registration) uses vehicle_registration_01."""
+        """Entity 1013 (kr_vehicle_registration) uses user.government_id.vehicle_registration_01."""
         result = scorer.score("차량번호: 123가 4567", 1013)
         assert result["regex_score"] == 45
-        assert result["regex_hit"] == "vehicle_registration_01"
+        assert result["regex_hit"] == "user.government_id.vehicle_registration_01"
         assert result["final_score"] == 100
 
     def test_verify_flag_gates_invalid_checksum(self, scorer):

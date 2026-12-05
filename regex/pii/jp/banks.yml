@@ -1,7 +1,7 @@
 namespace: jp
 description: Japan bank account patterns
 patterns:
-- id: mizuho_bank_account_01
+- id: user.financial.mizuho_bank_account_01
   location: jp
   category: bank
   description: Mizuho Bank account (0001-XXX-XXXXXXX)
@@ -24,7 +24,7 @@ patterns:
   metadata:
     note: Mizuho Bank (みずほ銀行) - One of Japan's three megabanks
   match_type: exactly_matches
-- id: smbc_bank_account_01
+- id: user.financial.smbc_bank_account_01
   location: jp
   category: bank
   description: SMBC account (0009-XXX-XXXXXXX)
@@ -47,7 +47,7 @@ patterns:
   metadata:
     note: Sumitomo Mitsui Banking Corporation (三井住友銀行) - Major Japanese megabank
   match_type: exactly_matches
-- id: mufg_bank_account_01
+- id: user.financial.mufg_bank_account_01
   location: jp
   category: bank
   description: MUFG Bank account (0005-XXX-XXXXXXX)
@@ -70,7 +70,7 @@ patterns:
   metadata:
     note: MUFG Bank (三菱UFJ銀行) - Mitsubishi UFJ Financial Group
   match_type: exactly_matches
-- id: resona_bank_account_01
+- id: user.financial.resona_bank_account_01
   location: jp
   category: bank
   description: Resona Bank account (0010-XXX-XXXXXXX)
@@ -93,7 +93,7 @@ patterns:
   metadata:
     note: Resona Bank (りそな銀行) - Major regional bank
   match_type: exactly_matches
-- id: seven_bank_account_01
+- id: user.financial.seven_bank_account_01
   location: jp
   category: bank
   description: Seven Bank account (0034-XXX-XXXXXXX)
@@ -116,7 +116,7 @@ patterns:
   metadata:
     note: Seven Bank (セブン銀行) - Convenience store banking
   match_type: exactly_matches
-- id: rakuten_bank_account_01
+- id: user.financial.rakuten_bank_account_01
   location: jp
   category: bank
   description: Rakuten Bank account (0036-XXX-XXXXXXX)
@@ -140,7 +140,7 @@ patterns:
   metadata:
     note: Rakuten Bank (楽天銀行) - Online banking service
   match_type: exactly_matches
-- id: generic_japanese_bank_account_01
+- id: user.financial.generic_japanese_bank_account_01
   location: jp
   category: bank
   description: Generic Japanese bank account (XXXX-XXX-XXXXXXX)

@@ -51,7 +51,7 @@ class TestPrefilterEquivalence:
 class TestKnownDetections:
     def test_detects_ssn(self, det):
         found = det.detect_clean("my ssn is 123-45-6789 ok")
-        assert any(f.pattern.endswith("::ssn_01") and f.text == "123-45-6789" for f in found)
+        assert any(f.pattern.endswith("::user.government_id.ssn_01") and f.text == "123-45-6789" for f in found)
 
     def test_detects_email(self, det):
         found = det.detect_clean("write to alice@example.com please")
@@ -121,11 +121,11 @@ class TestRerankedDetection:
         )
         scored = det.detect_reranked(prose, min_score=40)
         bad_patterns = {
-            "pii/common/fideslang.yml::license_plate_01",
-            "pii/common/fideslang.yml::genetic_rsid_01",
-            "pii/common/fideslang.yml::dna_sequence_01",
-            "pii/common/financial.yml::swift_bic",
-            "pii/in/other.yml::ifsc_01",
+            "pii/common/categories.yml::user.government_id.license_plate_01",
+            "pii/common/categories.yml::user.health_and_medical.genetic_rsid_01",
+            "pii/common/categories.yml::user.health_and_medical.dna_sequence_01",
+            "pii/common/financial.yml::user.financial.swift_bic",
+            "pii/in/other.yml::user.financial.ifsc_01",
         }
         assert not any(s.pattern in bad_patterns for s in scored), scored
 

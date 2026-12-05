@@ -57,7 +57,7 @@ pii-pattern-engine/
 │
 ├── reference/                    # Stable numeric code registry
 │   ├── registry.yml             # Master flat code map (all 205 entities)
-│   ├── taxonomy.yml             # Hierarchical data-category tree (Fideslang-style keys)
+│   ├── taxonomy.yml             # Hierarchical data-category tree (up to 3 depths)
 │   ├── kr.yml                   # Korea entity reference
 │   ├── jp.yml                   # Japan entity reference
 │   ├── cn.yml                   # China entity reference
@@ -283,7 +283,7 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 |--------|----------|-----------|
 | **Korea** | 30 | RRN, alien reg., bank accounts, phone, vehicle, address, zipcode |
 | **EU** | 39 | National IDs, passports, VAT numbers (14 countries) |
-| **Common** | 48 | Email, IP, credit cards, URLs, dates, names, MAC, IMEI, BIC, coordinates, Fideslang categories (password, cookie, device/ad IDs, VIN, MRN, genetic, fax, postcodes) |
+| **Common** | 48 | Email, IP, credit cards, URLs, dates, names, MAC, IMEI, BIC, coordinates, extended categories (password, cookie, device/ad IDs, VIN, MRN, genetic, fax, postcodes) |
 | **Taiwan** | 20 | National IDs, bank accounts, phone, business, zipcode |
 | **Japan** | 17 | My Number, bank accounts, phone, address, corporate number, zipcode |
 | **Hash/Tokens** | 10 | AWS keys, GitHub tokens, Stripe, Slack, JWT, private keys |
@@ -307,14 +307,14 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 
 ### Data Category Taxonomy
 
-Every entity carries a `data_category`, a dotted key in a hierarchy modelled on
-[Fideslang](https://ethyca.github.io/fideslang/taxonomy/data_categories/) and defined in
-`reference/taxonomy.yml`. A key's parent is the key minus its last segment, and nodes that have a
-Fideslang equivalent list it under `fideslang`.
+Every entity carries a `data_category`, a dotted hierarchical key with at most **3 depths**
+(`<domain>.<category>.<subcategory>`) defined in `reference/taxonomy.yml`. A key's parent is the
+key minus its last segment. Every regex pattern `id` in `regex/**/*.yml` follows the same 3-depth
+syntax (`<domain>.<category>.<pattern_name>`, e.g. `user.contact.email_01`, `user.government_id.ssn_01`).
 
 ```
 user                                  data about an individual
-├── user.contact                      .email  .phone_number  .fax_number  .url  .address  .address.postal_code
+├── user.contact                      .email  .phone_number  .fax_number  .url  .address  .postal_code
 ├── user.name
 ├── user.demographic                  .date_of_birth
 ├── user.government_id                .national_identification_number  .passport_number  .drivers_license_number
@@ -330,8 +330,8 @@ system                                .authentication (.api_key .access_key .sec
 ```
 
 `ReRankScorer.score()` and `ScoredFinding` return it as `data_category`, so results can be grouped or
-filtered at any level (`startswith("user.government_id")`). See `keyword/FIDESLANG.md` for how
-each Fideslang key is covered.
+filtered at any level (`startswith("user.government_id")`). See `keyword/CATEGORIES.md` for how
+each category is covered across regex and keyword layers.
 
 ## Reference Registry
 

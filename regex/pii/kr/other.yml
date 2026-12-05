@@ -2,7 +2,7 @@ namespace: kr
 description: Korean other patterns (business registration, corporate registration,
   names, addresses)
 patterns:
-- id: business_registration_01
+- id: organization.registration.business_registration_01
   location: kr
   category: other
   description: Korean Business Registration Number (사업자등록번호)
@@ -21,7 +21,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: corporate_registration_01
+- id: organization.registration.corporate_registration_01
   location: kr
   category: other
   description: Korean Corporate Registration Number (법인등록번호)
@@ -40,7 +40,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: name_01
+- id: user.name.name_01
   location: kr
   category: other
   description: Korean Name (2-5 characters)
@@ -65,7 +65,7 @@ patterns:
       to reduce false positives.
   match_type: exactly_matches
 
-- id: address_01
+- id: user.contact.address_01
   location: kr
   category: address
   description: Korean Address (Province + City/District + Street)
@@ -89,7 +89,7 @@ patterns:
     note: Uses address database verification to ensure valid province and city/district combinations.
   match_type: exactly_matches
 
-- id: personal_customs_code_01
+- id: user.government_id.personal_customs_code_01
   location: kr
   category: other
   description: Korean Personal Customs Clearance Code (PCCC)
@@ -110,7 +110,7 @@ patterns:
     severity: medium
   match_type: exactly_matches
 
-- id: zipcode_01
+- id: user.contact.zipcode_01
   location: kr
   category: other
   description: Korean Zipcode (5 digits)

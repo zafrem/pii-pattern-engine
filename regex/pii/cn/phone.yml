@@ -1,7 +1,7 @@
 namespace: cn
 description: China phone number patterns
 patterns:
-- id: mobile_01
+- id: user.contact.mobile_01
   location: cn
   category: phone
   description: Chinese mobile phone number (1XX-XXXX-XXXX, optional +86/0086 code)
@@ -27,7 +27,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: landline_01
+- id: user.contact.landline_01
   location: cn
   category: phone
   description: Chinese landline number (area code + number, optional +86/0086 code;

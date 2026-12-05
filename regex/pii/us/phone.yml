@@ -1,7 +1,7 @@
 namespace: us
 description: United States phone number patterns
 patterns:
-- id: phone_01
+- id: user.contact.phone_01
   location: us
   category: phone
   description: US phone number (10 digits with optional country code)

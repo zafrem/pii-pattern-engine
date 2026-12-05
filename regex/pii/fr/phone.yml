@@ -1,7 +1,7 @@
 namespace: fr
 description: French phone number patterns (mobile and landline)
 patterns:
-- id: phone_01
+- id: user.contact.phone_01
   location: fr
   category: phone
   description: French phone number (10 digits starting with 0)
@@ -22,7 +22,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: phone_international_01
+- id: user.contact.phone_international_01
   location: fr
   category: phone
   description: French phone number with international prefix (+33)
@@ -42,7 +42,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: phone_formatted_01
+- id: user.contact.phone_formatted_01
   location: fr
   category: phone
   description: French phone number with spaces or dots

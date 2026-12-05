@@ -1,7 +1,7 @@
 namespace: comm
 description: IP address patterns (IPv4 and IPv6)
 patterns:
-- id: ipv4_01
+- id: user.device.ipv4_01
   location: comm
   category: ip
   description: IPv4 address
@@ -22,7 +22,7 @@ patterns:
     action_on_match: report
     severity: low
   match_type: exactly_matches
-- id: ipv6_01
+- id: user.device.ipv6_01
   location: comm
   category: ip
   description: IPv6 address (full and compressed notation)

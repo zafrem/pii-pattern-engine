@@ -2,7 +2,7 @@ namespace: comm
 description: Common Financial Identifiers (BIC/SWIFT, etc.)
 
 patterns:
-  - id: swift_bic
+  - id: user.financial.swift_bic
     verification: swift_bic_valid
     location: comm
     category: financial

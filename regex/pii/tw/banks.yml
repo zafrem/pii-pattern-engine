@@ -1,7 +1,7 @@
 namespace: tw
 description: Taiwan bank account patterns
 patterns:
-- id: bank_of_taiwan_account_01
+- id: user.financial.bank_of_taiwan_account_01
   location: tw
   category: bank
   description: Bank of Taiwan account (004-XXXXXXXXXXXX)
@@ -26,7 +26,7 @@ patterns:
   metadata:
     note: Bank of Taiwan (臺灣銀行) - Taiwan's central bank and largest government bank
   match_type: exactly_matches
-- id: first_bank_account_01
+- id: user.financial.first_bank_account_01
   location: tw
   category: bank
   description: First Commercial Bank account (007-XXXXXXXXXXXX)
@@ -52,7 +52,7 @@ patterns:
   metadata:
     note: First Commercial Bank (第一銀行) - One of Taiwan's oldest and largest banks
   match_type: exactly_matches
-- id: hua_nan_bank_account_01
+- id: user.financial.hua_nan_bank_account_01
   location: tw
   category: bank
   description: Hua Nan Commercial Bank account (008-XXXXXXXXXXXX)
@@ -77,7 +77,7 @@ patterns:
   metadata:
     note: Hua Nan Commercial Bank (華南銀行) - Major commercial bank in Taiwan
   match_type: exactly_matches
-- id: chang_hwa_bank_account_01
+- id: user.financial.chang_hwa_bank_account_01
   location: tw
   category: bank
   description: Chang Hwa Commercial Bank account (009-XXXXXXXXXXXX)
@@ -102,7 +102,7 @@ patterns:
   metadata:
     note: Chang Hwa Commercial Bank (彰化銀行) - Historic commercial bank
   match_type: exactly_matches
-- id: shanghai_bank_account_01
+- id: user.financial.shanghai_bank_account_01
   location: tw
   category: bank
   description: Shanghai Commercial & Savings Bank account (011-XXXXXXXXXXXX)
@@ -127,7 +127,7 @@ patterns:
   metadata:
     note: Shanghai Commercial & Savings Bank (上海銀行) - Commercial and savings bank
   match_type: exactly_matches
-- id: taipei_fubon_bank_account_01
+- id: user.financial.taipei_fubon_bank_account_01
   location: tw
   category: bank
   description: Taipei Fubon Commercial Bank account (012-XXXXXXXXXXXX)
@@ -152,7 +152,7 @@ patterns:
   metadata:
     note: Taipei Fubon Commercial Bank (台北富邦銀行) - Major private commercial bank
   match_type: exactly_matches
-- id: ctbc_bank_account_01
+- id: user.financial.ctbc_bank_account_01
   location: tw
   category: bank
   description: CTBC Bank account (822-XXXXXXXXXXXX)
@@ -177,7 +177,7 @@ patterns:
   metadata:
     note: CTBC Bank (中國信託銀行) - China Trust Commercial Bank, major financial institution
   match_type: exactly_matches
-- id: esun_bank_account_01
+- id: user.financial.esun_bank_account_01
   location: tw
   category: bank
   description: E.SUN Commercial Bank account (808-XXXXXXXXXXXX)
@@ -202,7 +202,7 @@ patterns:
   metadata:
     note: E.SUN Commercial Bank (玉山銀行) - Leading private bank known for innovation
   match_type: exactly_matches
-- id: taiwan_cooperative_bank_account_01
+- id: user.financial.taiwan_cooperative_bank_account_01
   location: tw
   category: bank
   description: Taiwan Cooperative Bank account (006-XXXXXXXXXXXX)
@@ -227,7 +227,7 @@ patterns:
   metadata:
     note: Taiwan Cooperative Bank (合作金庫銀行) - Major cooperative banking institution
   match_type: exactly_matches
-- id: generic_taiwan_bank_account_01
+- id: user.financial.generic_taiwan_bank_account_01
   location: tw
   category: bank
   description: Generic Taiwan bank account (XXX-XXXXXXXXXXXX)

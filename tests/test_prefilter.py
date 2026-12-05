@@ -157,7 +157,7 @@ class TestPatternPrefilter:
 
     def test_email_triggers_email_pattern(self, pf):
         cands = pf.candidate_patterns("reach me at alice@example.com")
-        assert any(k.endswith("::email_01") for k in cands)
+        assert any(k.endswith("::user.contact.email_01") for k in cands)
 
     def test_end_to_end_soundness(self, pf):
         """Every gated pattern must be a candidate for each of its own match

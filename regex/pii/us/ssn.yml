@@ -1,7 +1,7 @@
 namespace: us
 description: United States Social Security Number patterns
 patterns:
-- id: ssn_01
+- id: user.government_id.ssn_01
   location: us
   category: ssn
   description: US Social Security Number (SSN)
@@ -30,7 +30,7 @@ patterns:
     note: 'Validates against basic SSA rules: no 000, 666, 900-999 in first group;
       no 00 in middle; no 0000 in last group'
   match_type: exactly_matches
-- id: itin_01
+- id: user.government_id.itin_01
   location: us
   category: ssn
   description: Individual Taxpayer Identification Number (9XX-XX-XXXX)

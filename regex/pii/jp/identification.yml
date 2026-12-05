@@ -1,7 +1,7 @@
 namespace: jp
 description: Japan identification documents
 patterns:
-- id: my_number_01
+- id: user.government_id.my_number_01
   location: jp
   category: other
   description: Japanese My Number (12 digits)
@@ -30,7 +30,7 @@ patterns:
     note: Japan's individual number system introduced in 2015. Uses checksum verification.
   priority: 150
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: jp
   category: passport
   description: Japanese passport number (2 letters + 7 digits; letters exclude I and
@@ -60,7 +60,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: driver_license_01
+- id: user.government_id.driver_license_01
   location: jp
   category: other
   description: Japanese driver's license (12 digits)

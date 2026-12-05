@@ -32,7 +32,7 @@ entities:
       "メールアドレス:": 25
       "Contact:": 15
     regex_scores:
-      email_01: 50             # RFC-compliant format → high specificity
+      user.contact.email_01: 50             # RFC-compliant format → high specificity
     sum_example:
       keyword_hits: [30, 60, 60, 70]   # mail, email, e-mail, email address
       keyword_avg: 55
@@ -57,7 +57,7 @@ entities:
       "First Name:": 20
       "Last Name:": 20
     regex_scores:
-      name_en_01: 30           # broad First Last pattern
+      user.name.name_en_01: 30           # broad First Last pattern
     sum_example:
       keyword_hits: [55, 55, 55]
       keyword_avg: 55
@@ -85,7 +85,7 @@ entities:
       "Birthday:": 25
       "생년월일:": 35
     regex_scores:
-      date_iso_01: 40          # YYYY-MM-DD is common in logs but DOB context narrows it
+      user.demographic.date_iso_01: 40          # YYYY-MM-DD is common in logs but DOB context narrows it
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -109,7 +109,7 @@ entities:
       "Date of Birth:": 35
       "Birthday:": 25
     regex_scores:
-      date_slash_01: 40
+      user.demographic.date_slash_01: 40
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -137,7 +137,7 @@ entities:
       "IP Address:": 30
       "Client IP:": 30
     regex_scores:
-      ipv4_01: 40
+      user.device.ipv4_01: 40
     sum_example:
       keyword_hits: [65, 70, 70]
       keyword_avg: 68
@@ -159,7 +159,7 @@ entities:
       "IP:": 25
       "IP Address:": 30
     regex_scores:
-      ipv6_01: 40
+      user.device.ipv6_01: 40
     sum_example:
       keyword_hits: [65, 70, 70]
       keyword_avg: 68
@@ -182,7 +182,7 @@ entities:
       "URL:": 20
       "Link:": 15
     regex_scores:
-      url_01: 30               # URLs are broad; context determines sensitivity
+      user.contact.url_01: 30               # URLs are broad; context determines sensitivity
     sum_example:
       keyword_hits: [55, 55, 50]
       keyword_avg: 53
@@ -209,7 +209,7 @@ entities:
       "Credit Card:": 30
       "카드번호:": 30
     regex_scores:
-      credit_card_visa_01: 50  # Luhn-validated
+      user.financial.credit_card_visa_01: 50  # Luhn-validated
     sum_example:
       keyword_hits: [75, 70, 65]
       keyword_avg: 70
@@ -231,7 +231,7 @@ entities:
       "Card Number:": 30
       "Credit Card:": 30
     regex_scores:
-      credit_card_mastercard_01: 50
+      user.financial.credit_card_mastercard_01: 50
     sum_example:
       keyword_hits: [75, 70, 65]
       keyword_avg: 70
@@ -252,7 +252,7 @@ entities:
       "Card Number:": 30
       "Amex:": 35
     regex_scores:
-      credit_card_amex_01: 50
+      user.financial.credit_card_amex_01: 50
     sum_example:
       keyword_hits: [80, 70, 65]
       keyword_avg: 72
@@ -272,7 +272,7 @@ entities:
       "Card Number:": 30
       "Discover:": 30
     regex_scores:
-      credit_card_discover_01: 50
+      user.financial.credit_card_discover_01: 50
     sum_example:
       keyword_hits: [75, 70, 65]
       keyword_avg: 70
@@ -293,7 +293,7 @@ entities:
       "Card Number:": 30
       "JCB:": 35
     regex_scores:
-      credit_card_jcb_01: 50
+      user.financial.credit_card_jcb_01: 50
     sum_example:
       keyword_hits: [80, 70, 70]
       keyword_avg: 73
@@ -313,7 +313,7 @@ entities:
       "Card Number:": 30
       "Diners:": 35
     regex_scores:
-      credit_card_diners_01: 50
+      user.financial.credit_card_diners_01: 50
     sum_example:
       keyword_hits: [80, 70, 70]
       keyword_avg: 73
@@ -335,7 +335,7 @@ entities:
       "Bitcoin Address:": 40
       "Wallet:": 25
     regex_scores:
-      crypto_btc_p2pkh: 50
+      user.financial.crypto_btc_p2pkh: 50
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -357,7 +357,7 @@ entities:
       "Ethereum Address:": 40
       "Wallet:": 25
     regex_scores:
-      crypto_eth_01: 50
+      user.financial.crypto_eth_01: 50
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -377,7 +377,7 @@ entities:
       "MAC:": 30
       "MAC Address:": 35
     regex_scores:
-      mac_address_01: 45
+      user.device.mac_address_01: 45
     sum_example:
       keyword_hits: [60, 80]
       keyword_avg: 70
@@ -396,7 +396,7 @@ entities:
       "IMEI:": 35
       "IMEI Number:": 40
     regex_scores:
-      imei_01: 50
+      user.device.imei_01: 50
     sum_example:
       keyword_hits: [85, 65]
       keyword_avg: 75
@@ -417,7 +417,7 @@ entities:
       "BIC:": 35
       "BIC/SWIFT:": 35
     regex_scores:
-      swift_bic: 40
+      user.financial.swift_bic: 40
     sum_example:
       keyword_hits: [80, 85]
       keyword_avg: 82
@@ -437,7 +437,7 @@ entities:
       "Latitude:": 35
       "Lat:": 25
     regex_scores:
-      latitude_01: 35
+      user.location.latitude_01: 35
     sum_example:
       keyword_hits: [80, 65]
       keyword_avg: 72
@@ -459,7 +459,7 @@ entities:
       "Lon:": 25
       "Lng:": 25
     regex_scores:
-      longitude_01: 35
+      user.location.longitude_01: 35
     sum_example:
       keyword_hits: [80, 65]
       keyword_avg: 72
@@ -480,7 +480,7 @@ entities:
       "Coordinates:": 35
       "GPS:": 30
     regex_scores:
-      coordinates_dms_01: 45
+      user.location.coordinates_dms_01: 45
     sum_example:
       keyword_hits: [75, 70]
       keyword_avg: 72
@@ -499,7 +499,7 @@ entities:
       "Passport:": 30
       "Passport Number:": 35
     regex_scores:
-      generic_passport: 30
+      user.government_id.generic_passport: 30
     sum_example:
       keyword_hits: [75, 85]
       keyword_avg: 80
@@ -519,7 +519,7 @@ entities:
       "UUID:": 30
       "GUID:": 30
     regex_scores:
-      uuid_01: 45
+      user.unique_id.uuid_01: 45
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
@@ -540,7 +540,7 @@ entities:
     context_bonus:
       "Fax:": 30
     regex_scores:
-      fax_number_01: 45
+      user.contact.fax_number_01: 45
     sum_example:
       keyword_hits: [65, 75]
       keyword_avg: 70
@@ -561,7 +561,7 @@ entities:
       "LinkedIn:": 25
       "GitHub:": 25
     regex_scores:
-      social_profile_url_01: 45
+      user.contact.social_profile_url_01: 45
     sum_example:
       keyword_hits: [55, 60]
       keyword_avg: 57.5
@@ -581,7 +581,7 @@ entities:
       "Postcode:": 30
       "Postal Code:": 25
     regex_scores:
-      uk_postcode_01: 35
+      user.contact.uk_postcode_01: 35
     sum_example:
       keyword_hits: [70, 75]
       keyword_avg: 72.5
@@ -601,7 +601,7 @@ entities:
       "Postal Code:": 30
       "Code postal:": 30
     regex_scores:
-      ca_postal_code_01: 35
+      user.contact.ca_postal_code_01: 35
     sum_example:
       keyword_hits: [70, 70]
       keyword_avg: 70
@@ -624,7 +624,7 @@ entities:
       "Password:": 30
       "비밀번호:": 30
     regex_scores:
-      password_assignment_01: 50
+      user.authorization.password_assignment_01: 50
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
@@ -646,7 +646,7 @@ entities:
       "Username:": 30
       "User ID:": 25
     regex_scores:
-      username_assignment_01: 40
+      user.account.username_assignment_01: 40
     sum_example:
       keyword_hits: [60, 70]
       keyword_avg: 65
@@ -667,7 +667,7 @@ entities:
       "Cookie:": 25
       "Set-Cookie:": 30
     regex_scores:
-      cookie_header_01: 45
+      user.device.cookie_header_01: 45
     sum_example:
       keyword_hits: [65, 75]
       keyword_avg: 70
@@ -686,7 +686,7 @@ entities:
     context_bonus:
       "Cookie:": 20
     regex_scores:
-      ga_cookie_id_01: 45
+      user.device.ga_cookie_id_01: 45
     sum_example:
       keyword_hits: [60, 65]
       keyword_avg: 62.5
@@ -707,7 +707,7 @@ entities:
       "Device ID:": 30
       "Android ID:": 30
     regex_scores:
-      android_id_01: 45
+      user.device.android_id_01: 45
     sum_example:
       keyword_hits: [70, 75]
       keyword_avg: 72.5
@@ -729,7 +729,7 @@ entities:
       "GAID:": 30
       "Advertising ID:": 30
     regex_scores:
-      advertising_id_01: 45
+      user.unique_id.advertising_id_01: 45
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
@@ -747,7 +747,7 @@ entities:
     context_bonus:
       "VIN:": 30
     regex_scores:
-      vin_01: 50
+      user.government_id.vin_01: 50
     sum_example:
       keyword_hits: [70, 80]
       keyword_avg: 75
@@ -770,7 +770,7 @@ entities:
       "License Plate:": 30
       "차량번호:": 30
     regex_scores:
-      license_plate_01: 40
+      user.government_id.license_plate_01: 40
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
@@ -792,7 +792,7 @@ entities:
       "MRN:": 30
       "Patient ID:": 30
     regex_scores:
-      medical_record_number_01: 50
+      user.health_and_medical.medical_record_number_01: 50
     sum_example:
       keyword_hits: [75, 80]
       keyword_avg: 77.5
@@ -815,7 +815,7 @@ entities:
       "Insurance ID:": 30
       "Subscriber ID:": 30
     regex_scores:
-      insurance_member_id_01: 45
+      user.health_and_medical.insurance_member_id_01: 45
     sum_example:
       keyword_hits: [70, 75]
       keyword_avg: 72.5
@@ -837,7 +837,7 @@ entities:
       "SNP:": 30
       "Genotype:": 30
     regex_scores:
-      genetic_rsid_01: 40
+      user.health_and_medical.genetic_rsid_01: 40
     sum_example:
       keyword_hits: [70, 75]
       keyword_avg: 72.5
@@ -857,7 +857,7 @@ entities:
     context_bonus:
       "DNA:": 30
     regex_scores:
-      dna_sequence_01: 45
+      user.health_and_medical.dna_sequence_01: 45
     sum_example:
       keyword_hits: [60, 80]
       keyword_avg: 70

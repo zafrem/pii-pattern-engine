@@ -1,7 +1,7 @@
 namespace: kr
 description: Korean bank account number patterns
 patterns:
-- id: bank_account_01
+- id: user.financial.bank_account_01
   location: kr
   category: bank
   description: Korean Kookmin Bank account number (국민은행)
@@ -29,7 +29,7 @@ patterns:
       + 6-7 digits with optional separators'
   priority: 150
   match_type: exactly_matches
-- id: bank_account_02
+- id: user.financial.bank_account_02
   location: kr
   category: bank
   description: Korean Shinhan Bank account number (신한은행)
@@ -53,7 +53,7 @@ patterns:
   verification: korean_bank_account_valid
   priority: 150
   match_type: exactly_matches
-- id: bank_account_03
+- id: user.financial.bank_account_03
   location: kr
   category: bank
   description: Korean Woori Bank account number (우리은행)
@@ -77,7 +77,7 @@ patterns:
   verification: korean_bank_account_valid
   priority: 150
   match_type: exactly_matches
-- id: bank_account_04
+- id: user.financial.bank_account_04
   location: kr
   category: bank
   description: Korean Hana Bank account number (하나은행)
@@ -103,7 +103,7 @@ patterns:
       timestamps and datetimes.'
   priority: 150
   match_type: exactly_matches
-- id: bank_account_05
+- id: user.financial.bank_account_05
   location: kr
   category: bank
   description: Korean Nonghyup Bank account number (농협은행)
@@ -127,7 +127,7 @@ patterns:
   verification: korean_bank_account_valid
   priority: 150
   match_type: exactly_matches
-- id: bank_account_06
+- id: user.financial.bank_account_06
   location: kr
   category: bank
   description: Korean IBK Industrial Bank account number (IBK기업은행)
@@ -152,7 +152,7 @@ patterns:
       to reject timestamps.'
   priority: 150
   match_type: exactly_matches
-- id: bank_account_07
+- id: user.financial.bank_account_07
   location: kr
   category: bank
   description: Korean SC First Bank account number (SC제일은행)
@@ -177,7 +177,7 @@ patterns:
       total.'
   priority: 50
   match_type: exactly_matches
-- id: bank_account_08
+- id: user.financial.bank_account_08
   location: kr
   category: bank
   description: Korean Citibank account number (한국씨티은행)
@@ -203,7 +203,7 @@ patterns:
       timestamps.'
   priority: 150
   match_type: exactly_matches
-- id: bank_account_09
+- id: user.financial.bank_account_09
   location: kr
   category: bank
   description: Korean Busan Bank account number (부산은행)
@@ -227,7 +227,7 @@ patterns:
   verification: generic_number_not_timestamp
   priority: 150
   match_type: exactly_matches
-- id: bank_account_10
+- id: user.financial.bank_account_10
   location: kr
   category: bank
   description: Korean Daegu Bank account number (대구은행)
@@ -251,7 +251,7 @@ patterns:
   verification: generic_number_not_timestamp
   priority: 40
   match_type: exactly_matches
-- id: bank_account_11
+- id: user.financial.bank_account_11
   location: kr
   category: bank
   description: Korean Gwangju Bank account number (광주은행)
@@ -275,7 +275,7 @@ patterns:
   verification: generic_number_not_timestamp
   priority: 40
   match_type: exactly_matches
-- id: bank_account_12
+- id: user.financial.bank_account_12
   location: kr
   category: bank
   description: Korean Jeonbuk Bank account number (전북은행)
@@ -299,7 +299,7 @@ patterns:
   verification: generic_number_not_timestamp
   priority: 50
   match_type: exactly_matches
-- id: bank_account_13
+- id: user.financial.bank_account_13
   location: kr
   category: bank
   description: Korean Jeju Bank account number (제주은행)
@@ -323,7 +323,7 @@ patterns:
     note: 'Jeju Bank account format: XX-XXXXXX-XX. Uses verification to reject timestamps.'
   priority: 150
   match_type: exactly_matches
-- id: bank_account_14
+- id: user.financial.bank_account_14
   location: kr
   category: bank
   description: Korean Kakao Bank account number (카카오뱅크)
@@ -347,7 +347,7 @@ patterns:
   verification: korean_bank_account_valid
   priority: 150
   match_type: exactly_matches
-- id: bank_account_15
+- id: user.financial.bank_account_15
   location: kr
   category: bank
   description: Korean digital bank account (K Bank / Toss Bank)

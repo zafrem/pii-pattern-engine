@@ -2,7 +2,7 @@ namespace: comm
 description: Device-related identifiers (MAC, IMEI)
 
 patterns:
-  - id: mac_address_01
+  - id: user.device.mac_address_01
     location: comm
     category: device
     description: MAC address (XX:XX:XX:XX:XX:XX or XX-XX-XX-XX-XX-XX)
@@ -22,7 +22,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: imei_01
+  - id: user.device.imei_01
     location: comm
     category: device
     description: 15-digit IMEI (includes Luhn checksum validation)

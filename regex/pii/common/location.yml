@@ -2,7 +2,7 @@ namespace: comm
 description: Location-related data (Coordinates)
 
 patterns:
-  - id: latitude_01
+  - id: user.location.latitude_01
     location: comm
     category: location
     description: Decimal latitude (4+ decimal places)
@@ -28,7 +28,7 @@ patterns:
       java: '-?([1-8]?[0-9]\.[0-9]{4,}|90\.0{4,})'
       javascript: '-?([1-8]?[0-9]\.[0-9]{4,}|90\.0{4,})'
 
-  - id: longitude_01
+  - id: user.location.longitude_01
     location: comm
     category: location
     description: Decimal longitude (4+ decimal places)
@@ -54,7 +54,7 @@ patterns:
       java: '-?((1[0-7][0-9]|[1-9]?[0-9])\.[0-9]{4,}|180\.0{4,})'
       javascript: '-?((1[0-7][0-9]|[1-9]?[0-9])\.[0-9]{4,}|180\.0{4,})'
 
-  - id: coordinates_dms_01
+  - id: user.location.coordinates_dms_01
     location: comm
     category: location
     description: DMS format coordinate (e.g., 40°26'46"N)

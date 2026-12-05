@@ -26,7 +26,7 @@ entities:
       "성명:": 20
       "Name:": 15
     regex_scores:
-      name_01: 30              # broad Hangul char-class → lower specificity
+      user.name.name_01: 30              # broad Hangul char-class → lower specificity
     sum_example:
       keyword_hits: [50, 60]
       keyword_avg: 55
@@ -47,7 +47,7 @@ entities:
       "주민등록번호:": 40
       "RRN:": 35
     regex_scores:
-      rrn_01: 50               # checksum-validated → max regex score
+      user.government_id.rrn_01: 50               # checksum-validated → max regex score
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -67,7 +67,7 @@ entities:
     context_bonus:
       "외국인등록번호:": 40
     regex_scores:
-      alien_registration_01: 50
+      user.government_id.alien_registration_01: 50
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -88,7 +88,7 @@ entities:
       "여권번호:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [80, 90]
       keyword_avg: 85
@@ -110,7 +110,7 @@ entities:
       "운전면허번호:": 35
       "Driver's License:": 30
     regex_scores:
-      driver_license_01: 45
+      user.government_id.driver_license_01: 45
     sum_example:
       keyword_hits: [80, 85]
       keyword_avg: 82
@@ -135,9 +135,9 @@ entities:
       "휴대폰:": 25
       "Mobile:": 20
     regex_scores:
-      mobile_01: 40
-      mobile_02: 40
-      mobile_hangul_spoken_01: 40
+      user.contact.mobile_01: 40
+      user.contact.mobile_02: 40
+      user.contact.mobile_hangul_spoken_01: 40
     sum_example:
       keyword_hits: [70, 70, 65]
       keyword_avg: 68
@@ -159,9 +159,9 @@ entities:
       "전화:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
-      landline_02: 40
-      landline_03: 40
+      user.contact.landline_01: 40
+      user.contact.landline_02: 40
+      user.contact.landline_03: 40
     sum_example:
       keyword_hits: [55, 70]
       keyword_avg: 62
@@ -183,7 +183,7 @@ entities:
       "주소:": 25
       "Address:": 20
     regex_scores:
-      address_01: 40
+      user.contact.address_01: 40
     sum_example:
       keyword_hits: [55, 60]
       keyword_avg: 57
@@ -209,21 +209,21 @@ entities:
       "예금주:": 30
       "Account:": 25
     regex_scores:
-      bank_account_01: 45      # KB
-      bank_account_02: 45      # Shinhan
-      bank_account_03: 45      # Woori
-      bank_account_04: 45      # Hana
-      bank_account_05: 45      # NH
-      bank_account_06: 45      # IBK
-      bank_account_07: 45      # SC First
-      bank_account_08: 45      # Citibank
-      bank_account_09: 45      # Busan
-      bank_account_10: 45      # Daegu
-      bank_account_11: 45      # Gwangju
-      bank_account_12: 45      # Jeonbuk
-      bank_account_13: 45      # Jeju
-      bank_account_14: 45      # Kakao
-      bank_account_15: 45      # K Bank / Toss
+      user.financial.bank_account_01: 45      # KB
+      user.financial.bank_account_02: 45      # Shinhan
+      user.financial.bank_account_03: 45      # Woori
+      user.financial.bank_account_04: 45      # Hana
+      user.financial.bank_account_05: 45      # NH
+      user.financial.bank_account_06: 45      # IBK
+      user.financial.bank_account_07: 45      # SC First
+      user.financial.bank_account_08: 45      # Citibank
+      user.financial.bank_account_09: 45      # Busan
+      user.financial.bank_account_10: 45      # Daegu
+      user.financial.bank_account_11: 45      # Gwangju
+      user.financial.bank_account_12: 45      # Jeonbuk
+      user.financial.bank_account_13: 45      # Jeju
+      user.financial.bank_account_14: 45      # Kakao
+      user.financial.bank_account_15: 45      # K Bank / Toss
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -243,7 +243,7 @@ entities:
     context_bonus:
       "사업자등록번호:": 40
     regex_scores:
-      business_registration_01: 45
+      organization.registration.business_registration_01: 45
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -263,7 +263,7 @@ entities:
     context_bonus:
       "법인등록번호:": 40
     regex_scores:
-      corporate_registration_01: 45
+      organization.registration.corporate_registration_01: 45
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -283,7 +283,7 @@ entities:
     context_bonus:
       "개인통관고유부호:": 40
     regex_scores:
-      personal_customs_code_01: 45
+      user.government_id.personal_customs_code_01: 45
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -304,7 +304,7 @@ entities:
     context_bonus:
       "차량번호:": 30
     regex_scores:
-      vehicle_registration_01: 45
+      user.government_id.vehicle_registration_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -325,7 +325,7 @@ entities:
       "우편번호:": 30
       "Zipcode:": 25
     regex_scores:
-      zipcode_01: 35
+      user.contact.zipcode_01: 35
     sum_example:
       keyword_hits: [80, 55]
       keyword_avg: 67

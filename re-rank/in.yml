@@ -20,7 +20,7 @@ entities:
       "Aadhaar:": 40
       "UID:": 35
     regex_scores:
-      aadhaar_01: 50           # 12-digit format
+      user.government_id.aadhaar_01: 50           # 12-digit format
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -40,7 +40,7 @@ entities:
       "PAN:": 35
       "PAN Card:": 40
     regex_scores:
-      pan_01: 50               # AAAAA9999A fixed format
+      user.government_id.pan_01: 50               # AAAAA9999A fixed format
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -60,7 +60,7 @@ entities:
       "Passport:": 30
       "Passport Number:": 35
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [75, 85]
       keyword_avg: 80
@@ -81,7 +81,7 @@ entities:
       "Voter ID:": 35
       "EPIC:": 35
     regex_scores:
-      voter_id_01: 45
+      user.government_id.voter_id_01: 45
     sum_example:
       keyword_hits: [85, 85]
       keyword_avg: 85
@@ -101,7 +101,7 @@ entities:
       "DL:": 30
       "Driving License:": 35
     regex_scores:
-      driving_license_01: 45
+      user.government_id.driving_license_01: 45
     sum_example:
       keyword_hits: [80, 80]
       keyword_avg: 80
@@ -123,7 +123,7 @@ entities:
       "Phone:": 20
       "Contact:": 20
     regex_scores:
-      mobile_01: 40
+      user.contact.mobile_01: 40
     sum_example:
       keyword_hits: [60, 60, 55]
       keyword_avg: 58
@@ -143,7 +143,7 @@ entities:
       "Phone:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
+      user.contact.landline_01: 40
     sum_example:
       keyword_hits: [55, 60, 55]
       keyword_avg: 57
@@ -164,7 +164,7 @@ entities:
       "IFSC:": 40
       "IFSC Code:": 40
     regex_scores:
-      ifsc_01: 50              # fixed 11-char format
+      user.financial.ifsc_01: 50              # fixed 11-char format
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -184,7 +184,7 @@ entities:
       "GST:": 35
       "GSTIN:": 40
     regex_scores:
-      gst_01: 45               # 15-char fixed format
+      organization.tax_id.gst_01: 45               # 15-char fixed format
     sum_example:
       keyword_hits: [80, 85]
       keyword_avg: 82
@@ -205,7 +205,7 @@ entities:
       "PIN Code:": 30
       "Pincode:": 30
     regex_scores:
-      pincode_01: 35
+      user.contact.pincode_01: 35
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75

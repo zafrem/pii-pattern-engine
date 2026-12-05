@@ -21,7 +21,7 @@ entities:
       "Full Name:": 20
       "First Name:": 20
     regex_scores:
-      name_en_01: 30           # broad First Last pattern
+      user.name.name_en_01: 30           # broad First Last pattern
     sum_example:
       keyword_hits: [40, 55, 55]
       keyword_avg: 50
@@ -46,7 +46,7 @@ entities:
       "Social Security Number:": 40
       "Tax ID:": 25
     regex_scores:
-      ssn_01: 50               # checksum-validated
+      user.government_id.ssn_01: 50               # checksum-validated
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -66,7 +66,7 @@ entities:
       "ITIN:": 35
       "Tax ID:": 25
     regex_scores:
-      itin_01: 50
+      user.government_id.itin_01: 50
     sum_example:
       keyword_hits: [85, 80]
       keyword_avg: 82
@@ -86,7 +86,7 @@ entities:
       "Passport:": 30
       "Passport Number:": 35
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [75, 85]
       keyword_avg: 80
@@ -107,7 +107,7 @@ entities:
       "Driver's License:": 30
       "DL#:": 30
     regex_scores:
-      driver_license_ca_01: 45
+      user.government_id.driver_license_ca_01: 45
     sum_example:
       keyword_hits: [75, 75]
       keyword_avg: 75
@@ -128,7 +128,7 @@ entities:
       "Medicare:": 35
       "MBI:": 35
     regex_scores:
-      medicare_01: 45
+      user.health_and_medical.medicare_01: 45
     sum_example:
       keyword_hits: [85, 80]
       keyword_avg: 82
@@ -152,7 +152,7 @@ entities:
       "Tel:": 20
       "Mobile:": 20
     regex_scores:
-      phone_01: 40
+      user.contact.phone_01: 40
     sum_example:
       keyword_hits: [55, 65, 60]
       keyword_avg: 60
@@ -174,7 +174,7 @@ entities:
       "Address:": 20
       "Street:": 15
     regex_scores:
-      address_01: 40
+      user.contact.address_01: 40
     sum_example:
       keyword_hits: [50, 55, 55]
       keyword_avg: 53
@@ -196,7 +196,7 @@ entities:
       "EIN:": 35
       "Employer ID:": 35
     regex_scores:
-      ein_01: 45
+      organization.tax_id.ein_01: 45
     sum_example:
       keyword_hits: [85, 85]
       keyword_avg: 85
@@ -217,7 +217,7 @@ entities:
       "ZIP Code:": 30
       "Postal Code:": 25
     regex_scores:
-      zipcode_01: 35
+      user.contact.zipcode_01: 35
     sum_example:
       keyword_hits: [55, 75]
       keyword_avg: 65
@@ -236,7 +236,7 @@ entities:
       "NPI:": 35
       "Provider ID:": 30
     regex_scores:
-      npi_id: 50
+      user.health_and_medical.npi_id: 50
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -256,7 +256,7 @@ entities:
       "ICD-10:": 35
       "Diagnosis Code:": 30
     regex_scores:
-      icd10_code: 40
+      user.health_and_medical.icd10_code: 40
     sum_example:
       keyword_hits: [85, 80]
       keyword_avg: 82

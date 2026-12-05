@@ -1,7 +1,7 @@
 namespace: eu
 description: EU passport numbers for GDPR compliance
 patterns:
-- id: passport_germany_01
+- id: user.government_id.passport_germany_01
   location: eu
   category: passport
   description: German passport number (series letter + 8 chars from the official
@@ -29,7 +29,7 @@ patterns:
       letters (A B D E I O Q S U) are never used.'
   priority: 180
   match_type: exactly_matches
-- id: passport_france_01
+- id: user.government_id.passport_france_01
   location: eu
   category: passport
   description: French passport number (2 digits + 2 letters + 5 digits)
@@ -53,7 +53,7 @@ patterns:
     note: French Passeport number.
   priority: 180
   match_type: exactly_matches
-- id: passport_italy_01
+- id: user.government_id.passport_italy_01
   location: eu
   category: passport
   description: Italian passport number (2 letters + 7 digits)
@@ -77,7 +77,7 @@ patterns:
     note: Italian Passaporto number.
   priority: 180
   match_type: exactly_matches
-- id: passport_spain_01
+- id: user.government_id.passport_spain_01
   location: eu
   category: passport
   description: Spanish passport number (3 letters + 6 digits)
@@ -101,7 +101,7 @@ patterns:
     note: Spanish Pasaporte number.
   priority: 180
   match_type: exactly_matches
-- id: passport_uk_01
+- id: user.government_id.passport_uk_01
   location: eu
   category: passport
   description: UK passport number (9 digits)
@@ -127,7 +127,7 @@ patterns:
       numbers are 9 digits. UK left the EU but is retained here for coverage.)'
   priority: 180
   match_type: exactly_matches
-- id: passport_netherlands_01
+- id: user.government_id.passport_netherlands_01
   location: eu
   category: passport
   description: Dutch passport number (2 letters + 6 digits)
@@ -151,7 +151,7 @@ patterns:
     note: Dutch Paspoort number.
   priority: 180
   match_type: exactly_matches
-- id: passport_belgium_01
+- id: user.government_id.passport_belgium_01
   location: eu
   category: passport
   description: Belgian passport number (2 letters + 6 digits)
@@ -175,7 +175,7 @@ patterns:
     note: Belgian Paspoort/Passeport number.
   priority: 180
   match_type: exactly_matches
-- id: passport_sweden_01
+- id: user.government_id.passport_sweden_01
   location: eu
   category: passport
   description: Swedish passport number (8 digits)
@@ -199,7 +199,7 @@ patterns:
     note: Swedish Pass number.
   priority: 180
   match_type: exactly_matches
-- id: passport_poland_01
+- id: user.government_id.passport_poland_01
   location: eu
   category: passport
   description: Polish passport number (2 letters + 7 digits)
@@ -223,7 +223,7 @@ patterns:
     note: Polish Paszport number.
   priority: 180
   match_type: exactly_matches
-- id: passport_austria_01
+- id: user.government_id.passport_austria_01
   location: eu
   category: passport
   description: Austrian passport number (letter + 7 digits)
@@ -247,7 +247,7 @@ patterns:
     note: Austrian Reisepass number.
   priority: 180
   match_type: exactly_matches
-- id: passport_portugal_01
+- id: user.government_id.passport_portugal_01
   location: eu
   category: passport
   description: Portuguese passport number (letter + 6 digits)
@@ -271,7 +271,7 @@ patterns:
     note: Portuguese Passaporte number.
   priority: 180
   match_type: exactly_matches
-- id: passport_ireland_01
+- id: user.government_id.passport_ireland_01
   location: eu
   category: passport
   description: Irish passport number (2 letters + 7 digits)

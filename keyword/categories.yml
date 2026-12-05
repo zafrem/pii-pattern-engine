@@ -1,239 +1,237 @@
-category: fideslang
+category: categories
 description: >
-  Context keywords for Fideslang data categories
-  (https://ethyca.github.io/fideslang/taxonomy/data_categories/).
-  Categories with a stable text format are detected by regex (see regex/pii/common/fideslang.yml
+  Context keywords for hierarchical data categories (see reference/taxonomy.yml).
+  Categories with a stable text format are detected by regex (see regex/pii/common/categories.yml
   and the other pattern files); categories that are purely semantic (religion, gender identity,
   browsing history, ...) have no fixed format, so they are detected only through these keywords.
-  Each entry carries its Fideslang fides_key in `fideslang`.
+  Each entry carries its dotted category path in `data_category`.
 
 categories:
   # ── Detected by regex + keyword context ──────────────────────────────────
   fax:
-    fideslang: user.contact.fax_number
+    data_category: user.contact.fax_number
     description: Fax numbers
     patterns: [fax, fax number, fax no, facsimile, 팩스, ファックス, ファクス, 传真, 傳真, télécopie, telefax]
     contexts: ["Fax:", "FAX:", "팩스:", "ファックス:", "传真:"]
 
   social_profile:
-    fideslang: user.contact.url
+    data_category: user.contact.url
     description: Links to social and personal profiles
     patterns: [profile, social profile, linkedin, facebook, instagram, twitter, github, telegram, 프로필, プロフィール, 个人主页]
     contexts: ["Profile:", "LinkedIn:", "Twitter:", "Instagram:", "GitHub:"]
 
   postal_code:
-    fideslang: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     description: Postal codes (UK postcode, Canadian postal code)
     patterns: [postcode, post code, postal code, zip code, zip, 우편번호, 郵便番号, 邮政编码, código postal, code postal, postleitzahl]
     contexts: ["Postcode:", "Postal Code:", "ZIP:", "우편번호:", "郵便番号:"]
 
   password:
-    fideslang: user.authorization.password
+    data_category: user.authorization.password
     description: Passwords for system authentication
     patterns: [password, passwd, pwd, passphrase, passcode, 비밀번호, 암호, パスワード, 密码, 密碼, contraseña, mot de passe, passwort]
     contexts: ["Password:", "비밀번호:", "パスワード:", "密码:"]
 
   username:
-    fideslang: user.account.username
+    data_category: user.account.username
     description: Usernames associated with an account
     patterns: [username, user name, user id, userid, login, login id, account name, handle, 아이디, 사용자명, ユーザー名, ユーザーID, 用户名, 帳號, nombre de usuario, identifiant]
     contexts: ["Username:", "User ID:", "Login:", "아이디:", "ユーザー名:", "用户名:"]
 
   cookie:
-    fideslang: user.device.cookie
+    data_category: user.device.cookie
     description: Data stored within a cookie, cookie unique IDs
     patterns: [cookie, set-cookie, session cookie, session id, sessionid, tracking cookie, client id, _ga, 쿠키, クッキー, 曲奇]
     contexts: ["Cookie:", "Set-Cookie:", "쿠키:"]
 
   device_id:
-    fideslang: user.device.device_id
+    data_category: user.device.device_id
     description: Device unique identification numbers
     patterns: [device id, device identifier, android id, ssaid, imei, imsi, iccid, serial number, mac address, 단말기, 기기 ID, デバイスID, 设备ID, 設備ID]
     contexts: ["Device ID:", "Android ID:", "IMEI:", "기기 ID:", "デバイスID:"]
 
   advertising_id:
-    fideslang: user.unique_id.pseudonymous
+    data_category: user.unique_id.pseudonymous
     description: Pseudonymous or probabilistic identifiers (mobile advertising IDs)
     patterns: [idfa, idfv, gaid, aaid, advertising id, advertising identifier, ad id, 광고 ID, 広告ID, 广告标识符]
     contexts: ["IDFA:", "GAID:", "Advertising ID:"]
 
   vehicle:
-    fideslang: user.government_id.vehicle_registration
+    data_category: user.government_id.vehicle_registration
     description: License plate and vehicle registration data
     patterns: [vin, vehicle identification number, license plate, licence plate, number plate, plate number, registration number, vehicle registration, 차량번호, 번호판, 車両番号, ナンバープレート, 车牌, 車牌, matrícula, immatriculation]
     contexts: ["VIN:", "License Plate:", "차량번호:", "車両番号:", "车牌号:"]
 
   birth_certificate:
-    fideslang: user.government_id.birth_certificate
+    data_category: user.government_id.birth_certificate
     description: State-issued birth certificate
     patterns: [birth certificate, certificate of birth, birth registration, 출생증명서, 출생신고, 出生証明書, 出生证明, 出生證明, acta de nacimiento, acte de naissance, geburtsurkunde]
     contexts: ["Birth Certificate:", "출생증명서:", "出生証明書:", "出生证明:"]
 
   immigration:
-    fideslang: user.government_id.immigration
+    data_category: user.government_id.immigration
     description: State-issued immigration or residency data (visa, residence permit, green card)
     patterns: [visa, residence permit, residency permit, green card, work permit, immigration status, alien registration, resident card, 비자, 체류, 외국인등록, 在留カード, 在留資格, ビザ, 居留证, 居留證, 签证, 簽證, permiso de residencia, titre de séjour, aufenthaltstitel]
     contexts: ["Visa:", "Residence Permit:", "Immigration Status:", "비자:", "在留カード:", "居留证:"]
 
   medical_record:
-    fideslang: user.health_and_medical.record_id
+    data_category: user.health_and_medical.record_id
     description: Medical record identifiers
     patterns: [mrn, medical record, medical record number, patient id, chart number, 진료기록, 환자번호, 診察券, カルテ番号, 病历号, 病歷號, historia clínica, dossier médical]
     contexts: ["MRN:", "Patient ID:", "환자번호:", "カルテ番号:", "病历号:"]
 
   insurance_beneficiary:
-    fideslang: user.health_and_medical.insurance_beneficiary_id
+    data_category: user.health_and_medical.insurance_beneficiary_id
     description: Health insurance beneficiary numbers
     patterns: [insurance id, member id, subscriber id, beneficiary id, policy number, health insurance, 건강보험, 보험번호, 健康保険, 被保険者番号, 医保, 健保, seguro médico, assurance maladie]
     contexts: ["Member ID:", "Insurance ID:", "Subscriber ID:", "보험번호:", "被保険者番号:"]
 
   genetic:
-    fideslang: user.health_and_medical.genetic
+    data_category: user.health_and_medical.genetic
     description: Genetic makeup data
     patterns: [genetic, genome, genomic, dna, dna sequence, snp, rsid, allele, genotype, 유전자, 유전체, 遺伝子, ゲノム, 基因, 基因组, génétique, genético]
     contexts: ["Genotype:", "DNA:", "SNP:"]
 
   # ── Semantic only: no stable text format, keyword detection ──────────────
   biometric:
-    fideslang: user.biometric
+    data_category: user.biometric
     description: Encoded characteristics (fingerprint, retinal, voice)
     patterns: [biometric, fingerprint, retina, retinal, iris scan, voiceprint, voice print, face id, facial recognition, face template, 지문, 홍채, 생체정보, 声纹, 指紋, 虹彩, 生体情報, 指纹, 虹膜, 生物特征, huella dactilar, empreinte digitale]
     contexts: ["Fingerprint:", "Biometric:"]
 
   race_ethnicity:
-    fideslang: user.demographic.race_ethnicity
+    data_category: user.demographic.race_ethnicity
     description: Race or ethnicity
     patterns: [race, ethnicity, ethnic origin, racial origin, 인종, 민족, 人種, 民族, 种族, 種族, raza, etnia, origine ethnique]
     contexts: ["Race:", "Ethnicity:", "인종:", "民族:"]
 
   religious_belief:
-    fideslang: user.demographic.religious_belief
+    data_category: user.demographic.religious_belief
     description: Religion or religious beliefs
     patterns: [religion, religious belief, faith, denomination, 종교, 信仰, 宗教, 宗教信仰, religión, religion]
     contexts: ["Religion:", "종교:", "宗教:"]
 
   political_opinion:
-    fideslang: user.demographic.political_opinion
+    data_category: user.demographic.political_opinion
     description: Political opinion or belief
     patterns: [political opinion, political affiliation, political party, party membership, 정치 성향, 정당, 政治的見解, 支持政党, 政治倾向, 政治傾向, opinión política]
     contexts: ["Political Affiliation:", "정당:", "支持政党:"]
 
   sexual_orientation:
-    fideslang: user.demographic.sexual_orientation
+    data_category: user.demographic.sexual_orientation
     description: Sexual orientation
     patterns: [sexual orientation, sexuality, 성적 지향, 性的指向, 性取向, orientación sexual, orientation sexuelle]
     contexts: ["Sexual Orientation:", "성적 지향:", "性的指向:"]
 
   marital_status:
-    fideslang: user.demographic.marital_status
+    data_category: user.demographic.marital_status
     description: Marital status
     patterns: [marital status, married, single, divorced, widowed, civil status, 결혼 여부, 혼인 상태, 婚姻状況, 婚姻状况, 婚姻狀況, estado civil, état civil]
     contexts: ["Marital Status:", "혼인 상태:", "婚姻状況:"]
 
   language:
-    fideslang: user.demographic.language
+    data_category: user.demographic.language
     description: Spoken or written language
     patterns: [native language, mother tongue, preferred language, spoken language, 모국어, 사용 언어, 母語, 使用言語, 母语, idioma, langue maternelle]
     contexts: ["Language:", "Native Language:", "언어:"]
 
   browsing_history:
-    fideslang: user.behavior.browsing_history
+    data_category: user.behavior.browsing_history
     description: Content browsing history
     patterns: [browsing history, browser history, visited pages, page views, clickstream, 방문 기록, 열람 기록, 閲覧履歴, 浏览记录, 瀏覽記錄, historial de navegación, historique de navigation]
     contexts: ["Browsing History:", "방문 기록:", "閲覧履歴:"]
 
   search_history:
-    fideslang: user.behavior.search_history
+    data_category: user.behavior.search_history
     description: Search history
     patterns: [search history, search query, search queries, search terms, 검색 기록, 検索履歴, 搜索记录, 搜尋紀錄, historial de búsqueda, historique de recherche]
     contexts: ["Search History:", "검색 기록:", "検索履歴:"]
 
   purchase_history:
-    fideslang: user.behavior.purchase_history
+    data_category: user.behavior.purchase_history
     description: Purchase history
     patterns: [purchase history, order history, transaction history, past purchases, 구매 내역, 구매 이력, 購入履歴, 注文履歴, 购买记录, 購買紀錄, historial de compras, historique d'achats]
     contexts: ["Purchase History:", "Order History:", "구매 내역:", "購入履歴:"]
 
   media_consumption:
-    fideslang: user.behavior.media_consumption
+    data_category: user.behavior.media_consumption
     description: Content consumption history
     patterns: [watch history, viewing history, listening history, play history, media consumption, 시청 기록, 視聴履歴, 观看记录, 觀看紀錄]
     contexts: ["Watch History:", "Viewing History:", "시청 기록:"]
 
   content:
-    fideslang: user.content
+    data_category: user.content
     description: User-created or related content (private, public, self image)
     patterns: [profile photo, profile picture, selfie, self image, avatar, user content, user-generated content, private message, direct message, 프로필 사진, 셀카, プロフィール写真, 自撮り, 头像, 自拍, foto de perfil, photo de profil]
     contexts: ["Photo:", "Profile Photo:", "프로필 사진:"]
 
   workplace:
-    fideslang: user.workplace
+    data_category: user.workplace
     description: Organization of employment
     patterns: [employer, company name, workplace, place of work, organization, 직장, 회사명, 근무처, 勤務先, 会社名, 雇主, 公司名称, 工作单位, empleador, employeur]
     contexts: ["Employer:", "Company:", "Workplace:", "직장:", "勤務先:", "公司:"]
 
   job_title:
-    fideslang: user.job_title
+    data_category: user.job_title
     description: Professional data (job title, occupation)
     patterns: [job title, occupation, position, profession, role, designation, 직위, 직책, 직업, 職業, 役職, 职位, 職稱, 职业, cargo, profesión, poste, profession]
     contexts: ["Job Title:", "Occupation:", "Position:", "직책:", "職業:", "职位:"]
 
   criminal_history:
-    fideslang: user.criminal_history
+    data_category: user.criminal_history
     description: Criminal records about the data subject
     patterns: [criminal record, criminal history, conviction, arrest record, background check, 범죄 경력, 전과, 犯罪歴, 前科, 犯罪记录, 犯罪紀錄, antecedentes penales, casier judiciaire]
     contexts: ["Criminal Record:", "범죄 경력:", "犯罪歴:"]
 
   privacy_preferences:
-    fideslang: user.privacy_preferences
+    data_category: user.privacy_preferences
     description: Privacy preferences or settings set by the subject
     patterns: [privacy preferences, privacy settings, consent preferences, opt-out, opt out, do not sell, do not track, cookie preferences, 개인정보 설정, 동의 설정, プライバシー設定, 同意設定, 隐私设置, 隱私設定]
     contexts: ["Privacy Settings:", "Consent:", "개인정보 설정:"]
 
   childrens:
-    fideslang: user.childrens
+    data_category: user.childrens
     description: Data relating to children
     patterns: [child, children, minor, under 13, under 16, student id, date of birth of child, 아동, 미성년자, 子ども, 未成年, 儿童, 未成年人, 兒童, menor de edad, mineur]
     contexts: ["Child:", "Minor:", "아동:", "未成年:"]
 
   social:
-    fideslang: user.social
+    data_category: user.social
     description: Social activity and interaction data
     patterns: [friends list, followers, following, connections, likes, comments, social graph, contacts list, 친구 목록, 팔로워, フォロワー, 友達リスト, 好友列表, 粉丝]
     contexts: ["Followers:", "Friends:", "팔로워:"]
 
   sensor:
-    fideslang: user.sensor
+    data_category: user.sensor
     description: Measurement data from sensors, telemetry and monitoring systems
     patterns: [sensor data, telemetry, accelerometer, gyroscope, heart rate, step count, wearable, sleep data, 센서 데이터, 심박수, 걸음 수, センサーデータ, 心拍数, 传感器数据, 心率]
     contexts: ["Heart Rate:", "Telemetry:", "심박수:"]
 
   precise_location:
-    fideslang: user.location.precise
+    data_category: user.location.precise
     description: Precise sensor-derived location (less than 500 m)
     patterns: [gps, gps location, current location, geolocation, precise location, latitude, longitude, coordinates, 위치 정보, 현재 위치, 위도, 경도, 位置情報, 現在地, 緯度, 経度, 定位, 经纬度, 經緯度]
     contexts: ["Location:", "GPS:", "Coordinates:", "위치:", "位置情報:", "坐标:"]
 
   imprecise_location:
-    fideslang: user.location.imprecise
+    data_category: user.location.imprecise
     description: Imprecise sensor-derived location (more than 500 m), such as city or region
     patterns: [approximate location, coarse location, city-level location, region, ip geolocation, 대략적 위치, 概算位置, 大概位置]
     contexts: ["Approximate Location:", "Region:"]
 
   account_settings:
-    fideslang: user.account.settings
+    data_category: user.account.settings
     description: Account preferences and settings
     patterns: [account settings, account preferences, profile settings, notification settings, 계정 설정, アカウント設定, 账户设置, 帳戶設定, configuración de cuenta, paramètres du compte]
     contexts: ["Account Settings:", "계정 설정:"]
 
   authorization:
-    fideslang: user.authorization
+    data_category: user.authorization
     description: Scope of permissions and access (roles, credentials, access rights)
     patterns: [access rights, permissions, access level, role, credentials, authorization, entitlement, 권한, 접근 권한, 権限, アクセス権, 权限, 權限, permisos, autorisations]
     contexts: ["Role:", "Permissions:", "권한:", "権限:"]
 
 metadata:
-  source: https://ethyca.github.io/fideslang/taxonomy/data_categories/
   related_categories:
     - name
     - date_of_birth

@@ -1,7 +1,7 @@
 namespace: comm
 description: Email address patterns
 patterns:
-- id: email_01
+- id: user.contact.email_01
   location: comm
   category: email
   description: Standard email address (RFC 5322 simplified with RFC 1034 domain rules)

@@ -20,7 +20,7 @@ entities:
       "姓名:": 20
       "名字:": 20
     regex_scores:
-      chinese_name_01: 30      # broad CJK char-class
+      user.name.chinese_name_01: 30      # broad CJK char-class
     sum_example:
       keyword_hits: [60, 55]
       keyword_avg: 57
@@ -42,7 +42,7 @@ entities:
       "身份证号:": 40
       "身份证号码:": 40
     regex_scores:
-      national_id_01: 50       # 18-digit with checksum
+      user.government_id.national_id_01: 50       # 18-digit with checksum
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -63,7 +63,7 @@ entities:
       "护照号码:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [80, 90]
       keyword_avg: 85
@@ -86,7 +86,7 @@ entities:
       "手机:": 25
       "联系电话:": 25
     regex_scores:
-      mobile_01: 40
+      user.contact.mobile_01: 40
     sum_example:
       keyword_hits: [75, 70, 65]
       keyword_avg: 70
@@ -107,7 +107,7 @@ entities:
       "电话:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
+      user.contact.landline_01: 40
     sum_example:
       keyword_hits: [55, 65]
       keyword_avg: 60
@@ -128,7 +128,7 @@ entities:
       "地址:": 25
       "住址:": 25
     regex_scores:
-      address_01: 40
+      user.contact.address_01: 40
     sum_example:
       keyword_hits: [55, 60]
       keyword_avg: 57
@@ -148,7 +148,7 @@ entities:
     context_bonus:
       "统一社会信用代码:": 40
     regex_scores:
-      social_credit_01: 40     # broad 18-char alphanumeric
+      organization.registration.social_credit_01: 40     # broad 18-char alphanumeric
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -170,7 +170,7 @@ entities:
       "账号:": 30
       "卡号:": 30
     regex_scores:
-      icbc_account_01: 45
+      user.financial.icbc_account_01: 45
     sum_example:
       keyword_hits: [80, 75, 80]
       keyword_avg: 78
@@ -190,7 +190,7 @@ entities:
     context_bonus:
       "账号:": 30
     regex_scores:
-      ccb_account_01: 45
+      user.financial.ccb_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -210,7 +210,7 @@ entities:
     context_bonus:
       "账号:": 30
     regex_scores:
-      abc_account_01: 45
+      user.financial.abc_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -230,7 +230,7 @@ entities:
     context_bonus:
       "账号:": 30
     regex_scores:
-      boc_account_01: 45
+      user.financial.boc_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -250,7 +250,7 @@ entities:
     context_bonus:
       "账号:": 30
     regex_scores:
-      cmb_account_01: 45
+      user.financial.cmb_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -271,7 +271,7 @@ entities:
       "邮政编码:": 30
       "邮编:": 30
     regex_scores:
-      zipcode_01: 35
+      user.contact.zipcode_01: 35
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77

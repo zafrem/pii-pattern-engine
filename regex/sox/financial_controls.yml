@@ -2,7 +2,7 @@ namespace: sox
 description: SOX Compliance and Financial Data patterns
 
 patterns:
-  - id: sox_gl_account
+  - id: organization.financial_reporting.sox_gl_account
     location: sox
     category: financial
     description: General Ledger Account Number (Common 4-6 digit format)
@@ -22,7 +22,7 @@ patterns:
       severity: medium
     match_type: exactly_matches
 
-  - id: sox_revenue_transaction
+  - id: organization.financial_reporting.sox_revenue_transaction
     location: sox
     category: financial
     description: Revenue Transaction Reference (prefix REV- followed by digits)
@@ -43,7 +43,7 @@ patterns:
       severity: high
     match_type: exactly_matches
 
-  - id: sox_internal_control_id
+  - id: organization.governance.sox_internal_control_id
     location: sox
     category: control
     description: SOX Internal Control Identifier (e.g., IC-FIN-001)
@@ -64,7 +64,7 @@ patterns:
       severity: medium
     match_type: exactly_matches
 
-  - id: sox_financial_period
+  - id: organization.financial_reporting.sox_financial_period
     location: sox
     category: financial
     description: Financial Reporting Period (e.g., FY2023, Q1-2024, Q4-24)
@@ -86,7 +86,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: sox_audit_log_id
+  - id: organization.governance.sox_audit_log_id
     location: sox
     category: audit
     description: Audit Log Reference ID (e.g., AUD-20231027-0001)
@@ -107,7 +107,7 @@ patterns:
       severity: medium
     match_type: exactly_matches
 
-  - id: sox_sec_cik
+  - id: organization.financial_reporting.sox_sec_cik
     location: sox
     category: financial
     description: SEC Central Index Key (CIK) (10-digit identifier)
@@ -127,7 +127,7 @@ patterns:
       severity: medium
     match_type: exactly_matches
 
-  - id: sox_sec_file_number
+  - id: organization.financial_reporting.sox_sec_file_number
     location: sox
     category: financial
     description: SEC File Number (e.g., 001-33156, 333-12345)

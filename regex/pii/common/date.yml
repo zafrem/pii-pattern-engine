@@ -1,7 +1,7 @@
 namespace: comm
 description: Date patterns (ISO 8601, etc.) for birthday detection
 patterns:
-- id: date_iso_01
+- id: user.demographic.date_iso_01
   location: comm
   category: date_of_birth
   description: ISO 8601 Date (YYYY-MM-DD)
@@ -26,7 +26,7 @@ patterns:
     note: Matches dates from 1900-2099. Requires context (birthday, dob) for high
       confidence.
   match_type: exactly_matches
-- id: date_slash_01
+- id: user.demographic.date_slash_01
   location: comm
   category: date_of_birth
   description: Date with slashes (YYYY/MM/DD or MM/DD/YYYY)

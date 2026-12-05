@@ -2,7 +2,7 @@ namespace: jp
 description: Japanese Business and Corporate Identification
 
 patterns:
-  - id: jp_corporate_number
+  - id: organization.registration.jp_corporate_number
     verification: jp_corporate_number_valid
     location: jp
     category: identification

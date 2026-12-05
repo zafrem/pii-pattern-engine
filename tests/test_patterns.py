@@ -152,15 +152,14 @@ class TestPatternStructure:
 
     @pytest.mark.parametrize("file_path,pattern", PATTERN_TEST_DATA)
     def test_pattern_id_format(self, file_path, pattern):
-        """Test that pattern IDs follow naming convention."""
+        """Test that pattern IDs follow 3-depth hierarchical dotted convention."""
         pattern_id = pattern.get("id", "")
-        # Pattern IDs should be non-empty and contain only alphanumeric, underscore, dash
         assert pattern_id, f"{file_path} has pattern with empty ID"
         msg = (
-            f"{file_path} pattern ID '{pattern_id}' should be lowercase "
-            "alphanumeric with underscore/dash"
+            f"{file_path} pattern ID '{pattern_id}' must use 3-depth lowercase "
+            "dotted syntax (<domain>.<category>.<pattern_name>)"
         )
-        assert re.match(r"^[a-z0-9_\-]+$", pattern_id), msg
+        assert re.match(r"^[a-z0-9_]+\.[a-z0-9_]+\.[a-z0-9_\-]+$", pattern_id), msg
 
     @pytest.mark.parametrize("file_path,pattern", PATTERN_TEST_DATA)
     def test_pattern_regex_compiles(self, file_path, pattern):

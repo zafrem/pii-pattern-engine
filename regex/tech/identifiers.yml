@@ -2,7 +2,7 @@ namespace: tech
 description: Common Technical Identifiers (MAC, UUID, CVE)
 
 patterns:
-  - id: mac_address
+  - id: user.device.mac_address
     location: tech
     category: identifiers
     description: 48-bit MAC Address (e.g., 00:1A:2B:3C:4D:5E)
@@ -21,7 +21,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: uuid_guid
+  - id: user.unique_id.uuid_guid
     location: tech
     category: identifiers
     description: UUID/GUID (e.g., 550e8400-e29b-41d4-a716-446655440000)
@@ -40,7 +40,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: cve_identifier
+  - id: system.technical.cve_identifier
     location: tech
     category: identifiers
     description: CVE Identifier (Common Vulnerabilities and Exposures)

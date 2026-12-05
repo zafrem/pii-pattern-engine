@@ -1,7 +1,7 @@
 namespace: jp
 description: Japan phone number patterns
 patterns:
-- id: mobile_01
+- id: user.contact.mobile_01
   location: jp
   category: phone
   description: Japanese mobile phone number (090/080/070-XXXX-XXXX, optional +81/0081
@@ -27,7 +27,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: landline_01
+- id: user.contact.landline_01
   location: jp
   category: phone
   description: Japanese landline phone number (03-xxxx-xxxx, etc.) - excludes 070/080/090

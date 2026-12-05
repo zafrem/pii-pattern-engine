@@ -1,7 +1,7 @@
 namespace: tw
 description: Taiwan phone number patterns
 patterns:
-- id: mobile_01
+- id: user.contact.mobile_01
   location: tw
   category: phone
   description: Taiwan mobile phone number (09XX-XXX-XXX, optional +886/00886 code; the
@@ -27,7 +27,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: mobile_02
+- id: user.contact.mobile_02
   location: tw
   category: phone
   description: Taiwan mobile phone number with closing parenthesis (09XX)XXX-XXX)
@@ -48,7 +48,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: landline_01
+- id: user.contact.landline_01
   location: tw
   category: phone
   description: Taiwan landline number (area code + number, also grouped 02-2345-6789)
@@ -75,7 +75,7 @@ patterns:
     action_on_match: report
     severity: low
   match_type: exactly_matches
-- id: landline_02
+- id: user.contact.landline_02
   location: tw
   category: phone
   description: Taiwan landline number with closing parenthesis

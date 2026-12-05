@@ -2,7 +2,7 @@ namespace: us
 description: US Medical and Healthcare patterns (HIPAA)
 
 patterns:
-  - id: npi_id
+  - id: user.health_and_medical.npi_id
     verification: us_npi_valid
     location: us
     category: identification
@@ -23,7 +23,7 @@ patterns:
       severity: high
     match_type: exactly_matches
 
-  - id: icd10_code
+  - id: user.health_and_medical.icd10_code
     location: us
     category: medical
     description: ICD-10-CM Diagnosis Code (3 to 7 characters)

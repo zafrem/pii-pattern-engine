@@ -1,7 +1,7 @@
 namespace: kr
 description: Korean Resident Registration Number and Alien Registration Number patterns
 patterns:
-- id: rrn_01
+- id: user.government_id.rrn_01
   location: kr
   category: rrn
   description: Korean Resident Registration Number (주민등록번호)
@@ -31,7 +31,7 @@ patterns:
     note: 'First 6 digits: YYMMDD, 7th digit: gender/century (1-4). Validates date
       (month 01-12, day 01-31) and checksum.'
   match_type: exactly_matches
-- id: alien_registration_01
+- id: user.government_id.alien_registration_01
   location: kr
   category: rrn
   description: Korean Alien Registration Number (외국인등록번호)

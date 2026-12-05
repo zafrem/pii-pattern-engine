@@ -1,7 +1,7 @@
 namespace: cn
 description: China bank account patterns
 patterns:
-- id: icbc_account_01
+- id: user.financial.icbc_account_01
   location: cn
   category: bank
   description: ICBC (Industrial and Commercial Bank of China) account number
@@ -24,7 +24,7 @@ patterns:
   metadata:
     note: ICBC cards typically start with 622 and are 19-20 digits total
   match_type: exactly_matches
-- id: ccb_account_01
+- id: user.financial.ccb_account_01
   location: cn
   category: bank
   description: CCB (China Construction Bank) account number
@@ -47,7 +47,7 @@ patterns:
   metadata:
     note: CCB cards typically start with 436 and are 16-20 digits total
   match_type: exactly_matches
-- id: abc_account_01
+- id: user.financial.abc_account_01
   location: cn
   category: bank
   description: ABC (Agricultural Bank of China) account number
@@ -70,7 +70,7 @@ patterns:
   metadata:
     note: ABC cards typically start with 103 and are 19-20 digits total
   match_type: exactly_matches
-- id: boc_account_01
+- id: user.financial.boc_account_01
   location: cn
   category: bank
   description: BOC (Bank of China) account number
@@ -93,7 +93,7 @@ patterns:
   metadata:
     note: BOC cards typically start with 456 and are 16-20 digits total
   match_type: exactly_matches
-- id: cmb_account_01
+- id: user.financial.cmb_account_01
   location: cn
   category: bank
   description: CMB (China Merchants Bank) account number

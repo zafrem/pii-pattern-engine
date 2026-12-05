@@ -21,7 +21,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/es/identification.yml
-        pattern_id: dni_01
+        pattern_id: user.government_id.dni_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -40,7 +40,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/es/identification.yml
-        pattern_id: nie_01
+        pattern_id: user.government_id.nie_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -59,7 +59,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/es/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -78,7 +78,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/es/identification.yml
-        pattern_id: cif_01
+        pattern_id: organization.tax_id.cif_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -97,9 +97,9 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/es/phone.yml
-        pattern_id: mobile_01
+        pattern_id: user.contact.mobile_01
       - source: regex/pii/es/phone.yml
-        pattern_id: mobile_02
+        pattern_id: user.contact.mobile_02
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -118,7 +118,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/es/phone.yml
-        pattern_id: landline_01
+        pattern_id: user.contact.landline_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -139,7 +139,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/fr/identification.yml
-        pattern_id: nir_01
+        pattern_id: user.government_id.nir_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -158,7 +158,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/fr/identification.yml
-        pattern_id: cni_01
+        pattern_id: user.government_id.cni_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -177,7 +177,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/fr/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -196,7 +196,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml
-        pattern_id: phone_01
+        pattern_id: user.contact.phone_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -215,7 +215,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml
-        pattern_id: phone_international_01
+        pattern_id: user.contact.phone_international_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -234,7 +234,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/fr/phone.yml
-        pattern_id: phone_formatted_01
+        pattern_id: user.contact.phone_formatted_01
     keyword:
       - source: keyword/contact.yml
         category: phone

@@ -97,7 +97,7 @@ functions, by contrast, are already written in all four languages.
 ## 3. Pattern schema (fields you consume)
 
 ```yaml
-- id: ssn_01                 # unique within the file
+- id: user.government_id.ssn_01  # 3-depth hierarchical ID (<domain>.<category>.<name>)
   location: us               # region code
   category: ssn              # grouping
   description: ...           # human text

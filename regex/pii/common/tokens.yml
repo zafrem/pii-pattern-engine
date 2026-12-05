@@ -2,7 +2,7 @@ namespace: comm
 description: Token and UUID patterns
 
 patterns:
-  - id: uuid_01
+  - id: user.unique_id.uuid_01
     location: comm
     category: tokens
     description: RFC 4122 UUID (Versions 1–5)
@@ -22,7 +22,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: fcm_token_01
+  - id: system.authentication.fcm_token_01
     location: comm
     category: tokens
     description: Firebase Cloud Messaging tokens
@@ -39,7 +39,7 @@ patterns:
       severity: medium
     match_type: exactly_matches
 
-  - id: artifactory_token_01
+  - id: system.authentication.artifactory_token_01
     location: comm
     category: tokens
     description: JFrog Artifactory tokens

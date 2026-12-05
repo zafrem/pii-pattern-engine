@@ -15,7 +15,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/common/email.yml
-        pattern_id: email_01
+        pattern_id: user.contact.email_01
         pattern: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}'
         mask: '***@***.***'
     keyword:
@@ -36,7 +36,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/name.yml
-        pattern_id: name_en_01
+        pattern_id: user.name.name_en_01
     keyword:
       - source: keyword/personal.yml
         category: name
@@ -55,7 +55,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/date.yml
-        pattern_id: date_iso_01
+        pattern_id: user.demographic.date_iso_01
     keyword:
       - source: keyword/personal.yml
         category: date_of_birth
@@ -74,7 +74,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/date.yml
-        pattern_id: date_slash_01
+        pattern_id: user.demographic.date_slash_01
     keyword:
       - source: keyword/personal.yml
         category: date_of_birth
@@ -93,7 +93,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/ip.yml
-        pattern_id: ipv4_01
+        pattern_id: user.device.ipv4_01
     keyword:
       - source: keyword/network.yml
         category: ip_address
@@ -112,7 +112,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/ip.yml
-        pattern_id: ipv6_01
+        pattern_id: user.device.ipv6_01
     keyword:
       - source: keyword/network.yml
         category: ip_address
@@ -131,7 +131,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/urls.yml
-        pattern_id: url_01
+        pattern_id: user.contact.url_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -150,7 +150,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_visa_01
+        pattern_id: user.financial.credit_card_visa_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -169,7 +169,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_mastercard_01
+        pattern_id: user.financial.credit_card_mastercard_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -188,7 +188,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_amex_01
+        pattern_id: user.financial.credit_card_amex_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -207,7 +207,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_discover_01
+        pattern_id: user.financial.credit_card_discover_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -226,7 +226,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_jcb_01
+        pattern_id: user.financial.credit_card_jcb_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -245,7 +245,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/common/credit-cards.yml
-        pattern_id: credit_card_diners_01
+        pattern_id: user.financial.credit_card_diners_01
     keyword:
       - source: keyword/financial.yml
         category: credit_card
@@ -264,7 +264,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/common/crypto.yml
-        pattern_id: crypto_btc_p2pkh
+        pattern_id: user.financial.crypto_btc_p2pkh
         verification: crypto_btc_valid
     keyword:
       - source: keyword/financial.yml
@@ -284,7 +284,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/common/crypto.yml
-        pattern_id: crypto_eth_01
+        pattern_id: user.financial.crypto_eth_01
         verification: crypto_eth_valid
     keyword:
       - source: keyword/financial.yml
@@ -304,7 +304,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/device.yml
-        pattern_id: mac_address_01
+        pattern_id: user.device.mac_address_01
         verification: mac_address_valid
     keyword:
       - source: keyword/network.yml
@@ -324,7 +324,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/common/device.yml
-        pattern_id: imei_01
+        pattern_id: user.device.imei_01
         verification: imei_valid
     keyword:
       - source: keyword/network.yml
@@ -344,7 +344,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/common/financial.yml
-        pattern_id: swift_bic
+        pattern_id: user.financial.swift_bic
         verification: swift_bic_valid
     keyword:
       - source: keyword/financial.yml
@@ -364,7 +364,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/location.yml
-        pattern_id: latitude_01
+        pattern_id: user.location.latitude_01
         verification: latitude_valid
     keyword:
       - source: keyword/contact.yml
@@ -384,7 +384,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/location.yml
-        pattern_id: longitude_01
+        pattern_id: user.location.longitude_01
         verification: longitude_valid
     keyword:
       - source: keyword/contact.yml
@@ -404,7 +404,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/location.yml
-        pattern_id: coordinates_dms_01
+        pattern_id: user.location.coordinates_dms_01
         verification: dms_coordinate
     keyword:
       - source: keyword/contact.yml
@@ -424,7 +424,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/common/passport.yml
-        pattern_id: generic_passport
+        pattern_id: user.government_id.generic_passport
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -443,7 +443,7 @@ entities:
     severity: low
     regex:
       - source: regex/pii/common/tokens.yml
-        pattern_id: uuid_01
+        pattern_id: user.unique_id.uuid_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -455,16 +455,16 @@ entities:
 
   common_fax_number:
     code: 9024
-    description: Labeled fax number (Fideslang)
+    description: Labeled fax number
     category: contact
     pii_type: contact
     data_category: user.contact.fax_number
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: fax_number_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.contact.fax_number_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: fax
         relevant_terms: [fax number, fax, facsimile, 팩스, ファックス, 传真]
         relevant_contexts: ["Fax:"]
@@ -474,16 +474,16 @@ entities:
 
   common_social_profile_url:
     code: 9025
-    description: Social / personal profile URL (Fideslang)
+    description: Social / personal profile URL
     category: network
     pii_type: network
     data_category: user.contact.url
     severity: low
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: social_profile_url_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.contact.social_profile_url_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: social_profile
         relevant_terms: [social profile, linkedin, github, profile, 프로필]
         relevant_contexts: ["LinkedIn:", "GitHub:"]
@@ -493,16 +493,16 @@ entities:
 
   common_uk_postcode:
     code: 9026
-    description: UK postcode (Fideslang)
+    description: UK postcode
     category: location
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: uk_postcode_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.contact.uk_postcode_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: postal_code
         relevant_terms: [postcode, post code, postal code, zip code]
         relevant_contexts: ["Postcode:", "Postal Code:"]
@@ -512,16 +512,16 @@ entities:
 
   common_ca_postal_code:
     code: 9027
-    description: Canadian postal code (Fideslang)
+    description: Canadian postal code
     category: location
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: ca_postal_code_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.contact.ca_postal_code_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: postal_code
         relevant_terms: [postal code, code postal, postcode, zip code]
         relevant_contexts: ["Postal Code:", "Code postal:"]
@@ -531,16 +531,16 @@ entities:
 
   common_password:
     code: 9028
-    description: Password assignment (Fideslang)
+    description: Password assignment
     category: credential
     pii_type: credential
     data_category: user.authorization.password
     severity: critical
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: password_assignment_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.authorization.password_assignment_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: password
         relevant_terms: [password, passwd, pwd, passphrase, 비밀번호, パスワード, 密码]
         relevant_contexts: ["Password:", "비밀번호:"]
@@ -550,16 +550,16 @@ entities:
 
   common_username:
     code: 9029
-    description: Username assignment (Fideslang)
+    description: Username assignment
     category: credential
     pii_type: credential
     data_category: user.account.username
     severity: low
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: username_assignment_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.account.username_assignment_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: username
         relevant_terms: [username, user id, login, 아이디, ユーザー名, 用户名]
         relevant_contexts: ["Username:", "User ID:"]
@@ -569,16 +569,16 @@ entities:
 
   common_cookie_header:
     code: 9030
-    description: HTTP Cookie / Set-Cookie header pair (Fideslang)
+    description: HTTP Cookie / Set-Cookie header pair
     category: network
     pii_type: network
     data_category: user.device.cookie
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: cookie_header_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.device.cookie_header_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: cookie
         relevant_terms: [set-cookie, cookie, session cookie, session id, 쿠키]
         relevant_contexts: ["Cookie:", "Set-Cookie:"]
@@ -588,16 +588,16 @@ entities:
 
   common_ga_cookie_id:
     code: 9031
-    description: Google Analytics client ID cookie value (Fideslang)
+    description: Google Analytics client ID cookie value
     category: network
     pii_type: network
     data_category: user.device.cookie_id
     severity: low
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: ga_cookie_id_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.device.ga_cookie_id_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: cookie
         relevant_terms: [_ga, client id, cookie, tracking cookie]
         relevant_contexts: ["Cookie:"]
@@ -607,16 +607,16 @@ entities:
 
   common_android_id:
     code: 9032
-    description: Labeled Android ID / device ID (Fideslang)
+    description: Labeled Android ID / device ID
     category: network
     pii_type: network
     data_category: user.device.device_id
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: android_id_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.device.android_id_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: device_id
         relevant_terms: [android id, device id, ssaid, device identifier, 기기 id]
         relevant_contexts: ["Device ID:", "Android ID:"]
@@ -626,16 +626,16 @@ entities:
 
   common_advertising_id:
     code: 9033
-    description: Labeled mobile advertising identifier (Fideslang)
+    description: Labeled mobile advertising identifier
     category: network
     pii_type: network
     data_category: user.unique_id.pseudonymous
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: advertising_id_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.unique_id.advertising_id_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: advertising_id
         relevant_terms: [idfa, gaid, idfv, advertising id, advertising identifier]
         relevant_contexts: ["IDFA:", "GAID:", "Advertising ID:"]
@@ -645,16 +645,16 @@ entities:
 
   common_vin:
     code: 9034
-    description: Labeled Vehicle Identification Number (Fideslang)
+    description: Labeled Vehicle Identification Number
     category: government_id
     pii_type: government_id
     data_category: user.government_id.vehicle_registration
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: vin_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.government_id.vin_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: vehicle
         relevant_terms: [vin, vehicle identification number, vehicle registration]
         relevant_contexts: ["VIN:"]
@@ -664,16 +664,16 @@ entities:
 
   common_license_plate:
     code: 9035
-    description: Labeled license / number plate (Fideslang)
+    description: Labeled license / number plate
     category: government_id
     pii_type: government_id
     data_category: user.government_id.vehicle_registration
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: license_plate_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.government_id.license_plate_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: vehicle
         relevant_terms: [license plate, licence plate, number plate, plate number, 차량번호, 번호판, 车牌]
         relevant_contexts: ["License Plate:", "차량번호:"]
@@ -683,16 +683,16 @@ entities:
 
   common_medical_record_number:
     code: 9036
-    description: Labeled medical record number (Fideslang)
+    description: Labeled medical record number
     category: medical
     pii_type: medical
     data_category: user.health_and_medical.record_id
     severity: high
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: medical_record_number_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.health_and_medical.medical_record_number_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: medical_record
         relevant_terms: [mrn, medical record number, medical record, patient id, 환자번호, カルテ番号]
         relevant_contexts: ["MRN:", "Patient ID:"]
@@ -702,16 +702,16 @@ entities:
 
   common_insurance_member_id:
     code: 9037
-    description: Labeled health insurance member / beneficiary ID (Fideslang)
+    description: Labeled health insurance member / beneficiary ID
     category: medical
     pii_type: medical
     data_category: user.health_and_medical.insurance_beneficiary_id
     severity: high
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: insurance_member_id_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.health_and_medical.insurance_member_id_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: insurance_beneficiary
         relevant_terms: [insurance id, member id, subscriber id, beneficiary id, policy number, 보험번호]
         relevant_contexts: ["Member ID:", "Insurance ID:", "Subscriber ID:"]
@@ -721,16 +721,16 @@ entities:
 
   common_genetic_rsid:
     code: 9038
-    description: dbSNP reference SNP identifier (Fideslang)
+    description: dbSNP reference SNP identifier
     category: medical
     pii_type: medical
     data_category: user.health_and_medical.genetic
     severity: medium
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: genetic_rsid_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.health_and_medical.genetic_rsid_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: genetic
         relevant_terms: [snp, rsid, genotype, genetic, genome, 유전자]
         relevant_contexts: ["SNP:", "Genotype:"]
@@ -740,16 +740,16 @@ entities:
 
   common_dna_sequence:
     code: 9039
-    description: Raw DNA nucleotide sequence (Fideslang)
+    description: Raw DNA nucleotide sequence
     category: medical
     pii_type: medical
     data_category: user.health_and_medical.genetic
     severity: high
     regex:
-      - source: regex/pii/common/fideslang.yml
-        pattern_id: dna_sequence_01
+      - source: regex/pii/common/categories.yml
+        pattern_id: user.health_and_medical.dna_sequence_01
     keyword:
-      - source: keyword/fideslang.yml
+      - source: keyword/categories.yml
         category: genetic
         relevant_terms: [dna sequence, dna, genome, genomic, genetic]
         relevant_contexts: ["DNA:"]

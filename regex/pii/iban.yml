@@ -1,7 +1,7 @@
 namespace: co
 description: IBAN (International Bank Account Number) patterns with Mod-97 verification
 patterns:
-- id: iban_01
+- id: user.financial.iban_01
   location: co
   category: iban
   description: International Bank Account Number (IBAN) with Mod-97 verification
@@ -24,7 +24,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: iban_de_01
+- id: user.financial.iban_de_01
   location: co
   category: iban
   description: IBAN for Germany (DE)
@@ -44,7 +44,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: iban_fr_01
+- id: user.financial.iban_fr_01
   location: co
   category: iban
   description: IBAN for France (FR)
@@ -64,7 +64,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: iban_gb_01
+- id: user.financial.iban_gb_01
   location: co
   category: iban
   description: IBAN for United Kingdom (GB)
@@ -84,7 +84,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: iban_it_01
+- id: user.financial.iban_it_01
   location: co
   category: iban
   description: IBAN for Italy (IT)

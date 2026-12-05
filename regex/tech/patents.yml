@@ -2,7 +2,7 @@ namespace: tech
 description: Patent and Intellectual Property identifiers
 
 patterns:
-  - id: us_patent_number
+  - id: organization.intellectual_property.us_patent_number
     location: tech
     category: patent
     description: United States Patent Number (7-9 digits)
@@ -22,7 +22,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: pct_patent_number
+  - id: organization.intellectual_property.pct_patent_number
     location: tech
     category: patent
     description: PCT (WO) Patent Number (e.g., WO 2023/123456)
@@ -42,7 +42,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: ep_patent_number
+  - id: organization.intellectual_property.ep_patent_number
     location: tech
     category: patent
     description: European Patent (EP) Number (7 digits)
@@ -62,7 +62,7 @@ patterns:
       severity: low
     match_type: exactly_matches
 
-  - id: ipc_classification_code
+  - id: organization.intellectual_property.ipc_classification_code
     location: tech
     category: patent
     description: International Patent Classification (IPC) code (e.g., A61K 31/00)

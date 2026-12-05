@@ -1,7 +1,7 @@
 namespace: fr
 description: French identification documents (NIR, CNI, passport)
 patterns:
-- id: nir_01
+- id: user.government_id.nir_01
   location: fr
   category: other
   description: French Social Security Number (NIR - 15 digits)
@@ -24,7 +24,7 @@ patterns:
     note: French NIR (Numéro d'Inscription au Répertoire). Uses mod-97 checksum.
   priority: 200
   match_type: exactly_matches
-- id: cni_01
+- id: user.government_id.cni_01
   location: fr
   category: other
   description: French National Identity Card (CNI - 12 digits)
@@ -45,7 +45,7 @@ patterns:
     note: French CNI (Carte Nationale d'Identité).
   priority: 150
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: fr
   category: passport
   description: French passport number (2 digits + 2 letters + 5 digits)

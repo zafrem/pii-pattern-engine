@@ -2,7 +2,7 @@ namespace: tw
 description: Taiwan Business and Corporate Identification
 
 patterns:
-  - id: tw_ubn
+  - id: organization.registration.tw_ubn
     verification: tw_ubn_valid
     location: tw
     category: identification

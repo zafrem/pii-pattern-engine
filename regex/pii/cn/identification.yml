@@ -1,7 +1,7 @@
 namespace: cn
 description: China identification documents
 patterns:
-- id: national_id_01
+- id: user.government_id.national_id_01
   location: cn
   category: other
   description: Chinese National ID (18 digits)
@@ -34,7 +34,7 @@ patterns:
     note: '18 digits: area(6) + birth date(8) + sequence(3) + check digit(1, can be
       X). Uses checksum verification.'
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: cn
   category: passport
   description: Chinese passport number (1 letter + 8 digits)

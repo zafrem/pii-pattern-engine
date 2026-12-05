@@ -1,7 +1,7 @@
 namespace: tw
 description: Taiwan identification documents
 patterns:
-- id: national_id_01
+- id: user.government_id.national_id_01
   location: tw
   category: other
   description: Taiwan National ID (1 letter + 9 digits)
@@ -34,7 +34,7 @@ patterns:
     note: First letter indicates birth location (A-Z except I,O,W), 2nd digit indicates
       gender (1=male, 2=female). Uses checksum verification.
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: tw
   category: passport
   description: Taiwan passport number (9 digits)

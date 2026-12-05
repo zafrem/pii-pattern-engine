@@ -2,7 +2,7 @@ namespace: comm
 description: Generic Passport Numbers (Covers many countries not specific in other files)
 
 patterns:
-  - id: generic_passport
+  - id: user.government_id.generic_passport
     location: comm
     category: passport
     description: Generic Passport Number (6-9 Alphanumeric)

@@ -15,7 +15,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/tw/other.yml
-        pattern_id: chinese_name_01
+        pattern_id: user.name.chinese_name_01
         pattern: '[一-鿿]{2,4}'
         verification: chinese_name_valid
         mask: '***'
@@ -37,7 +37,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/identification.yml
-        pattern_id: national_id_01
+        pattern_id: user.government_id.national_id_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -56,7 +56,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/tw/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -75,9 +75,9 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/tw/phone.yml
-        pattern_id: mobile_01
+        pattern_id: user.contact.mobile_01
       - source: regex/pii/tw/phone.yml
-        pattern_id: mobile_02
+        pattern_id: user.contact.mobile_02
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -96,9 +96,9 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/tw/phone.yml
-        pattern_id: landline_01
+        pattern_id: user.contact.landline_01
       - source: regex/pii/tw/phone.yml
-        pattern_id: landline_02
+        pattern_id: user.contact.landline_02
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -117,7 +117,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/tw/other.yml
-        pattern_id: address_simple_01
+        pattern_id: user.contact.address_simple_01
     keyword:
       - source: keyword/contact.yml
         category: address
@@ -138,11 +138,11 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/tw/other.yml
-        pattern_id: business_id_01
+        pattern_id: organization.registration.business_id_01
         pattern: '[0-9]{8}'
         mask: '********'
       - source: regex/pii/tw/business.yml
-        pattern_id: tw_ubn
+        pattern_id: organization.registration.tw_ubn
         verification: tw_ubn_valid
         mask: 'UBN-********'
     keyword:
@@ -163,7 +163,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: bank_of_taiwan_account_01
+        pattern_id: user.financial.bank_of_taiwan_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -181,7 +181,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: first_bank_account_01
+        pattern_id: user.financial.first_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -199,7 +199,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: hua_nan_bank_account_01
+        pattern_id: user.financial.hua_nan_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -217,7 +217,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: chang_hwa_bank_account_01
+        pattern_id: user.financial.chang_hwa_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -235,7 +235,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: shanghai_bank_account_01
+        pattern_id: user.financial.shanghai_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -253,7 +253,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: taipei_fubon_bank_account_01
+        pattern_id: user.financial.taipei_fubon_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -271,7 +271,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: ctbc_bank_account_01
+        pattern_id: user.financial.ctbc_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -289,7 +289,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: esun_bank_account_01
+        pattern_id: user.financial.esun_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -307,7 +307,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: taiwan_cooperative_bank_account_01
+        pattern_id: user.financial.taiwan_cooperative_bank_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -321,11 +321,11 @@ entities:
     description: Taiwan postal code (郵遞區號, 3 or 5 digits)
     category: address
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
       - source: regex/pii/tw/other.yml
-        pattern_id: zipcode_01
+        pattern_id: user.contact.zipcode_01
         verification: tw_zipcode_valid
     keyword:
       - source: keyword/contact.yml
@@ -345,7 +345,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/tw/banks.yml
-        pattern_id: generic_taiwan_bank_account_01
+        pattern_id: user.financial.generic_taiwan_bank_account_01
         verification: generic_number_not_timestamp
     keyword:
       - source: keyword/financial.yml

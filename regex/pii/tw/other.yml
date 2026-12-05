@@ -1,7 +1,7 @@
 namespace: tw
 description: Taiwan other patterns (business ID, names, addresses)
 patterns:
-- id: business_id_01
+- id: organization.registration.business_id_01
   location: tw
   category: other
   description: Taiwan Business Uniform Number (8 digits)
@@ -27,7 +27,7 @@ patterns:
   priority: 150
   match_type: exactly_matches
 
-- id: chinese_name_01
+- id: user.name.chinese_name_01
   location: tw
   category: name
   description: Traditional Chinese name (2-4 characters)
@@ -56,7 +56,7 @@ patterns:
     note: Matches Traditional Chinese names with known surname prefixes. Uses surname
       verification to reduce false positives.
   match_type: exactly_matches
-- id: address_simple_01
+- id: user.contact.address_simple_01
   location: tw
   category: address
   description: Taiwan address in Traditional Chinese (city, district, road, number)
@@ -89,7 +89,7 @@ patterns:
   metadata:
     note: 'Simplified Taiwan address pattern. Starts from one of the 22 Taiwan cities/counties (an unbounded Han run swallowed leading words in running text). Matches: city/county + district + road + optional section/lane/alley + house number with 號.'
   match_type: exactly_matches
-- id: zipcode_01
+- id: user.contact.zipcode_01
   location: tw
   category: address
   description: Taiwan postal code (3 or 5 digits)

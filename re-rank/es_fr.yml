@@ -24,7 +24,7 @@ entities:
       "DNI:": 35
       "NIF:": 30
     regex_scores:
-      dni_01: 50
+      user.government_id.dni_01: 50
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -42,7 +42,7 @@ entities:
     context_bonus:
       "NIE:": 35
     regex_scores:
-      nie_01: 50
+      user.government_id.nie_01: 50
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -61,7 +61,7 @@ entities:
       "Pasaporte:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [85, 75]
       keyword_avg: 80
@@ -79,7 +79,7 @@ entities:
     context_bonus:
       "CIF:": 35
     regex_scores:
-      cif_01: 50
+      organization.tax_id.cif_01: 50
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -100,8 +100,8 @@ entities:
       "Teléfono:": 25
       "Móvil:": 25
     regex_scores:
-      mobile_01: 40
-      mobile_02: 40
+      user.contact.mobile_01: 40
+      user.contact.mobile_02: 40
     sum_example:
       keyword_hits: [65, 65, 55]
       keyword_avg: 62
@@ -121,7 +121,7 @@ entities:
       "Teléfono:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
+      user.contact.landline_01: 40
     sum_example:
       keyword_hits: [55, 65]
       keyword_avg: 60
@@ -144,7 +144,7 @@ entities:
       "NIR:": 35
       "INSEE:": 35
     regex_scores:
-      nir_01: 50               # 15-digit checksum-validated
+      user.government_id.nir_01: 50               # 15-digit checksum-validated
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -164,7 +164,7 @@ entities:
       "CNI:": 35
       "Carte d'identité:": 35
     regex_scores:
-      cni_01: 45
+      user.government_id.cni_01: 45
     sum_example:
       keyword_hits: [85, 90]
       keyword_avg: 87
@@ -183,7 +183,7 @@ entities:
       "Passeport:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [85, 75]
       keyword_avg: 80
@@ -204,7 +204,7 @@ entities:
       "Téléphone:": 20
       "Tél:": 20
     regex_scores:
-      phone_01: 40
+      user.contact.phone_01: 40
     sum_example:
       keyword_hits: [60, 65, 55]
       keyword_avg: 60
@@ -223,7 +223,7 @@ entities:
     context_bonus:
       "Téléphone:": 20
     regex_scores:
-      phone_international_01: 40
+      user.contact.phone_international_01: 40
     sum_example:
       keyword_hits: [70, 60, 55]
       keyword_avg: 62
@@ -242,7 +242,7 @@ entities:
     context_bonus:
       "Téléphone:": 20
     regex_scores:
-      phone_formatted_01: 40
+      user.contact.phone_formatted_01: 40
     sum_example:
       keyword_hits: [55, 60, 50]
       keyword_avg: 55

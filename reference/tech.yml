@@ -15,7 +15,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: generic_token_01
+        pattern_id: system.authentication.generic_token_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -34,7 +34,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: aws_access_key_01
+        pattern_id: system.authentication.aws_access_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -53,7 +53,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: aws_secret_key_01
+        pattern_id: system.authentication.aws_secret_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -72,7 +72,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: github_token_01
+        pattern_id: system.authentication.github_token_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -91,7 +91,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: stripe_key_01
+        pattern_id: system.authentication.stripe_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -110,7 +110,7 @@ entities:
     severity: high
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: jwt_token_01
+        pattern_id: system.authentication.jwt_token_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -129,7 +129,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: slack_token_01
+        pattern_id: system.authentication.slack_token_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -148,7 +148,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: google_api_key_01
+        pattern_id: system.authentication.google_api_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -167,7 +167,7 @@ entities:
     severity: high
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: generic_api_key_01
+        pattern_id: system.authentication.generic_api_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -186,7 +186,7 @@ entities:
     severity: critical
     regex:
       - source: regex/hash/tokens.yml
-        pattern_id: private_key_01
+        pattern_id: system.authentication.private_key_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -205,7 +205,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/common/tokens.yml
-        pattern_id: fcm_token_01
+        pattern_id: system.authentication.fcm_token_01
     keyword:
       - source: keyword/network.yml
         category: url
@@ -224,7 +224,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/common/tokens.yml
-        pattern_id: artifactory_token_01
+        pattern_id: system.authentication.artifactory_token_01
         verification: high_entropy_token
     keyword:
       - source: keyword/network.yml
@@ -244,7 +244,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
-        pattern_id: mac_address
+        pattern_id: user.device.mac_address
     keyword:
       - source: keyword/network.yml
         category: mac_address
@@ -263,7 +263,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
-        pattern_id: uuid_guid
+        pattern_id: user.unique_id.uuid_guid
     keyword:
       - source: keyword/network.yml
         category: url
@@ -282,7 +282,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/identifiers.yml
-        pattern_id: cve_identifier
+        pattern_id: system.technical.cve_identifier
     keyword:
       - source: keyword/network.yml
         category: url
@@ -301,7 +301,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/patents.yml
-        pattern_id: us_patent_number
+        pattern_id: organization.intellectual_property.us_patent_number
     keyword:
       - source: keyword/network.yml
         category: url
@@ -320,7 +320,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/patents.yml
-        pattern_id: pct_patent_number
+        pattern_id: organization.intellectual_property.pct_patent_number
     keyword:
       - source: keyword/network.yml
         category: url
@@ -339,7 +339,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/patents.yml
-        pattern_id: ep_patent_number
+        pattern_id: organization.intellectual_property.ep_patent_number
     keyword:
       - source: keyword/network.yml
         category: url
@@ -358,7 +358,7 @@ entities:
     severity: low
     regex:
       - source: regex/tech/patents.yml
-        pattern_id: ipc_classification_code
+        pattern_id: organization.intellectual_property.ipc_classification_code
     keyword:
       - source: keyword/network.yml
         category: url
@@ -377,7 +377,7 @@ entities:
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_gl_account
+        pattern_id: organization.financial_reporting.sox_gl_account
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -396,7 +396,7 @@ entities:
     severity: high
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_revenue_transaction
+        pattern_id: organization.financial_reporting.sox_revenue_transaction
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -415,7 +415,7 @@ entities:
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_internal_control_id
+        pattern_id: organization.governance.sox_internal_control_id
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -434,7 +434,7 @@ entities:
     severity: low
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_financial_period
+        pattern_id: organization.financial_reporting.sox_financial_period
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -453,7 +453,7 @@ entities:
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_audit_log_id
+        pattern_id: organization.governance.sox_audit_log_id
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -472,7 +472,7 @@ entities:
     severity: medium
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_sec_cik
+        pattern_id: organization.financial_reporting.sox_sec_cik
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -491,7 +491,7 @@ entities:
     severity: low
     regex:
       - source: regex/sox/financial_controls.yml
-        pattern_id: sox_sec_file_number
+        pattern_id: organization.financial_reporting.sox_sec_file_number
     keyword:
       - source: keyword/financial.yml
         category: bank

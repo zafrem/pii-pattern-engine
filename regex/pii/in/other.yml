@@ -1,7 +1,7 @@
 namespace: in
 description: India other patterns (tax IDs, bank codes)
 patterns:
-- id: ifsc_01
+- id: user.financial.ifsc_01
   location: in
   category: bank
   description: IFSC code (4 letters + 0 + 6 alphanumeric)
@@ -28,7 +28,7 @@ patterns:
   metadata:
     note: Indian Financial System Code for bank branches
   match_type: exactly_matches
-- id: gst_01
+- id: organization.tax_id.gst_01
   location: in
   category: other
   description: GST number (15 characters)
@@ -53,7 +53,7 @@ patterns:
   metadata:
     note: Goods and Services Tax Identification Number
   match_type: exactly_matches
-- id: pincode_01
+- id: user.contact.pincode_01
   location: in
   category: address
   description: Indian PIN code (6 digits)

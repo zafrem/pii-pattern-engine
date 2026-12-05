@@ -2,7 +2,7 @@ namespace: kr
 description: Korean vehicle registration plate patterns
 
 patterns:
-  - id: vehicle_registration_01
+  - id: user.government_id.vehicle_registration_01
     location: kr
     category: vehicle
     description: Korean license plate format (e.g., 123가 4567)

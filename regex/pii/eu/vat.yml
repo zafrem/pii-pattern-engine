@@ -1,7 +1,7 @@
 namespace: eu
 description: EU VAT (Value Added Tax) numbers for GDPR compliance
 patterns:
-- id: vat_germany_01
+- id: organization.tax_id.vat_germany_01
   location: eu
   category: other
   description: German VAT number (DE + 9 digits)
@@ -26,7 +26,7 @@ patterns:
       data.
   priority: 150
   match_type: exactly_matches
-- id: vat_france_01
+- id: organization.tax_id.vat_france_01
   location: eu
   category: other
   description: French VAT number (FR + 2 alphanumeric + 9 digits)
@@ -50,7 +50,7 @@ patterns:
     note: French VAT number format (TVA intracommunautaire)
   priority: 150
   match_type: exactly_matches
-- id: vat_italy_01
+- id: organization.tax_id.vat_italy_01
   location: eu
   category: other
   description: Italian VAT number (IT + 11 digits)
@@ -74,7 +74,7 @@ patterns:
     note: Italian VAT number (Partita IVA)
   priority: 150
   match_type: exactly_matches
-- id: vat_spain_01
+- id: organization.tax_id.vat_spain_01
   location: eu
   category: other
   description: Spanish VAT number (ES + letter/digit + 7-8 digits + letter/digit)
@@ -100,7 +100,7 @@ patterns:
       or include letters.
   priority: 150
   match_type: exactly_matches
-- id: vat_netherlands_01
+- id: organization.tax_id.vat_netherlands_01
   location: eu
   category: other
   description: Dutch VAT number (NL + 9 digits + B + 2 digits)
@@ -124,7 +124,7 @@ patterns:
     note: Dutch VAT number (BTW-nummer)
   priority: 150
   match_type: exactly_matches
-- id: vat_belgium_01
+- id: organization.tax_id.vat_belgium_01
   location: eu
   category: other
   description: Belgian VAT number (BE + 10 digits starting with 0 or 1)
@@ -148,7 +148,7 @@ patterns:
     note: Belgian VAT number (BTW/TVA number)
   priority: 150
   match_type: exactly_matches
-- id: vat_austria_01
+- id: organization.tax_id.vat_austria_01
   location: eu
   category: other
   description: Austrian VAT number (ATU + 8 digits)
@@ -172,7 +172,7 @@ patterns:
     note: Austrian VAT number (UID - Umsatzsteuer-Identifikationsnummer)
   priority: 150
   match_type: exactly_matches
-- id: vat_poland_01
+- id: organization.tax_id.vat_poland_01
   location: eu
   category: other
   description: Polish VAT number (PL + 10 digits)
@@ -196,7 +196,7 @@ patterns:
     note: Polish VAT number (NIP - Numer Identyfikacji Podatkowej)
   priority: 150
   match_type: exactly_matches
-- id: vat_sweden_01
+- id: organization.tax_id.vat_sweden_01
   location: eu
   category: other
   description: Swedish VAT number (SE + 10 digits + 01)
@@ -220,7 +220,7 @@ patterns:
     note: Swedish VAT number (Momsregistreringsnummer)
   priority: 150
   match_type: exactly_matches
-- id: vat_ireland_01
+- id: organization.tax_id.vat_ireland_01
   location: eu
   category: other
   description: Irish VAT number (IE + digit/letter + 7 digits + letter OR IE + 7 digits
@@ -245,7 +245,7 @@ patterns:
     note: Irish VAT number (VAT registration number)
   priority: 150
   match_type: exactly_matches
-- id: vat_portugal_01
+- id: organization.tax_id.vat_portugal_01
   location: eu
   category: other
   description: Portuguese VAT number (PT + 9 digits)
@@ -269,7 +269,7 @@ patterns:
     note: Portuguese VAT number (NIF - Número de Identificação Fiscal)
   priority: 150
   match_type: exactly_matches
-- id: vat_greece_01
+- id: organization.tax_id.vat_greece_01
   location: eu
   category: other
   description: Greek VAT number (EL + 9 digits)

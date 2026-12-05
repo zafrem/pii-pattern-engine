@@ -19,7 +19,7 @@ entities:
       "姓名:": 20
       "名字:": 20
     regex_scores:
-      chinese_name_01: 30
+      user.name.chinese_name_01: 30
     sum_example:
       keyword_hits: [60, 55]
       keyword_avg: 57
@@ -41,7 +41,7 @@ entities:
       "身分證號:": 40
       "國民身分證:": 40
     regex_scores:
-      national_id_01: 50
+      user.government_id.national_id_01: 50
     sum_example:
       keyword_hits: [90, 90]
       keyword_avg: 90
@@ -62,7 +62,7 @@ entities:
       "護照號碼:": 35
       "Passport:": 30
     regex_scores:
-      passport_01: 45
+      user.government_id.passport_01: 45
     sum_example:
       keyword_hits: [80, 90]
       keyword_avg: 85
@@ -84,8 +84,8 @@ entities:
       "手機:": 25
       "電話:": 20
     regex_scores:
-      mobile_01: 40
-      mobile_02: 40
+      user.contact.mobile_01: 40
+      user.contact.mobile_02: 40
     sum_example:
       keyword_hits: [75, 70, 65]
       keyword_avg: 70
@@ -106,8 +106,8 @@ entities:
       "電話:": 20
       "Tel:": 20
     regex_scores:
-      landline_01: 40
-      landline_02: 40
+      user.contact.landline_01: 40
+      user.contact.landline_02: 40
     sum_example:
       keyword_hits: [55, 65]
       keyword_avg: 60
@@ -128,7 +128,7 @@ entities:
       "地址:": 25
       "住址:": 25
     regex_scores:
-      address_simple_01: 40
+      user.contact.address_simple_01: 40
     sum_example:
       keyword_hits: [55, 60]
       keyword_avg: 57
@@ -148,8 +148,8 @@ entities:
     context_bonus:
       "統一編號:": 40
     regex_scores:
-      business_id_01: 40       # 8 digits, no checksum in pattern
-      tw_ubn: 50               # 8 digits, checksum-validated UBN
+      organization.registration.business_id_01: 40       # 8 digits, no checksum in pattern
+      organization.registration.tw_ubn: 50               # 8 digits, checksum-validated UBN
     sum_example:
       keyword_hits: [90, 85]
       keyword_avg: 87
@@ -169,7 +169,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      bank_of_taiwan_account_01: 45
+      user.financial.bank_of_taiwan_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -188,7 +188,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      first_bank_account_01: 45
+      user.financial.first_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -206,7 +206,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      hua_nan_bank_account_01: 45
+      user.financial.hua_nan_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -224,7 +224,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      chang_hwa_bank_account_01: 45
+      user.financial.chang_hwa_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -242,7 +242,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      shanghai_bank_account_01: 45
+      user.financial.shanghai_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -261,7 +261,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      taipei_fubon_bank_account_01: 45
+      user.financial.taipei_fubon_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -280,7 +280,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      ctbc_bank_account_01: 45
+      user.financial.ctbc_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -299,7 +299,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      esun_bank_account_01: 45
+      user.financial.esun_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -318,7 +318,7 @@ entities:
     context_bonus:
       "帳號:": 30
     regex_scores:
-      taiwan_cooperative_bank_account_01: 45
+      user.financial.taiwan_cooperative_bank_account_01: 45
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -338,7 +338,7 @@ entities:
       "郵遞區號:": 30
       "Zipcode:": 25
     regex_scores:
-      zipcode_01: 35
+      user.contact.zipcode_01: 35
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77
@@ -359,7 +359,7 @@ entities:
       "帳號:": 30
       "銀行帳號:": 30
     regex_scores:
-      generic_taiwan_bank_account_01: 40
+      user.financial.generic_taiwan_bank_account_01: 40
     sum_example:
       keyword_hits: [80, 75]
       keyword_avg: 77

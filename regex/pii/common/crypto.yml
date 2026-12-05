@@ -2,7 +2,7 @@ namespace: comm
 description: Crypto wallet address patterns
 
 patterns:
-  - id: crypto_btc_p2pkh
+  - id: user.financial.crypto_btc_p2pkh
     verification: crypto_btc_valid
     location: comm
     category: financial
@@ -23,7 +23,7 @@ patterns:
       severity: high
     match_type: exactly_matches
 
-  - id: crypto_eth_01
+  - id: user.financial.crypto_eth_01
     verification: crypto_eth_valid
     location: comm
     category: financial

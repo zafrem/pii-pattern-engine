@@ -1,7 +1,7 @@
 namespace: comm
 description: Credit card number patterns
 patterns:
-- id: credit_card_visa_01
+- id: user.financial.credit_card_visa_01
   location: comm
   category: credit_card
   description: Visa credit card number
@@ -21,7 +21,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: credit_card_mastercard_01
+- id: user.financial.credit_card_mastercard_01
   location: comm
   category: credit_card
   description: MasterCard credit card number
@@ -41,7 +41,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: credit_card_amex_01
+- id: user.financial.credit_card_amex_01
   location: comm
   category: credit_card
   description: American Express credit card number
@@ -61,7 +61,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: credit_card_discover_01
+- id: user.financial.credit_card_discover_01
   location: comm
   category: credit_card
   description: Discover credit card number
@@ -81,7 +81,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: credit_card_jcb_01
+- id: user.financial.credit_card_jcb_01
   location: comm
   category: credit_card
   description: JCB credit card number
@@ -101,7 +101,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: credit_card_diners_01
+- id: user.financial.credit_card_diners_01
   location: comm
   category: credit_card
   description: Diners Club credit card number

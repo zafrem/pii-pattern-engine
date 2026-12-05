@@ -1,7 +1,7 @@
 namespace: es
 description: Spanish identification documents (DNI, NIE, passport, CIF)
 patterns:
-- id: dni_01
+- id: user.government_id.dni_01
   location: es
   category: other
   description: Spanish DNI (8 digits + letter)
@@ -28,7 +28,7 @@ patterns:
       the letter.
   priority: 200
   match_type: exactly_matches
-- id: nie_01
+- id: user.government_id.nie_01
   location: es
   category: other
   description: Spanish NIE (foreigner ID - letter + 7 digits + letter)
@@ -55,7 +55,7 @@ patterns:
       Uses mod-23 checksum.
   priority: 200
   match_type: exactly_matches
-- id: passport_01
+- id: user.government_id.passport_01
   location: es
   category: passport
   description: Spanish passport number (3 letters + 6 digits)
@@ -79,7 +79,7 @@ patterns:
     note: Spanish Pasaporte number.
   priority: 180
   match_type: exactly_matches
-- id: cif_01
+- id: organization.tax_id.cif_01
   location: es
   category: other
   description: Spanish CIF (Business tax ID - letter + 7 digits + control character)

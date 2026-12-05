@@ -1,7 +1,7 @@
 namespace: jp
 description: Japan other patterns (addresses, names)
 patterns:
-- id: address_simple_01
+- id: user.contact.address_simple_01
   location: jp
   category: address
   description: Japanese address - simplified pattern (prefecture, city, street details)
@@ -30,7 +30,7 @@ patterns:
       of property escapes. Matches: prefecture + city/ward
       + street details + number (supports formats like 1-1-1, 36-1, or 2丁目3番4号).'
   match_type: exactly_matches
-- id: japanese_name_hiragana_01
+- id: user.name.japanese_name_hiragana_01
   location: jp
   category: name
   description: Japanese name in Hiragana (2-8 characters)
@@ -54,7 +54,7 @@ patterns:
   metadata:
     note: Matches Hiragana characters only
   match_type: exactly_matches
-- id: japanese_name_katakana_01
+- id: user.name.japanese_name_katakana_01
   location: jp
   category: name
   description: Japanese name in Katakana (2-8 characters)
@@ -78,7 +78,7 @@ patterns:
   metadata:
     note: Matches Katakana characters only
   match_type: exactly_matches
-- id: japanese_name_kanji_01
+- id: user.name.japanese_name_kanji_01
   location: jp
   category: name
   description: Japanese name in Kanji (2-4 characters)
@@ -114,7 +114,7 @@ patterns:
     note: Matches Japanese names in Kanji with known surname prefixes. Uses surname
       verification to reduce false positives.
   match_type: exactly_matches
-- id: zipcode_01
+- id: user.contact.zipcode_01
   location: jp
   category: address
   description: Japanese postal code (XXX-XXXX)

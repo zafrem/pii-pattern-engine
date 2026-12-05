@@ -1,7 +1,10 @@
 """Tests for the hierarchical data-category taxonomy (reference/taxonomy.yml).
 
-Every entity in reference/*.yml carries a ``data_category`` — a dotted, Fideslang-style key
-(e.g. ``user.contact.email``) that must exist in the taxonomy, and whose parents must too.
+Every entity in reference/*.yml carries a ``data_category`` — a dotted hierarchical key
+with at most 3 depths (e.g. ``user.contact.email``) that must exist in the taxonomy,
+and whose parent must too. Every regex pattern ``id`` uses the 3-depth form
+``<domain>.<category>.<pattern_name>`` whose 2-depth prefix matches its entity's
+``data_category``.
 """
 
 import sys
@@ -29,26 +32,20 @@ class TestTaxonomyStructure:
         assert roots == {"user", "organization", "system"}
 
     @pytest.mark.parametrize("key", sorted(TAXONOMY))
+    def test_depth_at_most_three(self, key):
+        depth = len(key.split("."))
+        assert 1 <= depth <= 3, f"{key}: depth {depth} exceeds max depth 3"
+
+    @pytest.mark.parametrize("key", sorted(TAXONOMY))
     def test_parent_exists(self, key):
         parent = _parent(key)
         assert parent is None or parent in TAXONOMY, f"{key}: parent '{parent}' missing"
 
     @pytest.mark.parametrize("key", sorted(TAXONOMY))
-    def test_node_has_description_and_crosswalk_field(self, key):
+    def test_node_has_description_and_no_fideslang_field(self, key):
         node = TAXONOMY[key]
         assert node.get("description"), f"{key}: missing description"
-        assert "fideslang" in node, f"{key}: missing 'fideslang' crosswalk (use null if none)"
-
-    @pytest.mark.parametrize("key", sorted(TAXONOMY))
-    def test_fideslang_crosswalk_shares_domain(self, key):
-        fides = TAXONOMY[key]["fideslang"]
-        if fides is not None:
-            assert fides == key, f"{key}: crosswalk '{fides}' should be identical (same fides_key)"
-
-    def test_organization_nodes_have_no_fideslang_equivalent(self):
-        for key, node in TAXONOMY.items():
-            if key.startswith("organization"):
-                assert node["fideslang"] is None, key
+        assert "fideslang" not in node, f"{key}: unexpected 'fideslang' field"
 
     def test_every_node_is_used(self):
         used = {e["data_category"] for e in ENTITIES.values()}
@@ -69,27 +66,39 @@ class TestEntityCategories:
     def test_all_entities_covered(self):
         assert len(ENTITIES) == 205
 
-    def test_fideslang_metadata_matches_taxonomy(self):
-        """A pattern's metadata.fideslang must agree with its entity's data_category."""
-        pattern_meta = {}
+    def test_no_fideslang_fields_in_regex_or_keywords(self):
         for f in (ROOT / "regex").rglob("*.yml"):
             data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             for p in data.get("patterns") or []:
-                fides = (p.get("metadata") or {}).get("fideslang")
-                if fides:
-                    pattern_meta[(f.relative_to(ROOT).as_posix(), p["id"])] = fides
-        assert pattern_meta, "expected patterns carrying metadata.fideslang"
+                meta = p.get("metadata") or {}
+                assert "fideslang" not in p, f"{f}::{p.get('id')} has 'fideslang' field"
+                assert "fideslang" not in meta, f"{f}::{p.get('id')} has 'metadata.fideslang' field"
+        kw_data = yaml.safe_load((ROOT / "keyword" / "categories.yml").read_text(encoding="utf-8")) or {}
+        for name, cfg in (kw_data.get("categories") or {}).items():
+            assert "fideslang" not in cfg, f"keyword/categories.yml::{name} has 'fideslang' field"
+            cat = cfg.get("data_category", "")
+            assert cat and 1 <= len(cat.split(".")) <= 3, (
+                f"keyword/categories.yml::{name} has invalid data_category '{cat}'"
+            )
+
+    def test_regex_pattern_ids_align_with_taxonomy(self):
+        """Every regex pattern ID has 3 depths (<domain>.<category>.<name>) matching its entity."""
         checked = 0
         for entity in ENTITIES.values():
+            cat_prefix = ".".join(entity["data_category"].split(".")[:2])
             for rx in entity.get("regex") or []:
-                fides = pattern_meta.get((rx.get("source"), rx.get("pattern_id")))
-                if fides:
-                    checked += 1
-                    assert entity["data_category"] == fides, (
-                        f"{entity['entity']}: data_category {entity['data_category']} "
-                        f"!= pattern metadata.fideslang {fides}"
-                    )
-        assert checked == len(pattern_meta)
+                pid = rx.get("pattern_id")
+                if not pid:
+                    continue
+                parts = pid.split(".")
+                assert len(parts) == 3, f"{entity['entity']}: pattern_id '{pid}' is not 3 depths"
+                prefix = f"{parts[0]}.{parts[1]}"
+                assert prefix in TAXONOMY, f"{entity['entity']}: prefix '{prefix}' not in taxonomy"
+                assert prefix == cat_prefix, (
+                    f"{entity['entity']}: pattern_id prefix '{prefix}' != entity prefix '{cat_prefix}'"
+                )
+                checked += 1
+        assert checked >= 227
 
 
 class TestScorerExposesCategory:
@@ -103,6 +112,11 @@ class TestScorerExposesCategory:
 
     def test_findings_carry_data_category(self, scorer):
         text = "Password: hunter2secret"
-        findings = scorer.score_finding(text, "regex/pii/common/fideslang.yml::password_assignment_01",
-                                        text, 0, len(text))
+        findings = scorer.score_finding(
+            text,
+            "regex/pii/common/categories.yml::user.authorization.password_assignment_01",
+            text,
+            0,
+            len(text),
+        )
         assert findings and findings[0].data_category == "user.authorization.password"

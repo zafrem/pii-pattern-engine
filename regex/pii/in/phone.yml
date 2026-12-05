@@ -1,7 +1,7 @@
 namespace: in
 description: India phone number patterns
 patterns:
-- id: mobile_01
+- id: user.contact.mobile_01
   location: in
   category: phone
   description: Indian mobile phone number (10 digits starting with 6-9, optional +91/0091
@@ -29,7 +29,7 @@ patterns:
     action_on_match: redact
     severity: high
   match_type: exactly_matches
-- id: landline_01
+- id: user.contact.landline_01
   location: in
   category: phone
   description: Indian landline number with STD code (optional +91/0091 code; the trunk

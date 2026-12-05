@@ -19,15 +19,15 @@ A pattern may declare `hit_keywords` in its YAML — literal strings chosen so t
 **every** string the regex matches is guaranteed to contain at least one of them:
 
 ```yaml
-- id: aws_access_key_01
+- id: system.authentication.aws_access_key_01
   pattern: 'AKIA[0-9A-Z]{16}'
   hit_keywords: ['AKIA']            # every match starts with AKIA
 
-- id: email_01
+- id: user.contact.email_01
   pattern: '...@...'
   hit_keywords: ['@']               # every email contains @
 
-- id: address_01                    # China
+- id: user.contact.address_01       # China
   pattern: '(?:北京市|天津市|…|台湾省)…'
   hit_keywords: ['北京市', '天津市', …]  # every match starts with one province
 ```
@@ -51,11 +51,11 @@ For patterns with no literal anchor (a bare SSN is just digits), the gate is the
 **longest run of consecutive digits** that every match must contain:
 
 ```yaml
-- id: ssn_01
-  pattern: '(?:[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{3}[0-9]{2}[0-9]{4})'
+- id: user.government_id.ssn_01
+  pattern: '\b(?:[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{3}[0-9]{2}[0-9]{4})\b'
   min_digit_run: 4          # the dashed form's last group guarantees a 4-digit run
 
-- id: credit_card_visa_01
+- id: user.financial.credit_card_visa_01
   pattern: '4[0-9]{12}(?:[0-9]{3})?'
   min_digit_run: 13         # a 13-digit run is guaranteed
 ```

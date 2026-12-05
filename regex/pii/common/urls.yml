@@ -1,7 +1,7 @@
 namespace: comm
 description: URL patterns
 patterns:
-- id: url_01
+- id: user.contact.url_01
   location: comm
   category: other
   description: URL with http/https protocol

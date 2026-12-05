@@ -15,7 +15,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/cn/other.yml
-        pattern_id: chinese_name_01
+        pattern_id: user.name.chinese_name_01
         pattern: '[一-鿿]{2,4}'
         verification: chinese_name_valid
         mask: '***'
@@ -37,7 +37,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/identification.yml
-        pattern_id: national_id_01
+        pattern_id: user.government_id.national_id_01
     keyword:
       - source: keyword/identification.yml
         category: national_id
@@ -56,7 +56,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/cn/identification.yml
-        pattern_id: passport_01
+        pattern_id: user.government_id.passport_01
     keyword:
       - source: keyword/identification.yml
         category: passport
@@ -75,7 +75,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/cn/phone.yml
-        pattern_id: mobile_01
+        pattern_id: user.contact.mobile_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -94,7 +94,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/cn/phone.yml
-        pattern_id: landline_01
+        pattern_id: user.contact.landline_01
     keyword:
       - source: keyword/contact.yml
         category: phone
@@ -113,7 +113,7 @@ entities:
     severity: high
     regex:
       - source: regex/pii/cn/other.yml
-        pattern_id: address_01
+        pattern_id: user.contact.address_01
         verification: chinese_address_valid
     keyword:
       - source: keyword/contact.yml
@@ -135,7 +135,7 @@ entities:
     severity: medium
     regex:
       - source: regex/pii/cn/other.yml
-        pattern_id: social_credit_01
+        pattern_id: organization.registration.social_credit_01
         pattern: '[0-9A-Z]{18}'
         mask: '******************'
     keyword:
@@ -156,7 +156,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
-        pattern_id: icbc_account_01
+        pattern_id: user.financial.icbc_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -174,7 +174,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
-        pattern_id: ccb_account_01
+        pattern_id: user.financial.ccb_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -192,7 +192,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
-        pattern_id: abc_account_01
+        pattern_id: user.financial.abc_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -210,7 +210,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
-        pattern_id: boc_account_01
+        pattern_id: user.financial.boc_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -228,7 +228,7 @@ entities:
     severity: critical
     regex:
       - source: regex/pii/cn/banks.yml
-        pattern_id: cmb_account_01
+        pattern_id: user.financial.cmb_account_01
     keyword:
       - source: keyword/financial.yml
         category: bank
@@ -242,11 +242,11 @@ entities:
     description: Chinese 6-digit postal code (邮政编码)
     category: address
     pii_type: location
-    data_category: user.contact.address.postal_code
+    data_category: user.contact.postal_code
     severity: low
     regex:
       - source: regex/pii/cn/other.yml
-        pattern_id: zipcode_01
+        pattern_id: user.contact.zipcode_01
         verification: cn_zipcode_valid
     keyword:
       - source: keyword/contact.yml

@@ -1,7 +1,7 @@
 namespace: kr
 description: Korean identification documents (passport, driver license)
 patterns:
-- id: passport_01
+- id: user.government_id.passport_01
   location: kr
   category: passport
   description: Korean passport number (M+8 digits or S+8 digits)
@@ -24,7 +24,7 @@ patterns:
     action_on_match: redact
     severity: critical
   match_type: exactly_matches
-- id: driver_license_01
+- id: user.government_id.driver_license_01
   location: kr
   category: other
   description: Korean driver's license number (XX-XX-XXXXXX-XX or XX-XXXXXX-XX)

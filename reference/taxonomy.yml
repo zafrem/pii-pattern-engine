@@ -167,26 +167,6 @@ categories:
     description: "US Employer Identification Number (EIN)"
   organization.tax_id.company_tax_number:
     description: "Company tax code (Spain CIF)"
-  organization.financial_reporting:
-    description: "Financial reporting and SOX records"
-  organization.financial_reporting.gl_account:
-    description: "General-ledger account numbers"
-  organization.financial_reporting.revenue_transaction:
-    description: "Revenue transaction identifiers"
-  organization.financial_reporting.financial_period:
-    description: "Fiscal period identifiers"
-  organization.financial_reporting.sec_filer_id:
-    description: "SEC CIK and file numbers"
-  organization.governance:
-    description: "Internal control and audit records"
-  organization.governance.internal_control:
-    description: "Internal control identifiers"
-  organization.governance.audit_log:
-    description: "Audit log identifiers"
-  organization.intellectual_property:
-    description: "Intellectual property identifiers"
-  organization.intellectual_property.patent:
-    description: "Patent numbers and classification codes"
   system:
     description: "Data unique to and controlled by the system"
   system.authentication:
@@ -201,7 +181,3 @@ categories:
     description: "Access / bearer / JWT / push tokens"
   system.authentication.private_key:
     description: "Private cryptographic keys"
-  system.technical:
-    description: "Technical identifiers"
-  system.technical.vulnerability_id:
-    description: "CVE vulnerability identifiers"

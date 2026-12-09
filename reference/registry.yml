@@ -218,7 +218,7 @@ common_insurance_member_id:   9037
 common_genetic_rsid:          9038
 common_dna_sequence:          9039
 
-# ── Tech / Tokens / SOX (TECH) ──────────────────────────────────────────────
+# ── Tech / Tokens (TECH) ──────────────────────────────────────────────
 tech_generic_token:           9501
 tech_aws_access_key:          9502
 tech_aws_secret_key:          9503
@@ -231,17 +231,4 @@ tech_generic_api_key:         9509
 tech_private_key:             9510
 tech_fcm_token:               9511
 tech_artifactory_token:       9512
-tech_mac_address:             9513
-tech_uuid_guid:               9514
-tech_cve_identifier:          9515
-tech_us_patent:               9516
-tech_pct_patent:              9517
-tech_ep_patent:               9518
-tech_ipc_classification:      9519
-sox_gl_account:               9520
-sox_revenue_transaction:      9521
-sox_internal_control_id:      9522
-sox_financial_period:         9523
-sox_audit_log_id:             9524
-sox_sec_cik:                  9525
-sox_sec_file_number:          9526
+# 9513 – 9526 are retired (former tech identifier and SOX entities); do not reuse.

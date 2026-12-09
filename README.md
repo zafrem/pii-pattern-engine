@@ -5,9 +5,9 @@ A comprehensive collection of regex patterns, verification functions, and a re-r
 ## Overview
 
 PII Pattern Engine provides:
-- **Regex Patterns**: 227 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
+- **Regex Patterns**: 213 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
 - **Re-Rank Scoring System**: Confidence scoring engine (`re-rank/rerank.py`) that combines keyword signals, field-label context, and verified regex evidence into a single 0–100 score
-- **Reference Registry**: Stable numeric codes (1001–9526) for all 205 PII entity types — safe for use in logs, configs, and APIs
+- **Reference Registry**: Stable numeric codes (1001–9512) for all 191 PII entity types — safe for use in logs, configs, and APIs
 - **Verification Functions**: 62 checksum/validation functions, implemented identically in Python, Go, Java, and JavaScript (behavioral parity is verified against the shared pattern examples)
 - **Keyword Mappings**: Context-aware keywords in multiple languages for improved accuracy
 - **Comprehensive Tests**: 3,800+ automated tests ensuring accuracy and reliability
@@ -36,10 +36,8 @@ pii-pattern-engine/
 │   │   ├── fr/                 # France (NIR, CNI, passport, phone)
 │   │   ├── common/             # International (email, IP, credit cards, URLs, etc.)
 │   │   └── iban.yml            # IBAN patterns (DE, FR, GB, IT + generic)
-│   ├── hash/                    # High-entropy tokens and secrets
-│   │   └── tokens.yml          # API keys, JWT, AWS keys, GitHub tokens, etc.
-│   ├── sox/                     # SOX financial control patterns
-│   └── tech/                    # Technical identifiers (patents, UUIDs, etc.)
+│   └── hash/                    # High-entropy tokens and secrets
+│       └── tokens.yml          # API keys, JWT, AWS keys, GitHub tokens, etc.
 │
 ├── re-rank/                      # Confidence scoring engine (v2.0)
 │   ├── rerank.py                # Production ReRankScorer runtime module
@@ -53,10 +51,10 @@ pii-pattern-engine/
 │   ├── in.yml                   # India entities (codes 7001–7010)
 │   ├── es_fr.yml                # Spain & France entities (codes 8001–8056)
 │   ├── common.yml               # Common/international entities (codes 9001–9039)
-│   └── tech.yml                 # Tech tokens & secrets (codes 9501–9526)
+│   └── tech.yml                 # Tech tokens & secrets (codes 9501–9512)
 │
 ├── reference/                    # Stable numeric code registry
-│   ├── registry.yml             # Master flat code map (all 205 entities)
+│   ├── registry.yml             # Master flat code map (all 191 entities)
 │   ├── taxonomy.yml             # Hierarchical data-category tree (up to 3 depths)
 │   ├── standard_fields.yml      # Canonical field names, aliases & disambiguation rules
 │   ├── kr.yml                   # Korea entity reference
@@ -274,8 +272,8 @@ final_score = min(keyword_avg + context_bonus + regex_score, 100)
 | India | `in.yml` | 7001–7010 | 10 |
 | Spain & France | `es_fr.yml` | 8001–8056 | 12 |
 | Common / International | `common.yml` | 9001–9039 | 39 |
-| Tech / Tokens | `tech.yml` | 9501–9526 | 26 |
-| **Total** | | | **205** |
+| Tech / Tokens | `tech.yml` | 9501–9512 | 12 |
+| **Total** | | | **191** |
 
 See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 
@@ -297,9 +295,7 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 | **Spain** | 7 | DNI, NIE, CIF, phone |
 | **France** | 6 | NIR, CNI, passport, phone |
 | **IBAN** | 5 | DE, FR, GB, IT + generic |
-| **SOX** | 7 | Financial control patterns |
-| **Tech** | 7 | Patents, UUIDs, identifiers |
-| **Total** | **227** | |
+| **Total** | **213** | |
 
 ### Data Types
 
@@ -329,8 +325,8 @@ user                                  data about an individual
 ├── user.device                       .ip_address  .mac_address  .device_id  .cookie  .cookie_id
 ├── user.unique_id                    .pseudonymous
 ├── user.account / user.authorization .username / .password
-organization                          .registration  .tax_id  .financial_reporting  .governance  .intellectual_property
-system                                .authentication (.api_key .access_key .secret_key .token .private_key)  .technical
+organization                          .registration  .tax_id
+system                                .authentication (.api_key .access_key .secret_key .token .private_key)
 ```
 
 `ReRankScorer.score()` and `ScoredFinding` return it as `data_category`, so results can be grouped or
@@ -339,7 +335,7 @@ each category is covered across regex and keyword layers.
 
 ## Reference Registry
 
-All 205 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
+All 191 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
 
 ```yaml
 # reference/registry.yml (excerpt)

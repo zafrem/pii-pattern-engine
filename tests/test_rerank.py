@@ -769,7 +769,7 @@ class TestReRankEngine:
 
     def test_total_entity_count(self):
         entities = _load_rerank_entities()
-        assert len(entities) == 205, f"Expected 205 entities, got {len(entities)}"
+        assert len(entities) == 191, f"Expected 191 entities, got {len(entities)}"
 
     def test_all_entity_codes_are_in_registry(self):
         registry = yaml.safe_load(
@@ -783,7 +783,7 @@ class TestReRankEngine:
         assert not extra, f"registry codes not in re-rank: {sorted(extra)}"
 
     def test_all_regex_patterns_are_mapped_in_rerank_and_reference(self, scorer):
-        """Every single pattern in regex/**/*.yml (all 227 patterns) must be mapped
+        """Every single pattern in regex/**/*.yml (all 213 patterns) must be mapped
         to at least one entity in reference/*.yml and re-rank/*.yml."""
         unmapped = []
         for f in sorted((ROOT / "regex").rglob("*.yml")):

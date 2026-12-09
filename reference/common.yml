@@ -436,7 +436,7 @@ entities:
 
   common_uuid:
     code: 9023
-    description: RFC 4122 UUID (versions 1–5)
+    description: RFC 4122 UUID (versions 1–8)
     category: tokens
     pii_type: network
     data_category: user.unique_id.pseudonymous

@@ -69,7 +69,7 @@ keywords in `keyword/categories.yml`.
 | `user.device.cookie` | **`user.device.cookie_header_01`** | categories.yml `cookie` |
 | `user.device.cookie_id` | **`user.device.ga_cookie_id_01`** (other cookie IDs are opaque) | categories.yml `cookie` |
 | `user.device.device_id` | `user.device.imei_01`, **`user.device.android_id_01`** | categories.yml `device_id` |
-| `user.unique_id.pseudonymous` | `user.unique_id.uuid_01`, `user.unique_id.uuid_guid`, **`user.unique_id.advertising_id_01`** | categories.yml `advertising_id` |
+| `user.unique_id.pseudonymous` | `user.unique_id.uuid_01`, **`user.unique_id.advertising_id_01`** | categories.yml `advertising_id` |
 | `user.location.precise` | `user.location.latitude_01`, `user.location.longitude_01`, `user.location.dms_coordinate_01` | categories.yml `precise_location` |
 | `user.location.imprecise` | — (city/region level) | categories.yml `imprecise_location` |
 

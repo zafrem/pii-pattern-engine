@@ -667,12 +667,3 @@ fields:
       camelCase: privateKey
       PascalCase: PrivateKey
 
-  vulnerability_id:
-    data_category: system.technical.vulnerability_id
-    type: string
-    description: "Security vulnerability identifier (e.g. CVE ID)"
-    aliases: [cve_no, cveNo, cve_code, vuln_id, vulnId]
-    projections:
-      snake_case: vulnerability_id
-      camelCase: vulnerabilityId
-      PascalCase: VulnerabilityID
